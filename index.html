@@ -527,43 +527,44 @@ if(token){
  if(role) showRole(role);
 
  if(role==="passenger"){
-  const savedTrip=localStorage.getItem("vaygo_active_trip");
-  const output=document.getElementById("tripMessage");
+ const savedTrip=localStorage.getItem("vaygo_active_trip");
+ const output=document.getElementById("tripMessage");
 
-  if(savedTrip && output){
-   const trip=JSON.parse(savedTrip);
-   async function checkTripStatus(){
- try{
-  const result=await apiRequest(
-   "/api/trips/"+trip.id,
-   "GET",
-   null,
-   true
-  );
+ if(savedTrip && output){
+  const trip=JSON.parse(savedTrip);
 
-  const current=result.trip || result;
+  output.textContent="Consultando estado del viaje...";
 
-  localStorage.setItem(
-   "vaygo_active_trip",
-   JSON.stringify(current)
-  );
+  async function checkTripStatus(){
+   try{
+    const result=await apiRequest(
+     "/api/trips/"+trip.id,
+     "GET",
+     null,
+     true
+    );
 
-  if(current.status==="accepted"){
-   output.textContent="¡Tu viaje fue aceptado por el conductor!";
-  }else if(current.status==="completed"){
-   output.textContent="Tu viaje ha finalizado.";
-  }else{
-   output.textContent="Estado del viaje: "+current.status;
+    const current=result.trip || result;
+
+    localStorage.setItem(
+     "vaygo_active_trip",
+     JSON.stringify(current)
+    );
+
+    if(current.status==="accepted"){
+     output.textContent="¡Tu viaje fue aceptado por el conductor!";
+    }else if(current.status==="completed"){
+     output.textContent="Tu viaje ha finalizado.";
+    }else{
+     output.textContent="Estado del viaje: "+current.status;
+    }
+   }catch(error){
+    output.textContent="Error al consultar el viaje: "+error.message;
+   }
   }
- }catch(error){
-  console.log("Esperando actualización del viaje:",error);
- }
-}
 
-checkTripStatus();
-setInterval(checkTripStatus,5000);
-   output.textContent="Viaje guardado:\n"+JSON.stringify(trip,null,2);
-  }
+  checkTripStatus();
+  setInterval(checkTripStatus,5000);
  }
 }
 </script>
