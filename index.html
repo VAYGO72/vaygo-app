@@ -107,7 +107,13 @@ function showForm(type) {
 
 loginTab.addEventListener("click", () => showForm("login"));
 registerTab.addEventListener("click", () => showForm("register"));
-
+const botonGPS = document.createElement("button");
+botonGPS.type = "button";
+botonGPS.textContent = "📍 Probar ubicación GPS";
+botonGPS.style.width = "100%";
+botonGPS.style.marginTop = "15px";
+botonGPS.onclick = obtenerUbicacion;
+document.querySelector("main").appendChild(botonGPS);
 loginForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   message.textContent = "Conectando...";
