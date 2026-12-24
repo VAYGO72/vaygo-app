@@ -525,6 +525,16 @@ document.getElementById("logoutOther").onclick=logout;
 if(token){
  const role=localStorage.getItem("vaygo_role");
  if(role) showRole(role);
+
+ if(role==="passenger"){
+  const savedTrip=localStorage.getItem("vaygo_active_trip");
+  const output=document.getElementById("tripMessage");
+
+  if(savedTrip && output){
+   const trip=JSON.parse(savedTrip);
+   output.textContent="Viaje guardado:\n"+JSON.stringify(trip,null,2);
+  }
+ }
 }
 </script>
 </body>
