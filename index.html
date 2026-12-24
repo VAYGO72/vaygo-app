@@ -65,7 +65,32 @@ footer{text-align:center;color:#8996a8;padding:30px;font-size:12px}
 
 <script>
 const API = "https://vaygo-backend-production.up.railway.app";
+function obtenerUbicacion() {
+  if (!navigator.geolocation) {
+    alert("Tu iPhone no permite obtener la ubicación.");
+    return;
+  }
 
+  navigator.geolocation.getCurrentPosition(
+    (position) => {
+      const latitud = position.coords.latitude;
+      const longitud = position.coords.longitude;
+
+      alert(
+        "Ubicación obtenida correctamente:\n" +
+        latitud + ", " + longitud
+      );
+    },
+    (error) => {
+      alert("No se pudo obtener tu ubicación. Revisa los permisos de GPS.");
+    },
+    {
+      enableHighAccuracy: true,
+      timeout: 15000,
+      maximumAge: 0
+    }
+  );
+}
 const loginForm = document.getElementById("loginForm");
 const registerForm = document.getElementById("registerForm");
 const loginTab = document.getElementById("loginTab");
