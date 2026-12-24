@@ -24,11 +24,12 @@ button:disabled{opacity:.5}
 .tabs button{margin:0}
 .hidden{display:none}
 .note{font-size:13px;color:#65738a;line-height:1.5}
-#message,#tripMessage{white-space:pre-wrap;font-size:14px;line-height:1.5;margin-top:12px}
+#message,#tripMessage,#driverMessage{white-space:pre-wrap;font-size:14px;line-height:1.5;margin-top:12px}
 #map{height:330px;width:100%;border-radius:12px;margin:10px 0}
-.result{padding:12px;border:1px solid #dce3ed;border-radius:9px;margin:7px 0;font-size:14px;cursor:pointer}
-.result:active{background:#e8f1ff}
+.result,.tripCard{padding:13px;border:1px solid #dce3ed;border-radius:10px;margin:9px 0;font-size:14px}
 .locationTitle{font-weight:bold;color:#102747;margin-top:12px}
+.tripCard strong{color:#102747}
+.price{font-size:22px;font-weight:bold;color:#087BFF;margin:10px 0}
 </style>
 </head>
 <body>
@@ -63,18 +64,17 @@ button:disabled{opacity:.5}
 <div id="message"></div>
 </section>
 
+<!-- PASAJERO -->
 <section id="passenger" class="hidden">
 <div class="card">
 <h2>¿A dónde vamos?</h2>
 <p class="note">Puedes escribir las direcciones o elegir los puntos directamente en el mapa.</p>
-
 <div class="locationTitle">Punto de partida</div>
 <input id="pickupSearch" placeholder="Escribe dónde te recogeremos">
 <button id="searchPickup" class="secondary">Buscar punto de partida</button>
 <div id="pickupResults"></div>
 <button id="gpsButton">📍 Usar mi ubicación GPS</button>
 <p id="pickupStatus" class="note">Punto de partida pendiente.</p>
-
 <div class="locationTitle">Destino</div>
 <input id="destinationSearch" placeholder="Escribe tu destino">
 <button id="searchDestination" class="secondary">Buscar destino</button>
@@ -84,13 +84,12 @@ button:disabled{opacity:.5}
 
 <div class="card">
 <h2>Selecciona en el mapa</h2>
-<p class="note">Elige qué ubicación quieres ajustar y después toca el mapa para colocar el pin.</p>
 <select id="mapSelection">
 <option value="pickup">Mover pin del punto de partida</option>
 <option value="destination">Mover pin del destino</option>
 </select>
 <div id="map"></div>
-<p class="note">Puedes acercar, alejar y mover el mapa. Toca el lugar deseado para colocar el pin.</p>
+<p class="note">Toca el mapa para colocar cada pin.</p>
 </div>
 
 <div class="card">
@@ -106,10 +105,34 @@ button:disabled{opacity:.5}
 <option value="transfer">Transferencia</option>
 </select>
 <button id="requestButton">Solicitar viaje</button>
-<p class="note">La tarifa se calculará automáticamente. Por ahora aceptamos efectivo y transferencia.</p>
+<p class="note">Aceptamos efectivo y transferencia. Tarjeta no disponible por ahora.</p>
 <div id="tripMessage"></div>
 </div>
 <button id="logoutButton" class="secondary">Cerrar sesión</button>
+</section>
+
+<!-- CONDUCTOR -->
+<section id="driver" class="hidden">
+<div class="card">
+<h2>Panel del conductor</h2>
+<p class="note">Activa tu ubicación GPS para buscar solicitudes cercanas a un máximo de 3 km.</p>
+<button id="driverGpsButton">📍 Activar mi ubicación GPS</button>
+<p id="driverGpsStatus" class="note">Ubicación pendiente.</p>
+<button id="refreshTrips" class="secondary">Actualizar solicitudes</button>
+<div id="driverMessage"></div>
+</div>
+
+<div class="card">
+<h2>Solicitudes disponibles</h2>
+<p class="note">Los viajes disponibles aparecerán aquí cuando estés conectado y tengas ubicación GPS.</p>
+<div id="availableTrips">Activa tu GPS para comenzar.</div>
+</div>
+
+<div class="card">
+<h2>Mi viaje actual</h2>
+<div id="currentTrip">Todavía no has aceptado un viaje.</div>
+</div>
+<button id="driverLogout" class="secondary">Cerrar sesión</button>
 </section>
 
 <section id="otherRole" class="card hidden">
@@ -122,8 +145,10 @@ button:disabled{opacity:.5}
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const API="https://vaygo-backend-production.up.railway.app";
+
 const access=document.getElementById("access");
 const passenger=document.getElementById("passenger");
+const driver=document.getElementById("driver");
 const otherRole=document.getElementById("otherRole");
 const message=document.getElementById("message");
 
@@ -133,6 +158,12 @@ let destination=null;
 let map=null;
 let pickupMarker=null;
 let destinationMarker=null;
+
+let driverLat=null;
+let driverLng=null;
+let driverWatch=null;
+let refreshTimer=null;
+let currentTripId=null;
 
 function showLogin(){
  document.getElementById("loginForm").classList.remove("hidden");
@@ -149,15 +180,19 @@ document.getElementById("showRegister").onclick=showRegister;
 
 function showRole(role){
  access.classList.add("hidden");
+ passenger.classList.add("hidden");
+ driver.classList.add("hidden");
+ otherRole.classList.add("hidden");
+
  if(role==="passenger"){
   passenger.classList.remove("hidden");
-  otherRole.classList.add("hidden");
   setTimeout(initMap,300);
+ }else if(role==="driver"){
+  driver.classList.remove("hidden");
  }else{
-  passenger.classList.add("hidden");
   otherRole.classList.remove("hidden");
   document.getElementById("roleMessage").textContent=
-   role==="driver"?"Tu cuenta de conductor está creada. Estamos preparando tu pantalla de conductor.":"El panel administrativo se habilitará por separado.";
+   "El panel administrativo se habilitará por separado.";
  }
 }
 
@@ -165,7 +200,9 @@ async function apiRequest(path,method,body,auth=false){
  const headers={"Content-Type":"application/json"};
  if(auth) headers.Authorization="Bearer "+token;
  const response=await fetch(API+path,{
-  method,headers,body:body?JSON.stringify(body):undefined
+  method,
+  headers,
+  body:body?JSON.stringify(body):undefined
  });
  const data=await response.json();
  if(!response.ok) throw new Error(data.error||data.message||"Ocurrió un error.");
@@ -204,6 +241,7 @@ document.getElementById("registerForm").onsubmit=async function(e){
  }catch(error){message.textContent=error.message;}
 };
 
+/* MAPA DEL PASAJERO */
 function initMap(){
  if(map){
   map.invalidateSize();
@@ -308,11 +346,11 @@ document.getElementById("requestButton").onclick=async function(){
  const button=this;
  const output=document.getElementById("tripMessage");
  if(!pickup){
-  output.textContent="Primero selecciona tu punto de partida con GPS, búsqueda o mapa.";
+  output.textContent="Primero selecciona tu punto de partida.";
   return;
  }
  if(!destination){
-  output.textContent="Primero selecciona tu destino con búsqueda o mapa.";
+  output.textContent="Primero selecciona tu destino.";
   return;
  }
  button.disabled=true;
@@ -334,16 +372,153 @@ document.getElementById("requestButton").onclick=async function(){
  }
 };
 
+/* PANEL DEL CONDUCTOR */
+document.getElementById("driverGpsButton").onclick=function(){
+ const status=document.getElementById("driverGpsStatus");
+
+ if(!navigator.geolocation){
+  status.textContent="Este navegador no permite obtener ubicación.";
+  return;
+ }
+
+ status.textContent="Obteniendo ubicación GPS...";
+
+ navigator.geolocation.getCurrentPosition(async position=>{
+  driverLat=position.coords.latitude;
+  driverLng=position.coords.longitude;
+
+  status.textContent="GPS activo. Ubicación obtenida correctamente.";
+
+  await loadAvailableTrips();
+
+  if(refreshTimer) clearInterval(refreshTimer);
+  refreshTimer=setInterval(()=>{
+   if(driverLat!==null && currentTripId===null){
+    loadAvailableTrips();
+   }
+  },10000);
+
+ },error=>{
+  status.textContent="No se pudo obtener GPS. Revisa los permisos de Safari.";
+ },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+};
+
+async function loadAvailableTrips(){
+ const output=document.getElementById("availableTrips");
+ const status=document.getElementById("driverMessage");
+
+ if(driverLat===null || driverLng===null){
+  output.textContent="Primero activa tu GPS.";
+  return;
+ }
+
+ status.textContent="Buscando solicitudes cercanas...";
+
+ try{
+  const data=await apiRequest(
+   "/api/trips/available?lat="+encodeURIComponent(driverLat)+"&lng="+encodeURIComponent(driverLng),
+   "GET",
+   null,
+   true
+  );
+
+  const trips=data.trips||[];
+
+  if(!trips.length){
+   output.textContent="No hay solicitudes disponibles cerca de ti.";
+   status.textContent="Búsqueda actualizada.";
+   return;
+  }
+
+  output.innerHTML="";
+
+  trips.forEach(trip=>{
+   const card=document.createElement("div");
+   card.className="tripCard";
+
+   const price=Number(trip.quoted_total||0).toFixed(2);
+   const distance=trip.distance_km??"No disponible";
+   const pickupDistance=trip.pickup_distance_km??trip.pickup_distance??"No disponible";
+   const vehicle=trip.vehicle_type==="motorcycle"?"Motocicleta":"Automóvil";
+
+   const heading=document.createElement("strong");
+   heading.textContent="Solicitud #"+String(trip.id).slice(0,8);
+
+   const details=document.createElement("p");
+   details.textContent="Vehículo: "+vehicle+
+    "\nDistancia del viaje: "+distance+" km"+
+    "\nDistancia a recogida: "+pickupDistance+" km"+
+    "\nPago: "+(trip.payment_method==="cash"?"Efectivo":"Transferencia");
+
+   const amount=document.createElement("div");
+   amount.className="price";
+   amount.textContent="$"+price+" MXN";
+
+   const accept=document.createElement("button");
+   accept.textContent="Aceptar viaje";
+   accept.onclick=()=>acceptTrip(trip.id,accept);
+
+   card.append(heading,details,amount,accept);
+   output.appendChild(card);
+  });
+
+  status.textContent="Solicitudes actualizadas.";
+ }catch(error){
+  output.textContent="No se pudieron cargar las solicitudes.";
+  status.textContent=error.message;
+ }
+}
+
+async function acceptTrip(id,button){
+ if(!confirm("¿Deseas aceptar este viaje?")) return;
+
+ button.disabled=true;
+ button.textContent="Aceptando...";
+
+ try{
+  const data=await apiRequest("/api/trips/"+encodeURIComponent(id)+"/accept","POST",{},true);
+
+  currentTripId=id;
+
+  document.getElementById("currentTrip").textContent=
+   "¡Viaje aceptado!\n"+JSON.stringify(data,null,2);
+
+  document.getElementById("availableTrips").textContent=
+   "Ya aceptaste un viaje.";
+
+  document.getElementById("driverMessage").textContent=
+   "Viaje aceptado correctamente.";
+
+  if(refreshTimer){
+   clearInterval(refreshTimer);
+   refreshTimer=null;
+  }
+ }catch(error){
+  document.getElementById("driverMessage").textContent=error.message;
+  button.disabled=false;
+  button.textContent="Aceptar viaje";
+ }
+}
+
+document.getElementById("refreshTrips").onclick=loadAvailableTrips;
+
 function logout(){
+ if(refreshTimer) clearInterval(refreshTimer);
+ if(driverWatch!==null && navigator.geolocation){
+  navigator.geolocation.clearWatch(driverWatch);
+ }
  localStorage.removeItem("vaygo_token");
  localStorage.removeItem("vaygo_role");
  token=null;
  passenger.classList.add("hidden");
+ driver.classList.add("hidden");
  otherRole.classList.add("hidden");
  access.classList.remove("hidden");
  showLogin();
 }
+
 document.getElementById("logoutButton").onclick=logout;
+document.getElementById("driverLogout").onclick=logout;
 document.getElementById("logoutOther").onclick=logout;
 
 if(token){
