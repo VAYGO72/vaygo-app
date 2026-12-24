@@ -20,7 +20,7 @@ p{color:#68788e;line-height:1.5}
 input,select{width:100%;padding:15px;margin:8px 0;border:1px solid #d5deea;border-radius:11px;font-size:16px;background:white}
 button{border:0;background:#087BFF;color:white;padding:15px;border-radius:11px;font-size:16px;font-weight:bold;cursor:pointer}
 .submit{width:100%;margin-top:12px}
-.hidden{display:none}
+.hidden{display:none!important}
 #message{margin-top:18px;text-align:center;font-weight:bold}
 footer{text-align:center;color:#8996a8;padding:30px;font-size:12px}
 </style>
@@ -30,23 +30,24 @@ footer{text-align:center;color:#8996a8;padding:30px;font-size:12px}
 <div class="logo">VAYGO</div>
 <div>Muévete a tu manera</div>
 </header>
+
 <main>
 <h2>Bienvenido a VAYGO</h2>
 <p>Regístrate o inicia sesión para continuar.</p>
 
 <div class="tabs">
-<button id="loginTab" class="active" onclick="showForm('login')">Iniciar sesión</button>
-<button id="registerTab" onclick="showForm('register')">Crear cuenta</button>
+<button type="button" id="loginTab" class="active">Iniciar sesión</button>
+<button type="button" id="registerTab">Crear cuenta</button>
 </div>
 
 <form id="loginForm">
 <input id="loginEmail" type="email" placeholder="Correo electrónico" required>
 <input id="loginPassword" type="password" placeholder="Contraseña" required>
-<button class="submit">Entrar</button>
+<button class="submit" type="submit">Entrar</button>
 </form>
 
 <form id="registerForm" class="hidden">
-<input id="name" placeholder="Nombre completo" required>
+<input id="name" type="text" placeholder="Nombre completo" required>
 <input id="email" type="email" placeholder="Correo electrónico" required>
 <input id="password" type="password" placeholder="Contraseña (mínimo 8 caracteres)" minlength="8" required>
 <select id="role" required>
@@ -54,98 +55,82 @@ footer{text-align:center;color:#8996a8;padding:30px;font-size:12px}
 <option value="passenger">Pasajero</option>
 <option value="driver">Conductor</option>
 </select>
-<button class="submit">Crear cuenta</button>
+<button class="submit" type="submit">Crear cuenta</button>
 </form>
 
 <div id="message"></div>
 </main>
+
 <footer>VAYGO © 2026 · Mazatlán, Sinaloa</footer>
 
 <script>
-const API="https://vaygo-backend-production.up.railway.app";
+const API = "https://vaygo-backend-production.up.railway.app";
+
+const loginForm = document.getElementById("loginForm");
+const registerForm = document.getElementById("registerForm");
+const loginTab = document.getElementById("loginTab");
+const registerTab = document.getElementById("registerTab");
+const message = document.getElementById("message");
 
 function showForm(type) {
-  const login = document.getElementById("loginForm");
-  const register = document.getElementById("registerForm");
-  const loginButton = document.getElementById("loginTab");
-  const registerButton = document.getElementById("registerTab");
-  const messageBox = document.getElementById("message");
-
-  login.classList.toggle("hidden", type !== "login");
-  register.classList.toggle("hidden", type !== "register");
-
-  loginButton.classList.toggle("active", type === "login");
-  registerButton.classList.toggle("active", type === "register");
-
-  messageBox.textContent = "";
+  loginForm.classList.toggle("hidden", type !== "login");
+  registerForm.classList.toggle("hidden", type !== "register");
+  loginTab.classList.toggle("active", type === "login");
+  registerTab.classList.toggle("active", type === "register");
+  message.textContent = "";
 }
 
-loginForm.addEventListener("submit",async e=>{
-e.preventDefault();
-message.textContent="Conectando...";
-try{
-const r=await fetch(API+"/api/auth/login",{
-method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify({
-email:loginEmail.value,
-password:loginPassword.value
-})
-});
-const data=await r.json();
-if(!r.ok)throw new Error(data.error||data.message||"No se pudo iniciar sesión");
-if(data.token)localStorage.setItem("vaygo_token",data.token);
-message.textContent=data.message||"Sesión iniciada correctamente";
-}catch(err){message.textContent=err.message}
-});
-body:JSON.stringify({
-name:document.getElementById("name").value,
-email:document.getElementById("email").value,
-password:document.getElementById("password").value,
-role:document.getElementById("role").value
-})
-registerForm.addEventListener("submit", async (e) => {
+loginTab.addEventListener("click", () => showForm("login"));
+registerTab.addEventListener("click", () => showForm("register"));
+
+loginForm.addEventListener("submit", async (e) => {
   e.preventDefault();
-
-  const nombre = document.getElementById("name").value.trim();
-  const correo = document.getElementById("email").value.trim();
-  const clave = document.getElementById("password").value;
-  const tipo = document.getElementById("role").value;
-
-  message.textContent = "Creando cuenta...";
+  message.textContent = "Conectando...";
 
   try {
-    const respuesta = await fetch(API + "/api/auth/register", {
+    const response = await fetch(API + "/api/auth/login", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
+      headers: {"Content-Type": "application/json"},
       body: JSON.stringify({
-        name: nombre,
-        email: correo,
-        password: clave,
-        role: tipo
+        email: document.getElementById("loginEmail").value.trim(),
+        password: document.getElementById("loginPassword").value
       })
     });
 
-    const datos = await respuesta.json();
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Error al iniciar sesión");
 
-    if (!respuesta.ok) {
-      throw new Error(datos.error || "Error al crear cuenta");
-    }
-
-    message.textContent = "¡Cuenta creada correctamente!";
-    registerForm.reset();
-
+    if (data.token) localStorage.setItem("vaygo_token", data.token);
+    message.textContent = "Inicio de sesión correcto";
   } catch (error) {
     message.textContent = error.message;
   }
 });
-const data=await r.json();
-if(!r.ok)throw new Error(data.error||data.message||"No se pudo crear la cuenta");
-message.textContent=data.message||"Cuenta creada correctamente";
-showForm("login");
-}catch(err){message.textContent=err.message}
+
+registerForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  message.textContent = "Creando cuenta...";
+
+  try {
+    const response = await fetch(API + "/api/auth/register", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        name: document.getElementById("name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        password: document.getElementById("password").value,
+        role: document.getElementById("role").value
+      })
+    });
+
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Error al crear cuenta");
+
+    message.textContent = "¡Cuenta creada correctamente!";
+    registerForm.reset();
+  } catch (error) {
+    message.textContent = error.message;
+  }
 });
 </script>
 </body>
