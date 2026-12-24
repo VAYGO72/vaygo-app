@@ -6,24 +6,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102747">
 <title>VAYGO</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f2f5fa;font-family:Arial,sans-serif;color:#17243a}
 header{background:#102747;color:white;padding:22px;text-align:center}
 header h1{margin:0;font-size:30px;letter-spacing:2px}
 header p{margin:6px 0 0;color:#cbd8ed}
-main{max-width:480px;margin:22px auto;padding:0 15px}
-.card{background:white;padding:22px;border-radius:16px;box-shadow:0 4px 18px #00000012;margin-bottom:16px}
+main{max-width:520px;margin:22px auto;padding:0 14px}
+.card{background:white;padding:19px;border-radius:16px;box-shadow:0 4px 18px #00000012;margin-bottom:16px}
 h2{margin-top:0;color:#102747}
-input,select{width:100%;padding:14px;margin:7px 0 14px;border:1px solid #ccd5e2;border-radius:9px;font-size:16px;background:white}
-button{width:100%;padding:15px;border:0;border-radius:10px;background:#087BFF;color:white;font-size:16px;font-weight:bold;margin:7px 0;cursor:pointer}
+input,select{width:100%;padding:14px;margin:7px 0 12px;border:1px solid #ccd5e2;border-radius:9px;font-size:16px;background:white}
+button{width:100%;padding:14px;border:0;border-radius:10px;background:#087BFF;color:white;font-size:16px;font-weight:bold;margin:6px 0;cursor:pointer}
 button.secondary{background:#e8f1ff;color:#075fc4}
 button:disabled{opacity:.5}
 .tabs{display:flex;gap:8px;margin-bottom:15px}
 .tabs button{margin:0}
 .hidden{display:none}
 .note{font-size:13px;color:#65738a;line-height:1.5}
-#message{white-space:pre-wrap;font-size:14px;line-height:1.5;margin-top:12px}
+#message,#tripMessage{white-space:pre-wrap;font-size:14px;line-height:1.5;margin-top:12px}
+#map{height:330px;width:100%;border-radius:12px;margin:10px 0}
+.result{padding:12px;border:1px solid #dce3ed;border-radius:9px;margin:7px 0;font-size:14px;cursor:pointer}
+.result:active{background:#e8f1ff}
+.locationTitle{font-weight:bold;color:#102747;margin-top:12px}
 </style>
 </head>
 <body>
@@ -38,14 +43,12 @@ button:disabled{opacity:.5}
 <button id="showLogin">Iniciar sesión</button>
 <button id="showRegister" class="secondary">Crear cuenta</button>
 </div>
-
 <form id="loginForm">
 <h2>Bienvenido</h2>
 <input id="loginEmail" type="email" placeholder="Correo electrónico" required>
 <input id="loginPassword" type="password" placeholder="Contraseña" required>
 <button type="submit">Entrar</button>
 </form>
-
 <form id="registerForm" class="hidden">
 <h2>Crear cuenta VAYGO</h2>
 <input id="registerName" placeholder="Nombre completo" required>
@@ -63,15 +66,35 @@ button:disabled{opacity:.5}
 <section id="passenger" class="hidden">
 <div class="card">
 <h2>¿A dónde vamos?</h2>
-<p class="note">Primero obtén tu ubicación actual para establecer el punto de recogida.</p>
-<button id="gpsButton">📍 Obtener mi ubicación</button>
-<p id="gpsStatus" class="note">Ubicación pendiente.</p>
+<p class="note">Puedes escribir las direcciones o elegir los puntos directamente en el mapa.</p>
+
+<div class="locationTitle">Punto de partida</div>
+<input id="pickupSearch" placeholder="Escribe dónde te recogeremos">
+<button id="searchPickup" class="secondary">Buscar punto de partida</button>
+<div id="pickupResults"></div>
+<button id="gpsButton">📍 Usar mi ubicación GPS</button>
+<p id="pickupStatus" class="note">Punto de partida pendiente.</p>
+
+<div class="locationTitle">Destino</div>
+<input id="destinationSearch" placeholder="Escribe tu destino">
+<button id="searchDestination" class="secondary">Buscar destino</button>
+<div id="destinationResults"></div>
+<p id="destinationStatus" class="note">Destino pendiente.</p>
 </div>
 
 <div class="card">
-<h2>Tu viaje</h2>
-<label>Destino</label>
-<input id="destination" placeholder="Escribe la dirección de destino">
+<h2>Selecciona en el mapa</h2>
+<p class="note">Elige qué ubicación quieres ajustar y después toca el mapa para colocar el pin.</p>
+<select id="mapSelection">
+<option value="pickup">Mover pin del punto de partida</option>
+<option value="destination">Mover pin del destino</option>
+</select>
+<div id="map"></div>
+<p class="note">Puedes acercar, alejar y mover el mapa. Toca el lugar deseado para colocar el pin.</p>
+</div>
+
+<div class="card">
+<h2>Detalles del viaje</h2>
 <label>Tipo de vehículo</label>
 <select id="vehicle">
 <option value="car">Automóvil</option>
@@ -83,7 +106,7 @@ button:disabled{opacity:.5}
 <option value="transfer">Transferencia</option>
 </select>
 <button id="requestButton">Solicitar viaje</button>
-<p class="note">La tarifa se calculará automáticamente. No se acepta tarjeta por el momento.</p>
+<p class="note">La tarifa se calculará automáticamente. Por ahora aceptamos efectivo y transferencia.</p>
 <div id="tripMessage"></div>
 </div>
 <button id="logoutButton" class="secondary">Cerrar sesión</button>
@@ -96,16 +119,20 @@ button:disabled{opacity:.5}
 </section>
 </main>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const API="https://vaygo-backend-production.up.railway.app";
-
 const access=document.getElementById("access");
 const passenger=document.getElementById("passenger");
 const otherRole=document.getElementById("otherRole");
 const message=document.getElementById("message");
+
 let token=localStorage.getItem("vaygo_token");
-let pickupLat=null;
-let pickupLng=null;
+let pickup=null;
+let destination=null;
+let map=null;
+let pickupMarker=null;
+let destinationMarker=null;
 
 function showLogin(){
  document.getElementById("loginForm").classList.remove("hidden");
@@ -125,6 +152,7 @@ function showRole(role){
  if(role==="passenger"){
   passenger.classList.remove("hidden");
   otherRole.classList.add("hidden");
+  setTimeout(initMap,300);
  }else{
   passenger.classList.add("hidden");
   otherRole.classList.remove("hidden");
@@ -137,9 +165,7 @@ async function apiRequest(path,method,body,auth=false){
  const headers={"Content-Type":"application/json"};
  if(auth) headers.Authorization="Bearer "+token;
  const response=await fetch(API+path,{
-  method,
-  headers,
-  body:body?JSON.stringify(body):undefined
+  method,headers,body:body?JSON.stringify(body):undefined
  });
  const data=await response.json();
  if(!response.ok) throw new Error(data.error||data.message||"Ocurrió un error.");
@@ -173,61 +199,136 @@ document.getElementById("registerForm").onsubmit=async function(e){
    password:document.getElementById("registerPassword").value,
    role:document.getElementById("registerRole").value
   });
-  message.textContent="Cuenta creada correctamente. Ahora inicia sesión.";
   showLogin();
+  message.textContent="Cuenta creada. Ahora inicia sesión.";
  }catch(error){message.textContent=error.message;}
 };
 
+function initMap(){
+ if(map){
+  map.invalidateSize();
+  return;
+ }
+ map=L.map("map").setView([23.2494,-106.4111],13);
+ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+  maxZoom:19,
+  attribution:"© OpenStreetMap"
+ }).addTo(map);
+
+ map.on("click",function(e){
+  const point={lat:e.latlng.lat,lng:e.latlng.lng};
+  if(document.getElementById("mapSelection").value==="pickup"){
+   setPickup(point,"Punto elegido en el mapa");
+  }else{
+   setDestination(point,"Destino elegido en el mapa");
+  }
+ });
+}
+
+function setPickup(point,label){
+ pickup=point;
+ if(pickupMarker) pickupMarker.setLatLng([point.lat,point.lng]);
+ else pickupMarker=L.marker([point.lat,point.lng]).addTo(map).bindPopup("Punto de partida");
+ document.getElementById("pickupStatus").textContent=label+" ✓";
+ map.setView([point.lat,point.lng],15);
+}
+
+function setDestination(point,label){
+ destination=point;
+ if(destinationMarker) destinationMarker.setLatLng([point.lat,point.lng]);
+ else destinationMarker=L.marker([point.lat,point.lng]).addTo(map).bindPopup("Destino");
+ document.getElementById("destinationStatus").textContent=label+" ✓";
+ map.setView([point.lat,point.lng],15);
+}
+
 document.getElementById("gpsButton").onclick=function(){
- const status=document.getElementById("gpsStatus");
+ const status=document.getElementById("pickupStatus");
  if(!navigator.geolocation){
   status.textContent="Este navegador no permite obtener ubicación.";
   return;
  }
  status.textContent="Obteniendo ubicación...";
  navigator.geolocation.getCurrentPosition(position=>{
-  pickupLat=position.coords.latitude;
-  pickupLng=position.coords.longitude;
-  status.textContent="Ubicación obtenida correctamente.";
+  setPickup({
+   lat:position.coords.latitude,
+   lng:position.coords.longitude
+  },"Ubicación GPS obtenida");
  },()=>{
-  status.textContent="No se pudo obtener la ubicación. Revisa el permiso de GPS de Safari.";
+  status.textContent="No se pudo obtener GPS. Revisa los permisos de Safari.";
  },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
 };
 
+async function searchPlace(query,resultsId,kind){
+ const results=document.getElementById(resultsId);
+ if(!query.trim()){
+  results.textContent="Escribe una dirección primero.";
+  return;
+ }
+ results.textContent="Buscando lugares...";
+ try{
+  const url="https://photon.komoot.io/api/?q="+encodeURIComponent(query+" Mazatlán Sinaloa Mexico")+"&lat=23.2494&lon=-106.4111&limit=5";
+  const response=await fetch(url);
+  if(!response.ok) throw new Error("No se pudo realizar la búsqueda.");
+  const data=await response.json();
+  results.innerHTML="";
+  if(!data.features||!data.features.length){
+   results.textContent="No encontramos resultados. Prueba con otra dirección.";
+   return;
+  }
+  data.features.forEach(feature=>{
+   const p=feature.properties;
+   const name=[p.name,p.street,p.housenumber,p.district,p.city,p.state].filter(Boolean).join(", ");
+   const item=document.createElement("div");
+   item.className="result";
+   item.textContent=name||"Lugar encontrado";
+   item.onclick=()=>{
+    const point={
+     lat:feature.geometry.coordinates[1],
+     lng:feature.geometry.coordinates[0]
+    };
+    if(kind==="pickup") setPickup(point,"Punto seleccionado");
+    else setDestination(point,"Destino seleccionado");
+    results.innerHTML="";
+   };
+   results.appendChild(item);
+  });
+ }catch(error){
+  results.textContent=error.message+" Puedes seleccionar el punto directamente en el mapa.";
+ }
+}
+
+document.getElementById("searchPickup").onclick=()=>searchPlace(
+ document.getElementById("pickupSearch").value,"pickupResults","pickup"
+);
+document.getElementById("searchDestination").onclick=()=>searchPlace(
+ document.getElementById("destinationSearch").value,"destinationResults","destination"
+);
+
 document.getElementById("requestButton").onclick=async function(){
  const button=this;
- const tripMessage=document.getElementById("tripMessage");
- const destination=document.getElementById("destination").value.trim();
-
- if(pickupLat===null||pickupLng===null){
-  tripMessage.textContent="Primero obtén tu ubicación GPS.";
+ const output=document.getElementById("tripMessage");
+ if(!pickup){
+  output.textContent="Primero selecciona tu punto de partida con GPS, búsqueda o mapa.";
   return;
  }
  if(!destination){
-  tripMessage.textContent="Escribe tu destino.";
+  output.textContent="Primero selecciona tu destino con búsqueda o mapa.";
   return;
  }
-
  button.disabled=true;
- tripMessage.textContent="Buscando el destino...";
+ output.textContent="Enviando solicitud...";
  try{
-  const url="https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=mx&q="+encodeURIComponent(destination+" Mazatlán Sinaloa");
-  const geoResponse=await fetch(url);
-  const places=await geoResponse.json();
-  if(!places.length) throw new Error("No encontramos ese destino. Intenta escribir una dirección más completa.");
-
   const trip=await apiRequest("/api/trips","POST",{
    vehicle_type:document.getElementById("vehicle").value,
-   pickup_lat:pickupLat,
-   pickup_lng:pickupLng,
-   destination_lat:Number(places[0].lat),
-   destination_lng:Number(places[0].lon),
+   pickup_lat:pickup.lat,
+   pickup_lng:pickup.lng,
+   destination_lat:destination.lat,
+   destination_lng:destination.lng,
    payment_method:document.getElementById("payment").value
   },true);
-
-  tripMessage.textContent="¡Solicitud enviada!\\n"+JSON.stringify(trip,null,2);
+  output.textContent="¡Solicitud enviada!\n"+JSON.stringify(trip,null,2);
  }catch(error){
-  tripMessage.textContent=error.message;
+  output.textContent=error.message;
  }finally{
   button.disabled=false;
  }
@@ -246,8 +347,8 @@ document.getElementById("logoutButton").onclick=logout;
 document.getElementById("logoutOther").onclick=logout;
 
 if(token){
- const savedRole=localStorage.getItem("vaygo_role");
- if(savedRole) showRole(savedRole);
+ const role=localStorage.getItem("vaygo_role");
+ if(role) showRole(role);
 }
 </script>
 </body>
