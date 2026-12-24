@@ -64,12 +64,20 @@ footer{text-align:center;color:#8996a8;padding:30px;font-size:12px}
 <script>
 const API="https://vaygo-backend-production.up.railway.app";
 
-function showForm(type){
-loginForm.classList.toggle("hidden",type!=="login");
-registerForm.classList.toggle("hidden",type!=="register");
-loginTab.classList.toggle("active",type==="login");
-registerTab.classList.toggle("active",type==="register");
-message.textContent="";
+function showForm(type) {
+  const login = document.getElementById("loginForm");
+  const register = document.getElementById("registerForm");
+  const loginButton = document.getElementById("loginTab");
+  const registerButton = document.getElementById("registerTab");
+  const messageBox = document.getElementById("message");
+
+  login.classList.toggle("hidden", type !== "login");
+  register.classList.toggle("hidden", type !== "register");
+
+  loginButton.classList.toggle("active", type === "login");
+  registerButton.classList.toggle("active", type === "register");
+
+  messageBox.textContent = "";
 }
 
 loginForm.addEventListener("submit",async e=>{
