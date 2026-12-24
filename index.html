@@ -364,7 +364,8 @@ document.getElementById("requestButton").onclick=async function(){
    destination_lng:destination.lng,
    payment_method:document.getElementById("payment").value
   },true);
-  output.textContent="¡Solicitud enviada!\n"+JSON.stringify(trip,null,2);
+  localStorage.setItem("vaygo_active_trip", JSON.stringify(trip.trip || trip));
+output.textContent="¡Solicitud enviada!\n"+JSON.stringify(trip,null,2);
  }catch(error){
   output.textContent=error.message;
  }finally{
