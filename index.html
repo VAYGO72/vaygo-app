@@ -8,161 +8,247 @@
 <title>VAYGO</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f3f6fb;font-family:Arial,sans-serif;color:#102747}
-header{background:#102747;color:white;padding:30px 22px;border-radius:0 0 26px 26px}
-.logo{font-size:34px;font-weight:900;letter-spacing:3px}
-main{max-width:450px;margin:auto;padding:24px 20px}
-h2{margin-bottom:8px}
-p{color:#68788e;line-height:1.5}
-.tabs{display:flex;gap:10px;margin:22px 0}
-.tabs button{flex:1;background:#dce7f5;color:#102747}
-.tabs button.active{background:#087BFF;color:white}
-input,select{width:100%;padding:15px;margin:8px 0;border:1px solid #d5deea;border-radius:11px;font-size:16px;background:white}
-button{border:0;background:#087BFF;color:white;padding:15px;border-radius:11px;font-size:16px;font-weight:bold;cursor:pointer}
-.submit{width:100%;margin-top:12px}
-.hidden{display:none!important}
-#message{margin-top:18px;text-align:center;font-weight:bold}
-footer{text-align:center;color:#8996a8;padding:30px;font-size:12px}
+body{margin:0;background:#f2f5fa;font-family:Arial,sans-serif;color:#17243a}
+header{background:#102747;color:white;padding:22px;text-align:center}
+header h1{margin:0;font-size:30px;letter-spacing:2px}
+header p{margin:6px 0 0;color:#cbd8ed}
+main{max-width:480px;margin:22px auto;padding:0 15px}
+.card{background:white;padding:22px;border-radius:16px;box-shadow:0 4px 18px #00000012;margin-bottom:16px}
+h2{margin-top:0;color:#102747}
+input,select{width:100%;padding:14px;margin:7px 0 14px;border:1px solid #ccd5e2;border-radius:9px;font-size:16px;background:white}
+button{width:100%;padding:15px;border:0;border-radius:10px;background:#087BFF;color:white;font-size:16px;font-weight:bold;margin:7px 0;cursor:pointer}
+button.secondary{background:#e8f1ff;color:#075fc4}
+button:disabled{opacity:.5}
+.tabs{display:flex;gap:8px;margin-bottom:15px}
+.tabs button{margin:0}
+.hidden{display:none}
+.note{font-size:13px;color:#65738a;line-height:1.5}
+#message{white-space:pre-wrap;font-size:14px;line-height:1.5;margin-top:12px}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">VAYGO</div>
-<div>Muévete a tu manera</div>
+<h1>VAYGO</h1>
+<p>Muévete a tu manera</p>
 </header>
 
 <main>
-<h2>Bienvenido a VAYGO</h2>
-<p>Regístrate o inicia sesión para continuar.</p>
-
+<section id="access" class="card">
 <div class="tabs">
-<button type="button" id="loginTab" class="active">Iniciar sesión</button>
-<button type="button" id="registerTab">Crear cuenta</button>
+<button id="showLogin">Iniciar sesión</button>
+<button id="showRegister" class="secondary">Crear cuenta</button>
 </div>
 
 <form id="loginForm">
+<h2>Bienvenido</h2>
 <input id="loginEmail" type="email" placeholder="Correo electrónico" required>
 <input id="loginPassword" type="password" placeholder="Contraseña" required>
-<button class="submit" type="submit">Entrar</button>
+<button type="submit">Entrar</button>
 </form>
 
 <form id="registerForm" class="hidden">
-<input id="name" type="text" placeholder="Nombre completo" required>
-<input id="email" type="email" placeholder="Correo electrónico" required>
-<input id="password" type="password" placeholder="Contraseña (mínimo 8 caracteres)" minlength="8" required>
-<select id="role" required>
-<option value="">Selecciona tu modo</option>
+<h2>Crear cuenta VAYGO</h2>
+<input id="registerName" placeholder="Nombre completo" required>
+<input id="registerEmail" type="email" placeholder="Correo electrónico" required>
+<input id="registerPassword" type="password" placeholder="Contraseña" required>
+<select id="registerRole">
 <option value="passenger">Pasajero</option>
 <option value="driver">Conductor</option>
 </select>
-<button class="submit" type="submit">Crear cuenta</button>
+<button type="submit">Registrarme</button>
 </form>
-
 <div id="message"></div>
+</section>
+
+<section id="passenger" class="hidden">
+<div class="card">
+<h2>¿A dónde vamos?</h2>
+<p class="note">Primero obtén tu ubicación actual para establecer el punto de recogida.</p>
+<button id="gpsButton">📍 Obtener mi ubicación</button>
+<p id="gpsStatus" class="note">Ubicación pendiente.</p>
+</div>
+
+<div class="card">
+<h2>Tu viaje</h2>
+<label>Destino</label>
+<input id="destination" placeholder="Escribe la dirección de destino">
+<label>Tipo de vehículo</label>
+<select id="vehicle">
+<option value="car">Automóvil</option>
+<option value="motorcycle">Motocicleta</option>
+</select>
+<label>Forma de pago</label>
+<select id="payment">
+<option value="cash">Efectivo</option>
+<option value="transfer">Transferencia</option>
+</select>
+<button id="requestButton">Solicitar viaje</button>
+<p class="note">La tarifa se calculará automáticamente. No se acepta tarjeta por el momento.</p>
+<div id="tripMessage"></div>
+</div>
+<button id="logoutButton" class="secondary">Cerrar sesión</button>
+</section>
+
+<section id="otherRole" class="card hidden">
+<h2>Bienvenido a VAYGO</h2>
+<p id="roleMessage"></p>
+<button id="logoutOther" class="secondary">Cerrar sesión</button>
+</section>
 </main>
 
-<footer>VAYGO © 2026 · Mazatlán, Sinaloa</footer>
-
 <script>
-const API = "https://vaygo-backend-production.up.railway.app";
-function obtenerUbicacion() {
-  if (!navigator.geolocation) {
-    alert("Tu iPhone no permite obtener la ubicación.");
-    return;
-  }
+const API="https://vaygo-backend-production.up.railway.app";
 
-  navigator.geolocation.getCurrentPosition(
-    (position) => {
-      const latitud = position.coords.latitude;
-      const longitud = position.coords.longitude;
+const access=document.getElementById("access");
+const passenger=document.getElementById("passenger");
+const otherRole=document.getElementById("otherRole");
+const message=document.getElementById("message");
+let token=localStorage.getItem("vaygo_token");
+let pickupLat=null;
+let pickupLng=null;
 
-      alert(
-        "Ubicación obtenida correctamente:\n" +
-        latitud + ", " + longitud
-      );
-    },
-    (error) => {
-      alert("No se pudo obtener tu ubicación. Revisa los permisos de GPS.");
-    },
-    {
-      enableHighAccuracy: true,
-      timeout: 15000,
-      maximumAge: 0
-    }
-  );
+function showLogin(){
+ document.getElementById("loginForm").classList.remove("hidden");
+ document.getElementById("registerForm").classList.add("hidden");
+ message.textContent="";
 }
-const loginForm = document.getElementById("loginForm");
-const registerForm = document.getElementById("registerForm");
-const loginTab = document.getElementById("loginTab");
-const registerTab = document.getElementById("registerTab");
-const message = document.getElementById("message");
+function showRegister(){
+ document.getElementById("registerForm").classList.remove("hidden");
+ document.getElementById("loginForm").classList.add("hidden");
+ message.textContent="";
+}
+document.getElementById("showLogin").onclick=showLogin;
+document.getElementById("showRegister").onclick=showRegister;
 
-function showForm(type) {
-  loginForm.classList.toggle("hidden", type !== "login");
-  registerForm.classList.toggle("hidden", type !== "register");
-  loginTab.classList.toggle("active", type === "login");
-  registerTab.classList.toggle("active", type === "register");
-  message.textContent = "";
+function showRole(role){
+ access.classList.add("hidden");
+ if(role==="passenger"){
+  passenger.classList.remove("hidden");
+  otherRole.classList.add("hidden");
+ }else{
+  passenger.classList.add("hidden");
+  otherRole.classList.remove("hidden");
+  document.getElementById("roleMessage").textContent=
+   role==="driver"?"Tu cuenta de conductor está creada. Estamos preparando tu pantalla de conductor.":"El panel administrativo se habilitará por separado.";
+ }
 }
 
-loginTab.addEventListener("click", () => showForm("login"));
-registerTab.addEventListener("click", () => showForm("register"));
-const botonGPS = document.createElement("button");
-botonGPS.type = "button";
-botonGPS.textContent = "📍 Probar ubicación GPS";
-botonGPS.style.width = "100%";
-botonGPS.style.marginTop = "15px";
-botonGPS.onclick = obtenerUbicacion;
-document.querySelector("main").appendChild(botonGPS);
-loginForm.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  message.textContent = "Conectando...";
+async function apiRequest(path,method,body,auth=false){
+ const headers={"Content-Type":"application/json"};
+ if(auth) headers.Authorization="Bearer "+token;
+ const response=await fetch(API+path,{
+  method,
+  headers,
+  body:body?JSON.stringify(body):undefined
+ });
+ const data=await response.json();
+ if(!response.ok) throw new Error(data.error||data.message||"Ocurrió un error.");
+ return data;
+}
 
-  try {
-    const response = await fetch(API + "/api/auth/login", {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({
-        email: document.getElementById("loginEmail").value.trim(),
-        password: document.getElementById("loginPassword").value
-      })
-    });
+document.getElementById("loginForm").onsubmit=async function(e){
+ e.preventDefault();
+ message.textContent="Iniciando sesión...";
+ try{
+  const data=await apiRequest("/api/auth/login","POST",{
+   email:document.getElementById("loginEmail").value,
+   password:document.getElementById("loginPassword").value
+  });
+  token=data.token;
+  localStorage.setItem("vaygo_token",token);
+  const role=data.user?.role;
+  if(!role) throw new Error("No se recibió el tipo de cuenta.");
+  localStorage.setItem("vaygo_role",role);
+  showRole(role);
+ }catch(error){message.textContent=error.message;}
+};
 
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error || "Error al iniciar sesión");
+document.getElementById("registerForm").onsubmit=async function(e){
+ e.preventDefault();
+ message.textContent="Creando cuenta...";
+ try{
+  await apiRequest("/api/auth/register","POST",{
+   name:document.getElementById("registerName").value,
+   email:document.getElementById("registerEmail").value,
+   password:document.getElementById("registerPassword").value,
+   role:document.getElementById("registerRole").value
+  });
+  message.textContent="Cuenta creada correctamente. Ahora inicia sesión.";
+  showLogin();
+ }catch(error){message.textContent=error.message;}
+};
 
-    if (data.token) localStorage.setItem("vaygo_token", data.token);
-    message.textContent = "Inicio de sesión correcto";
-  } catch (error) {
-    message.textContent = error.message;
-  }
-});
+document.getElementById("gpsButton").onclick=function(){
+ const status=document.getElementById("gpsStatus");
+ if(!navigator.geolocation){
+  status.textContent="Este navegador no permite obtener ubicación.";
+  return;
+ }
+ status.textContent="Obteniendo ubicación...";
+ navigator.geolocation.getCurrentPosition(position=>{
+  pickupLat=position.coords.latitude;
+  pickupLng=position.coords.longitude;
+  status.textContent="Ubicación obtenida correctamente.";
+ },()=>{
+  status.textContent="No se pudo obtener la ubicación. Revisa el permiso de GPS de Safari.";
+ },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+};
 
-registerForm.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  message.textContent = "Creando cuenta...";
+document.getElementById("requestButton").onclick=async function(){
+ const button=this;
+ const tripMessage=document.getElementById("tripMessage");
+ const destination=document.getElementById("destination").value.trim();
 
-  try {
-    const response = await fetch(API + "/api/auth/register", {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({
-        name: document.getElementById("name").value.trim(),
-        email: document.getElementById("email").value.trim(),
-        password: document.getElementById("password").value,
-        role: document.getElementById("role").value
-      })
-    });
+ if(pickupLat===null||pickupLng===null){
+  tripMessage.textContent="Primero obtén tu ubicación GPS.";
+  return;
+ }
+ if(!destination){
+  tripMessage.textContent="Escribe tu destino.";
+  return;
+ }
 
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error || "Error al crear cuenta");
+ button.disabled=true;
+ tripMessage.textContent="Buscando el destino...";
+ try{
+  const url="https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=mx&q="+encodeURIComponent(destination+" Mazatlán Sinaloa");
+  const geoResponse=await fetch(url);
+  const places=await geoResponse.json();
+  if(!places.length) throw new Error("No encontramos ese destino. Intenta escribir una dirección más completa.");
 
-    message.textContent = "¡Cuenta creada correctamente!";
-    registerForm.reset();
-  } catch (error) {
-    message.textContent = error.message;
-  }
-});
+  const trip=await apiRequest("/api/trips","POST",{
+   vehicle_type:document.getElementById("vehicle").value,
+   pickup_lat:pickupLat,
+   pickup_lng:pickupLng,
+   destination_lat:Number(places[0].lat),
+   destination_lng:Number(places[0].lon),
+   payment_method:document.getElementById("payment").value
+  },true);
+
+  tripMessage.textContent="¡Solicitud enviada!\\n"+JSON.stringify(trip,null,2);
+ }catch(error){
+  tripMessage.textContent=error.message;
+ }finally{
+  button.disabled=false;
+ }
+};
+
+function logout(){
+ localStorage.removeItem("vaygo_token");
+ localStorage.removeItem("vaygo_role");
+ token=null;
+ passenger.classList.add("hidden");
+ otherRole.classList.add("hidden");
+ access.classList.remove("hidden");
+ showLogin();
+}
+document.getElementById("logoutButton").onclick=logout;
+document.getElementById("logoutOther").onclick=logout;
+
+if(token){
+ const savedRole=localStorage.getItem("vaygo_role");
+ if(savedRole) showRole(savedRole);
+}
 </script>
 </body>
 </html>
