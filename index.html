@@ -532,6 +532,36 @@ if(token){
 
   if(savedTrip && output){
    const trip=JSON.parse(savedTrip);
+   async function checkTripStatus(){
+ try{
+  const result=await apiRequest(
+   "/api/trips/"+trip.id,
+   "GET",
+   null,
+   true
+  );
+
+  const current=result.trip || result;
+
+  localStorage.setItem(
+   "vaygo_active_trip",
+   JSON.stringify(current)
+  );
+
+  if(current.status==="accepted"){
+   output.textContent="¡Tu viaje fue aceptado por el conductor!";
+  }else if(current.status==="completed"){
+   output.textContent="Tu viaje ha finalizado.";
+  }else{
+   output.textContent="Estado del viaje: "+current.status;
+  }
+ }catch(error){
+  console.log("Esperando actualización del viaje:",error);
+ }
+}
+
+checkTripStatus();
+setInterval(checkTripStatus,5000);
    output.textContent="Viaje guardado:\n"+JSON.stringify(trip,null,2);
   }
  }
