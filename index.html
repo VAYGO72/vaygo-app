@@ -96,14 +96,42 @@ email:document.getElementById("email").value,
 password:document.getElementById("password").value,
 role:document.getElementById("role").value
 })
-registerForm.addEventListener("submit",async e=>{
-e.preventDefault();
-message.textContent="Creando cuenta...";
-try{
-const r=await fetch(API+"/api/auth/register",{
-method:"POST",
-headers:{"Content-Type":"application/json"},
+registerForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
 
+  const nombre = document.getElementById("name").value.trim();
+  const correo = document.getElementById("email").value.trim();
+  const clave = document.getElementById("password").value;
+  const tipo = document.getElementById("role").value;
+
+  message.textContent = "Creando cuenta...";
+
+  try {
+    const respuesta = await fetch(API + "/api/auth/register", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        name: nombre,
+        email: correo,
+        password: clave,
+        role: tipo
+      })
+    });
+
+    const datos = await respuesta.json();
+
+    if (!respuesta.ok) {
+      throw new Error(datos.error || "Error al crear cuenta");
+    }
+
+    message.textContent = "¡Cuenta creada correctamente!";
+    registerForm.reset();
+
+  } catch (error) {
+    message.textContent = error.message;
+  }
 });
 const data=await r.json();
 if(!r.ok)throw new Error(data.error||data.message||"No se pudo crear la cuenta");
