@@ -3,61 +3,114 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102747">
-<title>VAYGO - Muévete a tu manera</title>
+<title>VAYGO</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f3f6fb;font-family:Arial,sans-serif;color:#102747}
-header{background:#102747;color:white;padding:32px 22px 38px;border-radius:0 0 28px 28px}
+header{background:#102747;color:white;padding:30px 22px;border-radius:0 0 26px 26px}
 .logo{font-size:34px;font-weight:900;letter-spacing:3px}
-.slogan{margin-top:6px;color:#c8d8f0}
-main{padding:24px 20px;max-width:500px;margin:auto}
-h2{font-size:22px;margin-bottom:8px}
-p{color:#66758a;line-height:1.5}
-.modes{display:grid;gap:14px;margin-top:24px}
-.mode{background:white;border:1px solid #e2e9f2;border-radius:18px;padding:22px;text-align:left;cursor:pointer}
-.mode strong{display:block;font-size:19px;margin-bottom:7px}
-.mode span{color:#68788e}
-.mode:active{border-color:#087BFF}
-.icon{font-size:28px;margin-bottom:12px}
-button{border:0;background:#087BFF;color:white;padding:15px;border-radius:12px;font-size:16px;font-weight:bold;width:100%;cursor:pointer}
-footer{text-align:center;color:#8996a8;font-size:12px;padding:30px}
+main{max-width:450px;margin:auto;padding:24px 20px}
+h2{margin-bottom:8px}
+p{color:#68788e;line-height:1.5}
+.tabs{display:flex;gap:10px;margin:22px 0}
+.tabs button{flex:1;background:#dce7f5;color:#102747}
+.tabs button.active{background:#087BFF;color:white}
+input,select{width:100%;padding:15px;margin:8px 0;border:1px solid #d5deea;border-radius:11px;font-size:16px;background:white}
+button{border:0;background:#087BFF;color:white;padding:15px;border-radius:11px;font-size:16px;font-weight:bold;cursor:pointer}
+.submit{width:100%;margin-top:12px}
+.hidden{display:none}
+#message{margin-top:18px;text-align:center;font-weight:bold}
+footer{text-align:center;color:#8996a8;padding:30px;font-size:12px}
 </style>
 </head>
 <body>
 <header>
 <div class="logo">VAYGO</div>
-<div class="slogan">Muévete a tu manera</div>
+<div>Muévete a tu manera</div>
 </header>
 <main>
 <h2>Bienvenido a VAYGO</h2>
-<p>Tu viaje comienza aquí. Elige cómo quieres utilizar VAYGO.</p>
-<div class="modes">
-<button class="mode" onclick="selectMode('Pasajero')">
-<div class="icon">🚘</div>
-<strong>Pasajero</strong>
-<span>Solicita un viaje y llega a tu destino.</span>
-</button>
-<button class="mode" onclick="selectMode('Conductor')">
-<div class="icon">🚗</div>
-<strong>Conductor</strong>
-<span>Conduce y recibe solicitudes de viaje.</span>
-</button>
-<button class="mode" onclick="selectMode('Administración')">
-<div class="icon">⚙️</div>
-<strong>Administración</strong>
-<span>Acceso privado de administración.</span>
-</button>
+<p>Regístrate o inicia sesión para continuar.</p>
+
+<div class="tabs">
+<button id="loginTab" class="active" onclick="showForm('login')">Iniciar sesión</button>
+<button id="registerTab" onclick="showForm('register')">Crear cuenta</button>
 </div>
-<p id="message" style="text-align:center;margin-top:22px"></p>
+
+<form id="loginForm">
+<input id="loginEmail" type="email" placeholder="Correo electrónico" required>
+<input id="loginPassword" type="password" placeholder="Contraseña" required>
+<button class="submit">Entrar</button>
+</form>
+
+<form id="registerForm" class="hidden">
+<input id="name" placeholder="Nombre completo" required>
+<input id="email" type="email" placeholder="Correo electrónico" required>
+<input id="password" type="password" placeholder="Contraseña (mínimo 8 caracteres)" minlength="8" required>
+<select id="role" required>
+<option value="">Selecciona tu modo</option>
+<option value="passenger">Pasajero</option>
+<option value="driver">Conductor</option>
+</select>
+<button class="submit">Crear cuenta</button>
+</form>
+
+<div id="message"></div>
 </main>
 <footer>VAYGO © 2026 · Mazatlán, Sinaloa</footer>
+
 <script>
-function selectMode(mode){
-document.getElementById('message').textContent=
-'Seleccionaste: '+mode+'. Próximamente podrás iniciar sesión.';
+const API="https://vaygo-backend-production.up.railway.app";
+
+function showForm(type){
+loginForm.classList.toggle("hidden",type!=="login");
+registerForm.classList.toggle("hidden",type!=="register");
+loginTab.classList.toggle("active",type==="login");
+registerTab.classList.toggle("active",type==="register");
+message.textContent="";
 }
+
+loginForm.addEventListener("submit",async e=>{
+e.preventDefault();
+message.textContent="Conectando...";
+try{
+const r=await fetch(API+"/api/auth/login",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+email:loginEmail.value,
+password:loginPassword.value
+})
+});
+const data=await r.json();
+if(!r.ok)throw new Error(data.error||data.message||"No se pudo iniciar sesión");
+if(data.token)localStorage.setItem("vaygo_token",data.token);
+message.textContent=data.message||"Sesión iniciada correctamente";
+}catch(err){message.textContent=err.message}
+});
+
+registerForm.addEventListener("submit",async e=>{
+e.preventDefault();
+message.textContent="Creando cuenta...";
+try{
+const r=await fetch(API+"/api/auth/register",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+name:name.value,
+email:email.value,
+password:password.value,
+role:role.value
+})
+});
+const data=await r.json();
+if(!r.ok)throw new Error(data.error||data.message||"No se pudo crear la cuenta");
+message.textContent=data.message||"Cuenta creada correctamente";
+showForm("login");
+}catch(err){message.textContent=err.message}
+});
 </script>
 </body>
 </html>
