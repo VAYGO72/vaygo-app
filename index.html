@@ -152,57 +152,76 @@ button.secondary{
 <div id="message"></div>
 </section>
 
+
 <!-- PASAJERO -->
 <section id="passenger" class="hidden">
+
 <div class="card">
-<h2>¿A dónde vamos?</h2>
-<p class="note">Puedes escribir las direcciones o elegir los puntos directamente en el mapa.</p>
-<div class="locationTitle">Punto de partida</div>
-<input id="pickupSearch" placeholder="Escribe dónde te recogeremos">
-<button id="searchPickup" class="secondary">Buscar punto de partida</button>
-<div id="pickupResults"></div>
-<button id="gpsButton">📍 Usar mi ubicación GPS</button>
-<p id="pickupStatus" class="note">Punto de partida pendiente.</p>
-<div class="locationTitle">Destino</div>
-<input id="destinationSearch" placeholder="Escribe tu destino">
-<button id="searchDestination" class="secondary">Buscar destino</button>
-<div id="destinationResults"></div>
-<p id="destinationStatus" class="note">Destino pendiente.</p>
+  <h2>¿A dónde vamos?</h2>
+  <p class="note">Tu próximo destino comienza aquí.</p>
+
+  <div class="locationTitle">📍 Punto de partida</div>
+  <input id="pickupSearch" placeholder="¿Dónde te recogemos?">
+  <button id="searchPickup" class="secondary">Buscar punto de partida</button>
+  <div id="pickupResults"></div>
+  <button id="gpsButton">📍 Usar mi ubicación GPS</button>
+  <p id="pickupStatus" class="note">Punto de partida pendiente.</p>
+
+  <div class="locationTitle">🏁 Destino</div>
+  <input id="destinationSearch" placeholder="¿A dónde quieres ir?">
+  <button id="searchDestination" class="secondary">Buscar destino</button>
+  <div id="destinationResults"></div>
+  <p id="destinationStatus" class="note">Destino pendiente.</p>
 </div>
 
 <div class="card">
-<h2>Selecciona en el mapa</h2>
-<select id="mapSelection">
-<option value="pickup">Mover pin del punto de partida</option>
-<option value="destination">Mover pin del destino</option>
-</select>
-<div id="map"></div>
-<p class="note">Toca el mapa para colocar cada pin.</p>
+  <h2>Tu recorrido</h2>
+  <select id="mapSelection">
+    <option value="pickup">Mover punto de partida</option>
+    <option value="destination">Mover destino</option>
+  </select>
+  <div id="map"></div>
+  <p class="note">Toca el mapa para ajustar tus puntos.</p>
 </div>
 
 <div class="card">
-<h2>Detalles del viaje</h2>
-<label>Tipo de vehículo</label>
- <div class="card" id="fareDisplay">
-  <p>Precio total de tu viaje</p>
-  <h2 id="passengerFare">$0.00 MXN</h2>
-  <p class="note">Precio calculado según origen, destino y vehículo.</p>
+  <h2>Elige tu viaje</h2>
+
+  <label>Tipo de vehículo</label>
+  <select id="vehicle" onchange="updatePassengerFare()">
+    <option value="car">🚘 Automóvil</option>
+    <option value="motorcycle">🏍️ Motocicleta</option>
+  </select>
+
+  <div id="fareDisplay">
+    <p>Precio total estimado</p>
+    <h2 id="passengerFare">$0.00 MXN</h2>
+    <p class="note">Calculado según tu origen, destino y vehículo.</p>
+  </div>
+
+  <h3>¿Quieres proponer tu precio?</h3>
+  <button type="button" id="offerButton"
+    style="background:#16a34a;">
+    OFÉRTAME
+  </button>
+  <p class="note">La opción de ofertas se conectará al sistema de negociación.</p>
+
+  <label>Forma de pago</label>
+  <select id="payment">
+    <option value="cash">Efectivo</option>
+    <option value="transfer">Transferencia</option>
+  </select>
+
+  <button id="requestButton">SOLICITAR VIAJE</button>
+
+  <p class="note">Aceptamos efectivo y transferencia.</p>
+  <div id="tripMessage"></div>
 </div>
-<select id="vehicle" onchange="updatePassengerFare()">
-<option value="car">Automóvil</option>
-<option value="motorcycle">Motocicleta</option>
-</select>
-<label>Forma de pago</label>
-<select id="payment">
-<option value="cash">Efectivo</option>
-<option value="transfer">Transferencia</option>
-</select>
-<button id="requestButton">Solicitar viaje</button>
-<p class="note">Aceptamos efectivo y transferencia. Tarjeta no disponible por ahora.</p>
-<div id="tripMessage"></div>
-</div>
+
 <button id="logoutButton" class="secondary">Cerrar sesión</button>
+
 </section>
+
 
 <!-- CONDUCTOR -->
 <section id="driver" class="hidden">
