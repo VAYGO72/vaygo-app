@@ -373,6 +373,20 @@ function initMap(){
    setDestination(point,"Destino elegido en el mapa");
   }
  });
+  if(navigator.geolocation){
+  navigator.geolocation.getCurrentPosition(position=>{
+   setPickup({
+    lat:position.coords.latitude,
+    lng:position.coords.longitude
+   },"Ubicación GPS automática");
+  },error=>{
+   console.log("GPS del pasajero:",error.message);
+  },{
+   enableHighAccuracy:true,
+   timeout:15000,
+   maximumAge:0
+  });
+ }
 }
 // CALCULAR TARIFA DEL PASAJERO
 function updatePassengerFare(){
