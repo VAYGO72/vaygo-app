@@ -267,9 +267,40 @@ function initMap(){
   }
  });
 }
+// CALCULAR TARIFA DEL PASAJERO
+function updatePassengerFare(){
+ const fare=document.getElementById("passengerFare");
 
+ if(!pickup || !destination){
+  fare.textContent="Pendiente";
+  return;
+ }
+
+ const R=6371;
+ const rad=value=>value*Math.PI/180;
+
+ const dLat=rad(destination.lat-pickup.lat);
+ const dLng=rad(destination.lng-pickup.lng);
+
+ const a=
+  Math.sin(dLat/2)**2+
+  Math.cos(rad(pickup.lat))*
+  Math.cos(rad(destination.lat))*
+  Math.sin(dLng/2)**2;
+
+ const distance=2*R*Math.asin(Math.sqrt(a));
+
+ const vehicle=document.getElementById("vehicle").value;
+ const baseFare=vehicle==="car"?35:25;
+ const extraRate=vehicle==="car"?6.50:5;
+
+ const total=baseFare+Math.max(0,distance-3)*extraRate;
+
+ fare.textContent="$"+total.toFixed(2)+" MXN";
+}
 function setPickup(point,label){
  pickup=point;
+ updatePassengerFare();
  if(pickupMarker) pickupMarker.setLatLng([point.lat,point.lng]);
  else pickupMarker=L.marker([point.lat,point.lng]).addTo(map).bindPopup("Punto de partida");
  document.getElementById("pickupStatus").textContent=label+" ✓";
