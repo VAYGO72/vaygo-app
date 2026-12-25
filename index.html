@@ -655,7 +655,37 @@ startDriverTracking();
   button.textContent="Aceptar viaje";
  }
 }
-// Seguimiento GPS del conductor
+//// Seguimiento GPS continuo del conductor disponible
+function startAvailableDriverTracking(){
+ if(!navigator.geolocation) return;
+
+ if(window.availableLocationWatchId){
+  navigator.geolocation.clearWatch(window.availableLocationWatchId);
+ }
+
+ window.availableLocationWatchId=navigator.geolocation.watchPosition(async position=>{
+  driverLat=position.coords.latitude;
+  driverLng=position.coords.longitude;
+
+  try{
+   await apiRequest(
+    "/api/trips/location/live",
+    "POST",
+    {lat:driverLat,lng:driverLng},
+    true
+   );
+  }catch(error){
+   console.log("Error actualizando GPS disponible:",error.message);
+  }
+
+ },error=>{
+  console.log("Error GPS disponible:",error.message);
+ },{
+  enableHighAccuracy:true,
+  maximumAge:3000,
+  timeout:15000
+ });
+} Seguimiento GPS del conductor
 function startDriverTracking(){
  if(!navigator.geolocation || !currentTripId) return;
 
