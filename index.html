@@ -100,7 +100,7 @@ button:disabled{opacity:.5}
   <h2 id="passengerFare">$0.00 MXN</h2>
   <p class="note">Precio calculado según origen, destino y vehículo.</p>
 </div>
-<select id="vehicle">
+<select id="vehicle" onchange="updatePassengerFare()">
 <option value="car">Automóvil</option>
 <option value="motorcycle">Motocicleta</option>
 </select>
