@@ -158,7 +158,7 @@ let destination=null;
 let map=null;
 let pickupMarker=null;
 let destinationMarker=null;
-
+let driverMarker=null;
 let driverLat=null;
 let driverLng=null;
 let driverWatch=null;
@@ -582,6 +582,33 @@ if(token){
 
     if(current.status==="accepted"){
      output.textContent="¡Tu viaje fue aceptado por el conductor!";
+     try{
+ const locationData=await apiRequest(
+  "/api/trips/"+encodeURIComponent(trip.id)+"/location",
+  "GET",
+  null,
+  true
+ );
+
+ const loc=locationData.location;
+
+ if(loc && loc.driver_lat!==null && loc.driver_lng!==null){
+  const point=[
+   Number(loc.driver_lat),
+   Number(loc.driver_lng)
+  ];
+
+  if(driverMarker){
+   driverMarker.setLatLng(point);
+  }else{
+   driverMarker=L.marker(point)
+    .addTo(map)
+    .bindPopup("Ubicación del conductor");
+  }
+ }
+}catch(error){
+ console.log("Ubicación del conductor aún no disponible.");
+}
     }else if(current.status==="completed"){
      output.textContent="Tu viaje ha finalizado.";
     }else{
