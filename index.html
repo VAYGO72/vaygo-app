@@ -833,6 +833,14 @@ if(token){
  }
 }
 }
+ // Restaurar sesión automáticamente al abrir VAYGO
+const savedToken=localStorage.getItem("vaygo_token");
+const savedRole=localStorage.getItem("vaygo_role");
+
+if(savedToken && savedRole){
+ token=savedToken;
+ showRole(savedRole);
+}
 </script>
 </body>
 </html>
