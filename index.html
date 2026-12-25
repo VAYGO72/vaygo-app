@@ -734,6 +734,15 @@ document.getElementById("refreshTrips").onclick=loadAvailableTrips;
 
 function logout(){
  if(refreshTimer) clearInterval(refreshTimer);
+ if(window.availableLocationWatchId && navigator.geolocation){
+ navigator.geolocation.clearWatch(window.availableLocationWatchId);
+ window.availableLocationWatchId=null;
+}
+
+if(window.driverLocationWatchId && navigator.geolocation){
+ navigator.geolocation.clearWatch(window.driverLocationWatchId);
+ window.driverLocationWatchId=null;
+}
  if(driverWatch!==null && navigator.geolocation){
   navigator.geolocation.clearWatch(driverWatch);
  }
