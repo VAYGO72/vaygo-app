@@ -533,7 +533,7 @@ document.getElementById("driverGpsButton").onclick=function(){
   driverLng=position.coords.longitude;
 
   status.textContent="GPS activo. Ubicación obtenida correctamente.";
-
+startAvailableDriverTracking();
   try{
    await apiRequest("/api/trips/location/live","POST",{
     lat:driverLat,
