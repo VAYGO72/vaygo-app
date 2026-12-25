@@ -480,7 +480,7 @@ async function acceptTrip(id,button){
   const data=await apiRequest("/api/trips/"+encodeURIComponent(id)+"/accept","POST",{},true);
 
   currentTripId=id;
-
+startDriverTracking();
   document.getElementById("currentTrip").textContent=
    "¡Viaje aceptado!\n"+JSON.stringify(data,null,2);
 
