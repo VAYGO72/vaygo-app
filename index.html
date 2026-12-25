@@ -309,6 +309,7 @@ function setPickup(point,label){
 
 function setDestination(point,label){
  destination=point;
+ updatePassengerFare();
  if(destinationMarker) destinationMarker.setLatLng([point.lat,point.lng]);
  else destinationMarker=L.marker([point.lat,point.lng]).addTo(map).bindPopup("Destino");
  document.getElementById("destinationStatus").textContent=label+" ✓";
