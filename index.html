@@ -529,8 +529,19 @@ document.getElementById("driverGpsButton").onclick=function(){
  status.textContent="Obteniendo ubicación GPS...";
 
  navigator.geolocation.getCurrentPosition(async position=>{
-  driverLat=position.coords.latitude;
+    driverLat=position.coords.latitude;
   driverLng=position.coords.longitude;
+
+  status.textContent="GPS activo. Ubicación obtenida correctamente.";
+
+  try{
+   await apiRequest("/api/trips/location/live","POST",{
+    lat:driverLat,
+    lng:driverLng
+   },true);
+  }catch(error){
+   console.log("Error enviando ubicación:",error.message);
+  }
 
   status.textContent="GPS activo. Ubicación obtenida correctamente.";
 
