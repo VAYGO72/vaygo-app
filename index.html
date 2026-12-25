@@ -500,7 +500,36 @@ async function acceptTrip(id,button){
   button.textContent="Aceptar viaje";
  }
 }
+// Seguimiento GPS del conductor
+function startDriverTracking(){
+ if(!navigator.geolocation || !currentTripId) return;
 
+ if(window.driverLocationWatchId){
+  navigator.geolocation.clearWatch(window.driverLocationWatchId);
+ }
+
+ window.driverLocationWatchId=navigator.geolocation.watchPosition(async position=>{
+  driverLat=position.coords.latitude;
+  driverLng=position.coords.longitude;
+
+  try{
+   await apiRequest(
+    "/api/trips/"+encodeURIComponent(currentTripId)+"/location",
+    "POST",
+    {lat:driverLat,lng:driverLng},
+    true
+   );
+  }catch(error){
+   console.log("Error actualizando ubicación:",error.message);
+  }
+ },error=>{
+  console.log("Error GPS:",error.message);
+ },{
+  enableHighAccuracy:true,
+  maximumAge:3000,
+  timeout:15000
+ });
+}
 document.getElementById("refreshTrips").onclick=loadAvailableTrips;
 
 function logout(){
