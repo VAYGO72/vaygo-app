@@ -462,6 +462,13 @@ mapLibreTest.on("error",function(e){
 mapLibreTest.on("load",function(){
  errorBox.textContent="MAPA CARGADO CORRECTAMENTE";
 });
+  mapLibreTest.on("sourcedata",function(e){
+ if(e.sourceId==="openmaptiles"){
+  errorBox.textContent=
+   "VECTOR: "+e.sourceDataType+
+   " | loaded: "+e.isSourceLoaded;
+ }
+});
 mapLibreTest.on("error",function(e){
  const error=e.error?.message || "Error desconocido";
  errorBox.textContent="ERROR: "+error;
