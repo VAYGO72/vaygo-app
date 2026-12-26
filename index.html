@@ -461,19 +461,22 @@ mapLibreTest.on("style.load",function(){
    errorBox.textContent="Mapa iniciado. Esperando calles...";
   });
 mapLibreTest.on("idle",function(){
- setTimeout(function(){
+ const features=mapLibreTest.queryRenderedFeatures();
  errorBox.textContent=
-  "PRUEBA DE 15 SEGUNDOS | Zoom: "+
+  "MAPA EN REPOSO | Elementos dibujados: "+features.length;
+});
+
+setTimeout(function(){
+ if(!mapLibreTest) return;
+
+ errorBox.textContent=
+  "PRUEBA 15 SEGUNDOS | Zoom: "+
   mapLibreTest.getZoom()+
   " | Centro: "+
   mapLibreTest.getCenter().lng.toFixed(4)+
   ", "+
   mapLibreTest.getCenter().lat.toFixed(4);
 },15000);
- const features=mapLibreTest.queryRenderedFeatures();
- errorBox.textContent=
-  "MAPA EN REPOSO | Elementos dibujados: "+features.length;
-});
   mapLibreTest.on("error",function(e){
    const error=e.error?.message || "Error desconocido";
    errorBox.textContent="ERROR MAPA: "+error;
