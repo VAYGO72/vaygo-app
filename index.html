@@ -480,15 +480,16 @@ setTimeout(function(){
   mapLibreTest.on("error",function(e){
    const error=e.error?.message || "Error desconocido";
    errorBox.textContent="ERROR MAPA: "+error;
-   console.log("ERROR MAPA:",e);
+   console.log("ERROR MAPA:",
+   mapLibreTest.on("sourcedata",function(e){
+ if(e.sourceId==="openmaptiles"){
+  console.log("DATOS DEL MAPA:",{
+   tipo:e.sourceDataType,
+   tile:e.coord,
+   cargado:e.isSourceLoaded
   });
-
-  mapLibreTest.on("sourcedata",function(e){
-   if(e.sourceId==="openmaptiles" && e.coord){
-    errorBox.textContent=
-     "¡MOSAICO RECIBIDO! Zoom: "+e.coord.z;
-   }
-  });
+ }
+});
 
   setTimeout(function(){
    if(mapLibreTest) mapLibreTest.resize();
