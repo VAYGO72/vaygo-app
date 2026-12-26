@@ -451,11 +451,10 @@ function initMapLibreTest(){
    errorBox.textContent="WebGL compatible. Estilo cargado.";
    mapLibreTest.resize();
   });
-  mapLibreTest.on("style.load",function(){
- mapLibreTest.once("idle",function(){
-  const layers=mapLibreTest.queryRenderedFeatures();
-  errorBox.textContent="Elementos dibujados: "+layers.length;
- });
+  mapLibreTest.on("sourcedata",function(e){
+ if(e.sourceId==="openmaptiles" && e.isSourceLoaded){
+  errorBox.textContent="DATOS VECTORIALES RECIBIDOS";
+ }
 });
   mapLibreTest.on("error",function(e){
    errorBox.textContent="ERROR MAPLIBRE: "+
