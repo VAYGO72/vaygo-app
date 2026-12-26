@@ -453,7 +453,9 @@ function initMapLibreTest(){
    new maplibregl.NavigationControl(),
    "top-right"
   );
-
+mapLibreTest.on("style.load",function(){
+ errorBox.textContent="ESTILO CARGADO CORRECTAMENTE";
+});
   mapLibreTest.on("load",function(){
    mapLibreTest.resize();
    errorBox.textContent="Mapa iniciado. Esperando calles...";
