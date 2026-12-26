@@ -433,14 +433,7 @@ function initMapLibreTest(){
  }
 
  try{
-  const compatible=maplibregl.supported();
-
-  if(!compatible){
-   errorBox.textContent="WebGL NO COMPATIBLE";
-   return;
-  }
-
-  errorBox.textContent="WebGL COMPATIBLE. Cargando mapa...";
+    errorBox.textContent="Cargando mapa...";
 
   mapLibreTest=new maplibregl.Map({
    container:"mapLibreTest",
