@@ -454,14 +454,13 @@ function initMapLibreTest(){
   mapLibreTest.on("style.load",function(){
  errorBox.textContent="ESTILO CARGADO";
 });
-mapLibreTest.on("sourcedata",function(e){
- if(e.sourceId==="openmaptiles"){
-  errorBox.textContent=
-   "OpenMapTiles: "+
-   e.sourceDataType+
-   " / Fuente lista: "+
-   e.isSourceLoaded;
- }
+mapLibreTest.on("error",function(e){
+ errorBox.textContent="ERROR MAPA: "+
+  (e.error?.message || "Error desconocido");
+});
+
+mapLibreTest.on("load",function(){
+ errorBox.textContent="MAPA CARGADO CORRECTAMENTE";
 });
 mapLibreTest.on("error",function(e){
  const error=e.error?.message || "Error desconocido";
