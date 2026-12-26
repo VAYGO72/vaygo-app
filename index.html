@@ -441,13 +441,46 @@ function updatePassengerFare(){
 
  fare.textContent="$"+total.toFixed(2)+" MXN";
 }
-function setPickup(point,label){
+ async function setPickup(point,label){
  pickup=point;
  updatePassengerFare();
+
  if(pickupMarker) pickupMarker.setLatLng([point.lat,point.lng]);
- else pickupMarker=L.marker([point.lat,point.lng]).addTo(map).bindPopup("Punto de partida");
- document.getElementById("pickupStatus").textContent=label+" ✓";
+ else pickupMarker=L.marker([point.lat,point.lng]).addTo(map).bindPopup("Punto de encuentro");
+
  map.setView([point.lat,point.lng],15);
+
+ const input=document.getElementById("pickupSearch");
+ const status=document.getElementById("pickupStatus");
+
+ status.textContent="Buscando dirección...";
+
+ try{
+  const url="https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat="+point.lat+"&lon="+point.lng;
+  const response=await fetch(url);
+  if(!response.ok) throw new Error("No se pudo obtener la dirección.");
+
+  const data=await response.json();
+  const address=data.address||{};
+
+  const street=address.road||address.pedestrian||address.residential||"";
+  const number=address.house_number||"";
+  const neighborhood=address.suburb||address.neighbourhood||"";
+  const city=address.city||address.town||address.village||"Mazatlán";
+
+  const fullAddress=[street,number,neighborhood,city].filter(Boolean).join(", ");
+
+  if(!input.dataset.edited && fullAddress){
+   input.value=fullAddress;
+  }
+
+  status.textContent=fullAddress
+   ? "Punto de encuentro: "+fullAddress+" ✓"
+   : label+" ✓";
+
+ }catch(error){
+  status.textContent=label+" ✓. No se pudo consultar la dirección.";
+ }
 }
 
 function setDestination(point,label){
