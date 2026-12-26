@@ -461,6 +461,15 @@ mapLibreTest.on("style.load",function(){
    errorBox.textContent="Mapa iniciado. Esperando calles...";
   });
 mapLibreTest.on("idle",function(){
+ setTimeout(function(){
+ errorBox.textContent=
+  "PRUEBA DE 15 SEGUNDOS | Zoom: "+
+  mapLibreTest.getZoom()+
+  " | Centro: "+
+  mapLibreTest.getCenter().lng.toFixed(4)+
+  ", "+
+  mapLibreTest.getCenter().lat.toFixed(4);
+},15000);
  const features=mapLibreTest.queryRenderedFeatures();
  errorBox.textContent=
   "MAPA EN REPOSO | Elementos dibujados: "+features.length;
