@@ -462,11 +462,13 @@ mapLibreTest.on("error",function(e){
 mapLibreTest.on("load",function(){
  errorBox.textContent="MAPA CARGADO CORRECTAMENTE";
 });
-  mapLibreTest.on("sourcedata",function(e){
+ mapLibreTest.on("sourcedata",function(e){
  if(e.sourceId==="openmaptiles"){
   errorBox.textContent=
-   "VECTOR: "+e.sourceDataType+
-   " | loaded: "+e.isSourceLoaded;
+   "Fuente: "+e.sourceId+
+   " | Tipo: "+e.sourceDataType+
+   " | Tile: "+(e.coord ? "Sí" : "No")+
+   " | Lista: "+e.isSourceLoaded;
  }
 });
 mapLibreTest.on("error",function(e){
