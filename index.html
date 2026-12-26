@@ -483,13 +483,45 @@ function updatePassengerFare(){
  }
 }
 
-function setDestination(point,label){
+async function setDestination(point,label){
  destination=point;
  updatePassengerFare();
+
  if(destinationMarker) destinationMarker.setLatLng([point.lat,point.lng]);
  else destinationMarker=L.marker([point.lat,point.lng]).addTo(map).bindPopup("Destino");
- document.getElementById("destinationStatus").textContent=label+" ✓";
+
  map.setView([point.lat,point.lng],15);
+
+ const input=document.getElementById("destinationSearch");
+ const status=document.getElementById("destinationStatus");
+
+ status.textContent="Buscando dirección...";
+
+ try{
+  const url="https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat="+point.lat+"&lon="+point.lng;
+  const response=await fetch(url);
+  if(!response.ok) throw new Error("No se pudo obtener la dirección.");
+
+  const data=await response.json();
+  const address=data.address||{};
+
+  const street=address.road||address.pedestrian||address.residential||"";
+  const number=address.house_number||"";
+  const neighborhood=address.suburb||address.neighbourhood||"";
+  const city=address.city||address.town||address.village||"Mazatlán";
+
+  const fullAddress=[street,number,neighborhood,city].filter(Boolean).join(", ");
+
+  if(fullAddress){
+   input.value=fullAddress;
+   status.textContent="Destino: "+fullAddress+" ✓";
+  }else{
+   status.textContent=label+" ✓";
+  }
+
+ }catch(error){
+  status.textContent=label+" ✓. No se pudo consultar la dirección.";
+ }
 }
 
 document.getElementById("gpsButton").onclick=function(){
