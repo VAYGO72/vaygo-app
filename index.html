@@ -451,7 +451,9 @@ function initMapLibreTest(){
    errorBox.textContent="WebGL compatible. Estilo cargado.";
    mapLibreTest.resize();
   });
-
+  mapLibreTest.on("style.load",function(){
+   errorBox.textContent="ESTILO INTERPRETADO. Cargando calles...";
+  });
   mapLibreTest.on("error",function(e){
    errorBox.textContent="ERROR MAPLIBRE: "+
     (e.error?.message || "Error desconocido");
