@@ -491,7 +491,18 @@ function initMapLibreTest(){
     console.log("ESTADO MAPA:",mapLibreTest.isStyleLoaded());
    }
   },1000);
+setTimeout(function(){
+ if(!mapLibreTest) return;
 
+ const canvas=mapLibreTest.getCanvas();
+
+ errorBox.textContent=
+  "DIAGNÓSTICO"+
+  " | Estilo: "+mapLibreTest.isStyleLoaded()+
+  " | Mosaicos: "+mapLibreTest.areTilesLoaded()+
+  " | Elementos: "+mapLibreTest.queryRenderedFeatures().length+
+  " | Canvas: "+canvas.width+"x"+canvas.height;
+},10000);
  }catch(error){
   errorBox.textContent="ERROR: "+error.message;
   console.log("ERROR AL CREAR MAPA:",error);
