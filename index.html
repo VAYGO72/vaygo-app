@@ -452,8 +452,9 @@ function initMapLibreTest(){
    mapLibreTest.resize();
   });
   mapLibreTest.on("style.load",function(){
-   errorBox.textContent="ESTILO INTERPRETADO. Cargando calles...";
-  });
+ const sources=mapLibreTest.getStyle().sources;
+ errorBox.textContent="Fuentes: "+Object.keys(sources).join(", ");
+});
   mapLibreTest.on("error",function(e){
    errorBox.textContent="ERROR MAPLIBRE: "+
     (e.error?.message || "Error desconocido");
