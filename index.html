@@ -423,25 +423,40 @@ function initMap(){
 }
  function initMapLibreTest(){
  const container=document.getElementById("mapLibreTest");
+ const errorBox=document.getElementById("mapLibreError");
 
  if(!container || mapLibreTest) return;
 
  if(typeof maplibregl==="undefined"){
-  console.log("MapLibre no está disponible");
+  errorBox.textContent="MapLibre no se pudo cargar.";
   return;
  }
 
- mapLibreTest=new maplibregl.Map({
-  container:"mapLibreTest",
-  style:"https://tiles.openfreemap.org/styles/liberty",
-  center:[-106.4111,23.2494],
-  zoom:13
- });
+ try{
+  mapLibreTest=new maplibregl.Map({
+   container:"mapLibreTest",
+   style:"https://tiles.openfreemap.org/styles/liberty",
+   center:[-106.4111,23.2494],
+   zoom:13
+  });
 
- mapLibreTest.addControl(
-  new maplibregl.NavigationControl(),
-  "top-right"
- );
+  mapLibreTest.addControl(
+   new maplibregl.NavigationControl(),
+   "top-right"
+  );
+
+  mapLibreTest.on("error",function(e){
+   errorBox.textContent="Error del mapa: "+
+    (e.error?.message || "Error desconocido");
+  });
+
+  mapLibreTest.on("load",function(){
+   errorBox.textContent="";
+  });
+
+ }catch(error){
+  errorBox.textContent="Error: "+error.message;
+ }
 }
 // CALCULAR TARIFA DEL PASAJERO
 function updatePassengerFare(){
