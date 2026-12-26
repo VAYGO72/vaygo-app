@@ -433,6 +433,7 @@ function initMapLibreTest(){
  }
 
  errorBox.textContent="Iniciando mapa...";
+ let mapError=null;
 
  try{
   mapLibreTest=new maplibregl.Map({
@@ -448,17 +449,20 @@ function initMapLibreTest(){
   );
 
   mapLibreTest.on("load",function(){
-   errorBox.textContent="Estilo del mapa cargado. Revisando mosaicos...";
+   errorBox.textContent="Estilo cargado. Revisando calles...";
   });
 
   mapLibreTest.on("error",function(e){
-   const error=e.error?.message || "Error desconocido";
-   errorBox.textContent="ERROR MAPLIBRE: "+error;
+   mapError=e.error?.message || "Error desconocido";
+   errorBox.textContent="ERROR MAPLIBRE: "+mapError;
   });
 
-  mapLibreTest.on("sourcedata",function(e){
-   if(e.isSourceLoaded){
-    errorBox.textContent="Datos del mapa recibidos.";
+  mapLibreTest.on("idle",function(){
+   if(!mapError){
+    const style=mapLibreTest.getStyle();
+    errorBox.textContent=
+     "Mapa listo. Capas: "+style.layers.length+
+     ". Fuentes: "+Object.keys(style.sources).join(", ");
    }
   });
 
