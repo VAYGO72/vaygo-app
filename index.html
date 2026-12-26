@@ -508,7 +508,17 @@ document.getElementById("gpsButton").onclick=function(){
   status.textContent="No se pudo obtener GPS. Revisa los permisos de Safari.";
  },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
 };
+const pickupInput=document.getElementById("pickupSearch");
 
+pickupInput.addEventListener("input",function(){
+ pickupInput.dataset.edited="true";
+});
+
+document.getElementById("editPickupButton").onclick=function(){
+ pickupInput.focus();
+ document.getElementById("pickupStatus").textContent=
+  "Puedes editar tu dirección de recogida.";
+};
 async function searchPlace(query,resultsId,kind){
  const results=document.getElementById(resultsId);
  if(!query.trim()){
