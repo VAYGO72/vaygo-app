@@ -417,6 +417,28 @@ function initMap(){
   });
  }
 }
+ function initMapLibreTest(){
+ const container=document.getElementById("mapLibreTest");
+
+ if(!container || mapLibreTest) return;
+
+ if(typeof maplibregl==="undefined"){
+  console.log("MapLibre no está disponible");
+  return;
+ }
+
+ mapLibreTest=new maplibregl.Map({
+  container:"mapLibreTest",
+  style:"https://tiles.openfreemap.org/styles/liberty",
+  center:[-106.4111,23.2494],
+  zoom:13
+ });
+
+ mapLibreTest.addControl(
+  new maplibregl.NavigationControl(),
+  "top-right"
+ );
+}
 // CALCULAR TARIFA DEL PASAJERO
 function updatePassengerFare(){
  const fare=document.getElementById("passengerFare");
