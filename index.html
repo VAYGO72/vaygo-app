@@ -562,7 +562,7 @@ document.getElementById("editPickupButton").onclick=function(){
  results.textContent="Buscando lugares...";
 
  try{
-  const url="https://photon.komoot.io/api/?q="+encodeURIComponent(query)+"&lat=23.2494&lon=-106.4111&bbox=-106.55,23.15,-106.25,23.35&limit=10&lang=es";
+ const url="https://photon.komoot.io/api/?q="+encodeURIComponent(query)+"&lat=23.2494&lon=-106.4111&bbox=-106.55,23.15,-106.25,23.35&limit=10"; 
 
   const response=await fetch(url);
   if(!response.ok) throw new Error("No se pudo realizar la búsqueda.");
