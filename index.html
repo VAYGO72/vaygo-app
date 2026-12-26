@@ -322,8 +322,11 @@ function showRole(role){
  otherRole.classList.add("hidden");
 
  if(role==="passenger"){
-  passenger.classList.remove("hidden");
-  setTimeout(initMap,300);
+   passenger.classList.remove("hidden");
+  setTimeout(()=>{
+   initMap();
+   initMapLibreTest();
+  },300);
  }else if(role==="driver"){
   driver.classList.remove("hidden");
   document.getElementById("driverGpsButton").click();
