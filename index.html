@@ -160,12 +160,30 @@ button.secondary{
   <h2>¿A dónde vamos?</h2>
   <p class="note">Tu próximo destino comienza aquí.</p>
 
-  <div class="locationTitle">📍 Punto de partida</div>
-  <input id="pickupSearch" placeholder="¿Dónde te recogemos?">
-  <button id="searchPickup" class="secondary">Buscar punto de partida</button>
-  <div id="pickupResults"></div>
-  <button id="gpsButton">📍 Usar mi ubicación GPS</button>
-  <p id="pickupStatus" class="note">Punto de partida pendiente.</p>
+<div class="locationTitle">📍 Punto de encuentro</div>
+
+<label>Dirección de recogida</label>
+<input id="pickupSearch"
+ placeholder="Obteniendo dirección GPS..."
+ autocomplete="street-address">
+
+<button id="editPickupButton" type="button" class="secondary">
+ Editar dirección
+</button>
+
+<button id="searchPickup" class="secondary">
+ Buscar dirección
+</button>
+
+<div id="pickupResults"></div>
+
+<button id="gpsButton">
+ 📍 Usar mi ubicación GPS
+</button>
+
+<p id="pickupStatus" class="note">
+ Detectando tu dirección...
+</p>
 
   <div class="locationTitle">🏁 Destino</div>
   <input id="destinationSearch" placeholder="¿A dónde quieres ir?">
