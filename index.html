@@ -450,9 +450,13 @@ function initMap(){
     (e.error?.message || "Error desconocido");
   });
 
-  mapLibreTest.on("load",function(){
-   errorBox.textContent="";
-  });
+ mapLibreTest.on("load",function(){
+ errorBox.textContent="MapLibre cargó correctamente.";
+});
+
+mapLibreTest.on("idle",function(){
+ errorBox.textContent="Mapa cargado y listo.";
+});
 
  }catch(error){
   errorBox.textContent="Error: "+error.message;
