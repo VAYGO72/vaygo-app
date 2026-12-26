@@ -421,7 +421,7 @@ function initMap(){
   });
  }
 }
- function initMapLibreTest(){
+function initMapLibreTest(){
  const container=document.getElementById("mapLibreTest");
  const errorBox=document.getElementById("mapLibreError");
 
@@ -431,6 +431,8 @@ function initMap(){
   errorBox.textContent="MapLibre no se pudo cargar.";
   return;
  }
+
+ errorBox.textContent="Iniciando mapa...";
 
  try{
   mapLibreTest=new maplibregl.Map({
@@ -445,21 +447,23 @@ function initMap(){
    "top-right"
   );
 
-  mapLibreTest.on("error",function(e){
-   errorBox.textContent="Error del mapa: "+
-    (e.error?.message || "Error desconocido");
+  mapLibreTest.on("load",function(){
+   errorBox.textContent="Estilo del mapa cargado. Revisando mosaicos...";
   });
 
- mapLibreTest.on("load",function(){
- errorBox.textContent="MapLibre cargó correctamente.";
-});
+  mapLibreTest.on("error",function(e){
+   const error=e.error?.message || "Error desconocido";
+   errorBox.textContent="ERROR MAPLIBRE: "+error;
+  });
 
-mapLibreTest.on("idle",function(){
- errorBox.textContent="Mapa cargado y listo.";
-});
+  mapLibreTest.on("sourcedata",function(e){
+   if(e.isSourceLoaded){
+    errorBox.textContent="Datos del mapa recibidos.";
+   }
+  });
 
  }catch(error){
-  errorBox.textContent="Error: "+error.message;
+  errorBox.textContent="ERROR: "+error.message;
  }
 }
 // CALCULAR TARIFA DEL PASAJERO
