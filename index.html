@@ -480,10 +480,14 @@ function initMapLibreTest(){
   });
 
   mapLibreTest.on("error",function(e){
-   const error=e.error?.message || "Error desconocido";
-   errorBox.textContent="ERROR MAPA: "+error;
-   console.log("ERROR MAPA:",e);
-  });
+ const error=e.error?.message || "Error desconocido";
+
+ errorBox.textContent=
+  "ERROR MAPA: "+error+
+  " | Recurso: "+(e.sourceId || e.tile?.tileID?.canonical?.z || "No identificado");
+
+ console.log("ERROR MAPA DETALLADO:",e);
+});
 
   setTimeout(function(){
    if(mapLibreTest){
