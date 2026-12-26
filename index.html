@@ -463,11 +463,11 @@ mapLibreTest.on("sourcedata",function(e){
    e.isSourceLoaded;
  }
 });
-
-  mapLibreTest.on("error",function(e){
-   errorBox.textContent="ERROR MAPLIBRE: "+
-    (e.error?.message || "Error desconocido");
-  });
+mapLibreTest.on("error",function(e){
+ const error=e.error?.message || "Error desconocido";
+ errorBox.textContent="ERROR: "+error;
+ console.log("ERROR MAPA:",e);
+});
 
   setTimeout(function(){
    if(mapLibreTest) mapLibreTest.resize();
