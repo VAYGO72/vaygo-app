@@ -433,7 +433,10 @@ function initMapLibreTest(){
  }
 
  errorBox.textContent="Iniciando mapa...";
-
+errorBox.textContent="WebGL2: "+
+ (maplibregl.supported()
+  ? "Compatible"
+  : "No compatible");
  try{
   mapLibreTest=new maplibregl.Map({
    container:"mapLibreTest",
