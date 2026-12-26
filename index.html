@@ -453,50 +453,48 @@ function initMapLibreTest(){
    new maplibregl.NavigationControl(),
    "top-right"
   );
-mapLibreTest.on("style.load",function(){
- errorBox.textContent="ESTILO CARGADO CORRECTAMENTE";
-});
+
+  mapLibreTest.on("style.load",function(){
+   errorBox.textContent="ESTILO CARGADO CORRECTAMENTE";
+  });
+
   mapLibreTest.on("load",function(){
    mapLibreTest.resize();
-   errorBox.textContent="Mapa iniciado. Esperando calles...";
+   errorBox.textContent="MAPA CARGADO";
   });
-mapLibreTest.on("idle",function(){
- const features=mapLibreTest.queryRenderedFeatures();
- errorBox.textContent=
-  "MAPA EN REPOSO | Elementos dibujados: "+features.length;
-});
 
-setTimeout(function(){
- if(!mapLibreTest) return;
+  mapLibreTest.on("idle",function(){
+   const features=mapLibreTest.queryRenderedFeatures();
+   errorBox.textContent=
+    "ELEMENTOS DIBUJADOS: "+features.length;
+  });
 
- errorBox.textContent=
-  "PRUEBA 15 SEGUNDOS | Zoom: "+
-  mapLibreTest.getZoom()+
-  " | Centro: "+
-  mapLibreTest.getCenter().lng.toFixed(4)+
-  ", "+
-  mapLibreTest.getCenter().lat.toFixed(4);
-},15000);
+  mapLibreTest.on("sourcedata",function(e){
+   if(e.sourceId==="openmaptiles"){
+    console.log("DATOS DEL MAPA:",{
+     tipo:e.sourceDataType,
+     tile:e.coord,
+     cargado:e.isSourceLoaded
+    });
+   }
+  });
+
   mapLibreTest.on("error",function(e){
    const error=e.error?.message || "Error desconocido";
    errorBox.textContent="ERROR MAPA: "+error;
-   console.log("ERROR MAPA:",
-   mapLibreTest.on("sourcedata",function(e){
- if(e.sourceId==="openmaptiles"){
-  console.log("DATOS DEL MAPA:",{
-   tipo:e.sourceDataType,
-   tile:e.coord,
-   cargado:e.isSourceLoaded
+   console.log("ERROR MAPA:",e);
   });
- }
-});
 
   setTimeout(function(){
-   if(mapLibreTest) mapLibreTest.resize();
-  },500);
+   if(mapLibreTest){
+    mapLibreTest.resize();
+    console.log("ESTADO MAPA:",mapLibreTest.isStyleLoaded());
+   }
+  },1000);
 
  }catch(error){
   errorBox.textContent="ERROR: "+error.message;
+  console.log("ERROR AL CREAR MAPA:",error);
  }
 }
 // CALCULAR TARIFA DEL PASAJERO
