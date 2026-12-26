@@ -452,8 +452,10 @@ function initMapLibreTest(){
    mapLibreTest.resize();
   });
   mapLibreTest.on("style.load",function(){
- const sources=mapLibreTest.getStyle().sources;
- errorBox.textContent="Fuentes: "+Object.keys(sources).join(", ");
+ mapLibreTest.once("idle",function(){
+  const layers=mapLibreTest.queryRenderedFeatures();
+  errorBox.textContent="Elementos dibujados: "+layers.length;
+ });
 });
   mapLibreTest.on("error",function(e){
    errorBox.textContent="ERROR MAPLIBRE: "+
