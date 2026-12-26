@@ -454,12 +454,16 @@ function initMapLibreTest(){
   mapLibreTest.on("style.load",function(){
  errorBox.textContent="ESTILO CARGADO";
 });
-
 mapLibreTest.on("sourcedata",function(e){
- errorBox.textContent="Evento: "+
-  (e.sourceId || "sin fuente")+
-  " / "+(e.sourceDataType || "sin tipo");
+ if(e.sourceId==="openmaptiles"){
+  errorBox.textContent=
+   "OpenMapTiles: "+
+   e.sourceDataType+
+   " / Fuente lista: "+
+   e.isSourceLoaded;
+ }
 });
+
   mapLibreTest.on("error",function(e){
    errorBox.textContent="ERROR MAPLIBRE: "+
     (e.error?.message || "Error desconocido");
