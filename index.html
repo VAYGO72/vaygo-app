@@ -503,12 +503,20 @@ setTimeout(function(){
   " | Elementos: "+mapLibreTest.queryRenderedFeatures().length+
   " | Canvas: "+canvas.width+"x"+canvas.height;
 },10000);
-  fetch("https://tiles.openfreemap.org/styles/positron")
- .then(response=>{
-  errorBox.textContent=
-   "PRUEBA DE CONEXIÓN | HTTP: "+response.status+
-   " | Tipo: "+response.headers.get("content-type");
- })
+  Promise.race([
+ fetch("https://tiles.openfreemap.org/styles/positron"),
+ new Promise((_,reject)=>
+  setTimeout(()=>reject(new Error("Tiempo de espera agotado")),8000)
+ )
+])
+.then(response=>{
+ errorBox.textContent=
+  "CONEXIÓN CORRECTA | HTTP: "+response.status;
+})
+.catch(error=>{
+ errorBox.textContent=
+  "PROBLEMA DE CONEXIÓN: "+error.message;
+});
  .catch(error=>{
   errorBox.textContent=
    "FALLO DE CONEXIÓN: "+error.message;
