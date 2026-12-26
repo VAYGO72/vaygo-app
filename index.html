@@ -503,6 +503,16 @@ setTimeout(function(){
   " | Elementos: "+mapLibreTest.queryRenderedFeatures().length+
   " | Canvas: "+canvas.width+"x"+canvas.height;
 },10000);
+  fetch("https://tiles.openfreemap.org/styles/positron")
+ .then(response=>{
+  errorBox.textContent=
+   "PRUEBA DE CONEXIÓN | HTTP: "+response.status+
+   " | Tipo: "+response.headers.get("content-type");
+ })
+ .catch(error=>{
+  errorBox.textContent=
+   "FALLO DE CONEXIÓN: "+error.message;
+ });
  }catch(error){
   errorBox.textContent="ERROR: "+error.message;
   console.log("ERROR AL CREAR MAPA:",error);
