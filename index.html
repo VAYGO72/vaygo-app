@@ -440,7 +440,7 @@ function initMapLibreTest(){
  }
 
  try{
-    errorBox.textContent="Cargando mapa...";
+  errorBox.textContent="Cargando mapa...";
 
   mapLibreTest=new maplibregl.Map({
    container:"mapLibreTest",
@@ -455,34 +455,22 @@ function initMapLibreTest(){
   );
 
   mapLibreTest.on("load",function(){
-   errorBox.textContent="WebGL compatible. Estilo cargado.";
    mapLibreTest.resize();
+   errorBox.textContent="Mapa iniciado. Esperando calles...";
   });
-  mapLibreTest.on("style.load",function(){
- errorBox.textContent="ESTILO CARGADO";
-});
-mapLibreTest.on("error",function(e){
- errorBox.textContent="ERROR MAPA: "+
-  (e.error?.message || "Error desconocido");
-});
 
-mapLibreTest.on("load",function(){
- errorBox.textContent="MAPA CARGADO CORRECTAMENTE";
-});
- mapLibreTest.on("sourcedata",function(e){
- if(e.sourceId==="openmaptiles"){
-  errorBox.textContent=
-   "Fuente: "+e.sourceId+
-   " | Tipo: "+e.sourceDataType+
-   " | Tile: "+(e.coord ? "Sí" : "No")+
-   " | Lista: "+e.isSourceLoaded;
- }
-});
-mapLibreTest.on("error",function(e){
- const error=e.error?.message || "Error desconocido";
- errorBox.textContent="ERROR: "+error;
- console.log("ERROR MAPA:",e);
-});
+  mapLibreTest.on("error",function(e){
+   const error=e.error?.message || "Error desconocido";
+   errorBox.textContent="ERROR MAPA: "+error;
+   console.log("ERROR MAPA:",e);
+  });
+
+  mapLibreTest.on("sourcedata",function(e){
+   if(e.sourceId==="openmaptiles" && e.coord){
+    errorBox.textContent=
+     "¡MOSAICO RECIBIDO! Zoom: "+e.coord.z;
+   }
+  });
 
   setTimeout(function(){
    if(mapLibreTest) mapLibreTest.resize();
