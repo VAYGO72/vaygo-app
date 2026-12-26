@@ -460,7 +460,11 @@ mapLibreTest.on("style.load",function(){
    mapLibreTest.resize();
    errorBox.textContent="Mapa iniciado. Esperando calles...";
   });
-
+mapLibreTest.on("idle",function(){
+ const features=mapLibreTest.queryRenderedFeatures();
+ errorBox.textContent=
+  "MAPA EN REPOSO | Elementos dibujados: "+features.length;
+});
   mapLibreTest.on("error",function(e){
    const error=e.error?.message || "Error desconocido";
    errorBox.textContent="ERROR MAPA: "+error;
