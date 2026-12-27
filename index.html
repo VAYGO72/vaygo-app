@@ -459,9 +459,10 @@ function initMapLibreTest(){
   });
 
   mapLibreTest.on("load",function(){
-   mapLibreTest.resize();
-   errorBox.textContent="MAPA CARGADO";
-  });
+ mapLibreTest.resize();
+ errorBox.textContent="EVENTO LOAD EJECUTADO";
+ console.log("VAYGO: EVENTO LOAD EJECUTADO");
+});
   mapLibreTest.on("idle",function(){
    const features=mapLibreTest.queryRenderedFeatures();
 
