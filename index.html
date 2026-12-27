@@ -1003,6 +1003,20 @@ if(acceptedTrip){
    .bindPopup("Recoger al pasajero");
  }
 }
+  if(acceptedTrip && driverMap){
+ const destinationPosition=[
+  Number(acceptedTrip.destination_lat),
+  Number(acceptedTrip.destination_lng)
+ ];
+
+ if(driverDestinationMarker){
+  driverDestinationMarker.setLatLng(destinationPosition);
+ }else{
+  driverDestinationMarker=L.marker(destinationPosition)
+   .addTo(driverMap)
+   .bindPopup("Destino del pasajero");
+ }
+}
 startDriverTracking();
   document.getElementById("currentTrip").textContent=
    "¡Viaje aceptado!\n"+JSON.stringify(data,null,2);
