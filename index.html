@@ -1147,6 +1147,38 @@ document.getElementById("arrivedTripButton").addEventListener("click", async fun
  }
 
 });
+ // Conductor inicia el viaje
+document.getElementById("startTripButton").addEventListener("click", async function(){
+
+ this.disabled=true;
+ this.textContent="INICIANDO VIAJE...";
+
+ try{
+  const data=await apiRequest(
+   "/api/trips/"+encodeURIComponent(currentTripId)+"/start",
+   "POST",
+   {},
+   true
+  );
+
+  activeDriverTrip=data.trip;
+
+  document.getElementById("driverNavigationStatus").textContent=
+   "Viaje en curso. Navegando hacia el destino.";
+
+  document.getElementById("startTripButton").classList.add("hidden");
+
+  updateDriverRoute();
+
+ }catch(error){
+  this.disabled=false;
+  this.textContent="INICIAR VIAJE";
+
+  document.getElementById("driverNavigationStatus").textContent=
+   error.message;
+ }
+
+});
 //// Seguimiento GPS continuo del conductor disponible
 function startAvailableDriverTracking(){
  if(!navigator.geolocation) return;
