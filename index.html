@@ -317,7 +317,8 @@ function showRole(role){
    passenger.classList.remove("hidden");
   setTimeout(()=>{
    initMap();
-  },300);
+   testVaygoRoute();
+},300);
  }else if(role==="driver"){
   driver.classList.remove("hidden");
   document.getElementById("driverGpsButton").click();
