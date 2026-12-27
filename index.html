@@ -569,8 +569,10 @@ document.getElementById("editPickupButton").onclick=function(){
    return;
   }
 
-  console.log("Distancia real:",data.features[0].properties.distance/1000,"km");
-  console.log("Tiempo estimado:",data.features[0].properties.time/60,"minutos");
+  document.getElementById("tripMessage").textContent=
+ "PRUEBA DE RUTA CORRECTA\n"+
+ "Distancia: "+(data.features[0].properties.distance/1000).toFixed(2)+" km\n"+
+ "Tiempo: "+Math.round(data.features[0].properties.time/60)+" minutos";
 
  }catch(error){
   console.log("Error:",error.message);
