@@ -453,7 +453,7 @@ async function updatePassengerFare(){
 
   const total=baseFare+Math.max(0,distance-3)*extraRate;
 
-  fare.textContent=distance.toFixed(2)+" km por calles | $"+
+  fare.textContent=distance.toFixed(2)+" km | $"+
    total.toFixed(2)+" MXN";
 
  }catch(error){
