@@ -922,16 +922,40 @@ document.getElementById("destinationSearch").addEventListener("input",function()
 document.getElementById("requestButton").onclick=async function(){
  const button=this;
  const output=document.getElementById("tripMessage");
+
+ // HABILITAR AUDIO DESDE EL TOQUE DEL PASAJERO
+ try{
+  const AudioContextClass=
+   window.AudioContext || window.webkitAudioContext;
+
+  if(AudioContextClass){
+   if(!window.vaygoAudioContext){
+    window.vaygoAudioContext=new AudioContextClass();
+   }
+
+   if(window.vaygoAudioContext.state==="suspended"){
+    window.vaygoAudioContext.resume().catch(error=>{
+     console.log("No se pudo habilitar el audio:",error.message);
+    });
+   }
+  }
+ }catch(error){
+  console.log("Audio no disponible:",error.message);
+ }
+
  if(!pickup){
   output.textContent="Primero selecciona tu punto de partida.";
   return;
  }
+
  if(!destination){
   output.textContent="Primero selecciona tu destino.";
   return;
  }
+
  button.disabled=true;
  output.textContent="Enviando solicitud...";
+
  try{
   const trip=await apiRequest("/api/trips","POST",{
    vehicle_type:document.getElementById("vehicle").value,
@@ -941,8 +965,14 @@ document.getElementById("requestButton").onclick=async function(){
    destination_lng:destination.lng,
    payment_method:document.getElementById("payment").value
   },true);
-  localStorage.setItem("vaygo_active_trip", JSON.stringify(trip.trip || trip));
-output.textContent="¡Solicitud enviada!\n"+JSON.stringify(trip,null,2);
+
+  localStorage.setItem(
+   "vaygo_active_trip",
+   JSON.stringify(trip.trip || trip)
+  );
+
+  output.textContent="¡Solicitud enviada!\n"+JSON.stringify(trip,null,2);
+
  }catch(error){
   output.textContent=error.message;
  }finally{
