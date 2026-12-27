@@ -634,7 +634,38 @@ document.getElementById("searchPickup").onclick=()=>searchPlace(
 document.getElementById("searchDestination").onclick=()=>searchPlace(
  document.getElementById("destinationSearch").value,"destinationResults","destination"
 );
+let pickupAutocompleteTimer=null;
+let destinationAutocompleteTimer=null;
 
+document.getElementById("pickupSearch").addEventListener("input",function(){
+ clearTimeout(pickupAutocompleteTimer);
+
+ const query=this.value.trim();
+
+ if(query.length<3){
+  document.getElementById("pickupResults").innerHTML="";
+  return;
+ }
+
+ pickupAutocompleteTimer=setTimeout(()=>{
+  searchPlace(query,"pickupResults","pickup");
+ },500);
+});
+
+document.getElementById("destinationSearch").addEventListener("input",function(){
+ clearTimeout(destinationAutocompleteTimer);
+
+ const query=this.value.trim();
+
+ if(query.length<3){
+  document.getElementById("destinationResults").innerHTML="";
+  return;
+ }
+
+ destinationAutocompleteTimer=setTimeout(()=>{
+  searchPlace(query,"destinationResults","destination");
+ },500);
+});
 document.getElementById("requestButton").onclick=async function(){
  const button=this;
  const output=document.getElementById("tripMessage");
