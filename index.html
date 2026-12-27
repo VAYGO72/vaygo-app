@@ -416,8 +416,8 @@ function initMap(){
   });
  }
 }
-// CALCULAR TARIFA DEL PASAJERO
-function updatePassengerFare(){
+// CALCULAR TARIFA DEL PASAJERO POR CALLES
+async function updatePassengerFare(){
  const fare=document.getElementById("passengerFare");
 
  if(!pickup || !destination){
@@ -425,27 +425,43 @@ function updatePassengerFare(){
   return;
  }
 
- const R=6371;
- const rad=value=>value*Math.PI/180;
+ const requestId=(updatePassengerFare.requestId||0)+1;
+ updatePassengerFare.requestId=requestId;
 
- const dLat=rad(destination.lat-pickup.lat);
- const dLng=rad(destination.lng-pickup.lng);
+ fare.textContent="Calculando ruta por calles...";
 
- const a=
-  Math.sin(dLat/2)**2+
-  Math.cos(rad(pickup.lat))*
-  Math.cos(rad(destination.lat))*
-  Math.sin(dLng/2)**2;
+ try{
+  const waypoints=
+   pickup.lat+","+pickup.lng+"|"+
+   destination.lat+","+destination.lng;
 
- const distance=2*R*Math.asin(Math.sqrt(a));
+  const url="https://api.geoapify.com/v1/routing?waypoints="
+   +encodeURIComponent(waypoints)
+   +"&mode=drive&apiKey="+GEOAPIFY_KEY;
 
- const vehicle=document.getElementById("vehicle").value;
- const baseFare=vehicle==="car"?35:25;
- const extraRate=vehicle==="car"?6.50:5;
+  const response=await fetch(url);
+  const data=await response.json();
 
- const total=baseFare+Math.max(0,distance-3)*extraRate;
+  if(!response.ok) throw new Error("No se pudo calcular la ruta.");
 
-fare.textContent=distance.toFixed(2)+" km (línea recta) | $"+total.toFixed(2)+" MXN";
+  const distance=data.features[0].properties.distance/1000;
+
+  if(requestId!==updatePassengerFare.requestId) return;
+
+  const vehicle=document.getElementById("vehicle").value;
+  const baseFare=vehicle==="car"?35:25;
+  const extraRate=vehicle==="car"?6.50:5;
+
+  const total=baseFare+Math.max(0,distance-3)*extraRate;
+
+  fare.textContent=distance.toFixed(2)+" km por calles | $"+
+   total.toFixed(2)+" MXN";
+
+ }catch(error){
+  if(requestId===updatePassengerFare.requestId){
+   fare.textContent="No se pudo calcular la ruta. Intenta nuevamente.";
+  }
+ }
 }
  async function setPickup(point,label){
  pickup=point;
