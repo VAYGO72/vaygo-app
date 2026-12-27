@@ -403,10 +403,14 @@ function initMap(){
   return;
  }
  map=L.map("map").setView([23.2494,-106.4111],13);
- L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
-  maxZoom:19,
-  attribution:"© OpenStreetMap"
- }).addTo(map);
+ L.tileLayer(
+ "https://maps.geoapify.com/v1/tile/osm-bright/{z}/{x}/{y}.png?apiKey=9b7a273693854c6197c4c5cc6ecbb9d3",
+ {
+  maxZoom:20,
+  attribution:
+   'Powered by <a href="https://www.geoapify.com/">Geoapify</a> | © OpenMapTiles | © OpenStreetMap contributors'
+ }
+).addTo(map);
 
  map.on("click",function(e){
   const point={lat:e.latlng.lat,lng:e.latlng.lng};
