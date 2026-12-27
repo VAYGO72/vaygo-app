@@ -574,31 +574,7 @@ document.getElementById("editPickupButton").onclick=function(){
   "Puedes editar tu dirección de recogida.";
 };
  const GEOAPIFY_KEY="9b7a273693854c6197c4c5cc6ecbb9d3";
- async function testVaygoRoute(){
- 
- const url="https://api.geoapify.com/v1/routing?waypoints=23.2494,-106.4111|23.2700,-106.4300&mode=drive&apiKey="+GEOAPIFY_KEY;
 
- try{
-  const response=await fetch(url);
-  
-  const data=await response.json();
-
-  if(!response.ok){
-  document.getElementById("tripMessage").textContent=
- "ERROR ROUTING: "+JSON.stringify(data);
-   return;
-  }
-
-  document.getElementById("tripMessage").textContent=
- "PRUEBA DE RUTA CORRECTA\n"+
- "Distancia: "+(data.features[0].properties.distance/1000).toFixed(2)+" km\n"+
- "Tiempo: "+Math.round(data.features[0].properties.time/60)+" minutos";
-
-  }catch(error){
-  document.getElementById("tripMessage").textContent=
-   "ERROR: "+error.message;
- }
-}
 async function searchKnownPlaces(query){
 
  const url="https://api.geoapify.com/v2/places?"
