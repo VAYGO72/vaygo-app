@@ -460,12 +460,17 @@ function initMapLibreTest(){
   mapLibreTest.on("style.load",function(){
  const layers=mapLibreTest.getStyle().layers;
 
- errorBox.textContent=
-  "ESTILO CARGADO"+
-  " | CAPAS: "+layers.length+
-  " | PRIMERA: "+layers[0].id;
+ const detalle=layers.map(layer=>{
+  return layer.id+
+   " ["+(layer.source || "sin fuente")+
+   " / "+(layer["source-layer"] || "sin capa vectorial")+"]";
+ });
 
- console.log("CAPAS MAPLIBRE:",layers);
+ errorBox.textContent=
+  "CAPAS: "+layers.length+
+  " | "+detalle.join(" ; ");
+
+ console.log("DETALLE DE CAPAS:",layers);
 });
 
   mapLibreTest.on("load",function(){
