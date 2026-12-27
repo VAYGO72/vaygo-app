@@ -597,27 +597,27 @@ async function searchPlace(query,resultsId,kind){
    +"&format=geojson"
    +"&apiKey="+GEOAPIFY_KEY;
 
-  const response=await fetch(url);
+ const [geocodeResult,placesResult]=await Promise.allSettled([
+ fetch(url),
+ searchKnownPlaces(query)
+]);
 
-  if(!response.ok){
-   throw new Error("Error de búsqueda: HTTP "+response.status);
-  }
+let geocodeFeatures=[];
+let knownPlaces=[];
 
-  const data=await response.json();
+if(geocodeResult.status==="fulfilled" && geocodeResult.value.ok){
+ const data=await geocodeResult.value.json();
+ geocodeFeatures=data.features||[];
+}
 
-  let knownPlaces=[];
+if(placesResult.status==="fulfilled"){
+ knownPlaces=placesResult.value;
+}
 
-  try{
-   knownPlaces=await searchKnownPlaces(query);
-  }catch(error){
-   console.log("Búsqueda de lugares:",error.message);
-  }
-
-  const allFeatures=[
-   ...knownPlaces,
-   ...(data.features||[])
-  ];
-
+const allFeatures=[
+ ...knownPlaces,
+ ...geocodeFeatures
+];
   const uniqueFeatures=[];
   const seen=new Set();
 
