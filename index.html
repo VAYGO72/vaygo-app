@@ -1327,8 +1327,11 @@ if(token){
     }
    }
 
-   function playArrivalAlarm(){
-    stopArrivalAlarm();
+
+function playArrivalAlarm(){
+    if(passengerConfirmedLeaving || arrivalAlarmTimer || arrivalToneTimer || arrivalOscillator){
+     return;
+    }
 
     try{
      const AudioContextClass=
@@ -1347,14 +1350,12 @@ if(token){
       const gain=arrivalAudioContext.createGain();
 
       arrivalOscillator=oscillator;
-
       oscillator.type="sine";
       oscillator.frequency.value=880;
       gain.gain.value=0.12;
 
       oscillator.connect(gain);
       gain.connect(arrivalAudioContext.destination);
-
       oscillator.start();
 
       arrivalToneTimer=setTimeout(()=>{
@@ -1362,13 +1363,16 @@ if(token){
         try{oscillator.stop();}catch(error){}
         arrivalOscillator=null;
        }
+       arrivalToneTimer=null;
       },10000);
 
       arrivalAlarmTimer=setTimeout(()=>{
+       arrivalAlarmTimer=null;
        if(!passengerConfirmedLeaving){
         playArrivalAlarm();
        }
       },15000);
+
      }).catch(error=>{
       console.log("Audio no disponible:",error.message);
      });
@@ -1377,6 +1381,7 @@ if(token){
      console.log("No se pudo reproducir el aviso:",error.message);
     }
    }
+
 
    function updateBoardingCountdown(deadline){
     const countdown=document.getElementById("boardingCountdown");
