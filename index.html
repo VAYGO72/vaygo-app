@@ -452,6 +452,53 @@ function initDriverMap(){
   }
  ).addTo(driverMap);
 }
+ // RUTA DEL CONDUCTOR HACIA EL PASAJERO
+async function updateDriverRoute(){
+
+ if(!driverMap || !activeDriverTrip ||
+    driverLat===null || driverLng===null) return;
+
+ const pickupLat=Number(activeDriverTrip.pickup_lat);
+ const pickupLng=Number(activeDriverTrip.pickup_lng);
+
+ const waypoints=
+  driverLat+","+driverLng+"|"+
+  pickupLat+","+pickupLng;
+
+ const url="https://api.geoapify.com/v1/routing?waypoints="
+  +encodeURIComponent(waypoints)
+  +"&mode=drive&apiKey="+GEOAPIFY_KEY;
+
+ try{
+  const response=await fetch(url);
+  const data=await response.json();
+
+  if(!response.ok) throw new Error("No se pudo calcular la ruta.");
+
+  const feature=data.features[0];
+  if(!feature) return;
+
+  if(driverRouteLine){
+   driverMap.removeLayer(driverRouteLine);
+  }
+
+  driverRouteLine=L.geoJSON(feature,{
+   style:{
+    color:"#087BFF",
+    weight:6,
+    opacity:0.9
+   }
+  }).addTo(driverMap);
+
+  driverMap.fitBounds(driverRouteLine.getBounds(),{
+   padding:[40,40],
+   maxZoom:16
+  });
+
+ }catch(error){
+  console.log("Error en ruta del conductor:",error.message);
+ }
+}
 // CALCULAR TARIFA DEL PASAJERO POR CALLES
 async function updatePassengerFare(){
  const fare=document.getElementById("passengerFare");
