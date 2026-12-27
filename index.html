@@ -428,6 +428,25 @@ function initMap(){
   });
  }
 }
+ // INICIAR MAPA DEL CONDUCTOR
+function initDriverMap(){
+
+ if(driverMap){
+  driverMap.invalidateSize();
+  return;
+ }
+
+ driverMap=L.map("driverMap").setView([23.2494,-106.4111],13);
+
+ L.tileLayer(
+  "https://maps.geoapify.com/v1/tile/osm-bright/{z}/{x}/{y}.png?apiKey="+GEOAPIFY_KEY,
+  {
+   maxZoom:20,
+   attribution:
+    'Powered by <a href="https://www.geoapify.com/">Geoapify</a> | © OpenMapTiles | © OpenStreetMap contributors'
+  }
+ ).addTo(driverMap);
+}
 // CALCULAR TARIFA DEL PASAJERO POR CALLES
 async function updatePassengerFare(){
  const fare=document.getElementById("passengerFare");
