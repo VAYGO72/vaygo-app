@@ -567,7 +567,7 @@ document.getElementById("editPickupButton").onclick=function(){
   const data=await response.json();
 
   if(!response.ok){
-  alert(
+  document.getElementById("tripMessage").textContent=
  "ERROR ROUTING: "+JSON.stringify(data);
    return;
   }
