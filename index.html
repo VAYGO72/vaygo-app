@@ -867,7 +867,19 @@ document.getElementById("driverGpsButton").onclick=function(){
  navigator.geolocation.getCurrentPosition(async position=>{
     driverLat=position.coords.latitude;
   driverLng=position.coords.longitude;
+if(driverMap){
+ const driverPosition=[driverLat,driverLng];
 
+ if(driverMapMarker){
+  driverMapMarker.setLatLng(driverPosition);
+ }else{
+  driverMapMarker=L.marker(driverPosition)
+   .addTo(driverMap)
+   .bindPopup("Mi ubicación");
+ }
+
+ driverMap.setView(driverPosition,15);
+}
   status.textContent="GPS activo. Ubicación obtenida correctamente.";
 startAvailableDriverTracking();
   try{
