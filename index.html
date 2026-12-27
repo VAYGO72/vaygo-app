@@ -493,13 +493,20 @@ fetch("https://demotiles.maplibre.org/tiles/2/1/1.pbf")
    "ERROR MOSAICO: "+error.message;
  });
   mapLibreTest.on("error",function(e){
- const error=e.error?.message || "Error desconocido";
+ const error=e.error;
 
  errorBox.textContent=
-  "ERROR MAPA: "+error+
-  " | Recurso: "+(e.sourceId || e.tile?.tileID?.canonical?.z || "No identificado");
+  "ERROR MAPLIBRE: "+
+  (error?.message || "Sin mensaje")+
+  " | URL: "+
+  (error?.url || "No disponible")+
+  " | Fuente: "+
+  (e.sourceId || "No identificada")+
+  " | Tipo: "+
+  (e.sourceDataType || "No disponible");
 
- console.log("ERROR MAPA DETALLADO:",e);
+ console.log("ERROR COMPLETO MAPLIBRE:",e);
+ console.log("DETALLE DEL ERROR:",error);
 });
 
   setTimeout(function(){
