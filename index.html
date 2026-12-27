@@ -1468,9 +1468,7 @@ function playArrivalAlarm(){
   console.log("No se pudo reproducir el aviso:",error.message);
  }
 }
-
-
- // Restaurar sesión automáticamente al abrir VAYGO
+// Restaurar sesión automáticamente al abrir VAYGO
 const savedToken=localStorage.getItem("vaygo_token");
 const savedRole=localStorage.getItem("vaygo_role");
 
@@ -1481,3 +1479,6 @@ if(savedToken && savedRole){
 </script>
 </body>
 </html>
+
+
+ 
