@@ -1167,15 +1167,16 @@ document.getElementById("arrivedTripButton").addEventListener("click", async fun
  }
 
 });
- // Conductor inicia el viaje
-document.getElementById("startTripButton").addEventListener("click", async function(){
+
+ // Conductor registra su llegada
+document.getElementById("arrivedTripButton").addEventListener("click", async function(){
 
  this.disabled=true;
- this.textContent="INICIANDO VIAJE...";
+ this.textContent="REGISTRANDO LLEGADA...";
 
  try{
   const data=await apiRequest(
-   "/api/trips/"+encodeURIComponent(currentTripId)+"/start",
+   "/api/trips/"+encodeURIComponent(currentTripId)+"/arrived",
    "POST",
    {},
    true
@@ -1184,21 +1185,53 @@ document.getElementById("startTripButton").addEventListener("click", async funct
   activeDriverTrip=data.trip;
 
   document.getElementById("driverNavigationStatus").textContent=
-   "Viaje en curso. Navegando hacia el destino.";
+   "¡Llegaste por el pasajero! Tiene 3 minutos para abordar.";
 
-  document.getElementById("startTripButton").classList.add("hidden");
+  document.getElementById("arrivedTripButton").classList.add("hidden");
+  document.getElementById("startTripButton").classList.remove("hidden");
 
-  updateDriverRoute();
+  if(window.passengerLeavingCheckTimer){
+   clearInterval(window.passengerLeavingCheckTimer);
+  }
+
+  window.passengerLeavingCheckTimer=setInterval(async function(){
+   try{
+    const result=await apiRequest(
+     "/api/trips/"+encodeURIComponent(currentTripId),
+     "GET",
+     null,
+     true
+    );
+
+    const current=result.trip || result;
+
+    if(current.status!=="arrived"){
+     clearInterval(window.passengerLeavingCheckTimer);
+     window.passengerLeavingCheckTimer=null;
+     return;
+    }
+
+    if(current.passenger_leaving===true){
+     clearInterval(window.passengerLeavingCheckTimer);
+     window.passengerLeavingCheckTimer=null;
+
+     document.getElementById("driverNavigationStatus").textContent=
+      "¡El pasajero ya va saliendo! Está dirigiéndose al vehículo.";
+    }
+
+   }catch(error){
+    console.log("Error consultando confirmación del pasajero:",error.message);
+   }
+  },2000);
 
  }catch(error){
   this.disabled=false;
-  this.textContent="INICIAR VIAJE";
-
-  document.getElementById("driverNavigationStatus").textContent=
-   error.message;
+  this.textContent="LLEGUÉ POR EL PASAJERO";
+  document.getElementById("driverNavigationStatus").textContent=error.message;
  }
 
 });
+
 //// Seguimiento GPS continuo del conductor disponible
 function startAvailableDriverTracking(){
  if(!navigator.geolocation) return;
