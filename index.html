@@ -989,6 +989,20 @@ if(acceptedTrip){
  document.getElementById("driverNavigationStatus").textContent=
   "Viaje aceptado. Preparando ruta hacia el pasajero.";
 }
+  if(acceptedTrip && driverMap){
+ const pickupPosition=[
+  Number(acceptedTrip.pickup_lat),
+  Number(acceptedTrip.pickup_lng)
+ ];
+
+ if(driverPickupMarker){
+  driverPickupMarker.setLatLng(pickupPosition);
+ }else{
+  driverPickupMarker=L.marker(pickupPosition)
+   .addTo(driverMap)
+   .bindPopup("Recoger al pasajero");
+ }
+}
 startDriverTracking();
   document.getElementById("currentTrip").textContent=
    "¡Viaje aceptado!\n"+JSON.stringify(data,null,2);
