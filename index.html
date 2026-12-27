@@ -511,7 +511,16 @@ function initMapLibreTest(){
  console.log("ERROR COMPLETO MAPLIBRE:",e);
  console.log("DETALLE DEL ERROR:",error);
 });
-
+setTimeout(function(){
+ if(mapLibreTest){
+  errorBox.textContent=
+   "DIAGNÓSTICO FINAL"+
+   " | ESTILO: "+mapLibreTest.isStyleLoaded()+
+   " | FUENTE: "+mapLibreTest.isSourceLoaded("maplibre")+
+   " | MOSAICOS: "+mapLibreTest.areTilesLoaded()+
+   " | ELEMENTOS: "+mapLibreTest.queryRenderedFeatures().length;
+ }
+},10000);
   setTimeout(function(){
    if(mapLibreTest){
     mapLibreTest.resize();
