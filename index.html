@@ -465,7 +465,8 @@ async function updatePassengerFare(){
 }
  async function setPickup(point,label){
  pickup=point;
- updatePassengerFare();
+updatePassengerFare();
+updatePassengerRoute();
 
  if(pickupMarker) pickupMarker.setLatLng([point.lat,point.lng]);
  else pickupMarker=L.marker([point.lat,point.lng]).addTo(map).bindPopup("Punto de encuentro");
