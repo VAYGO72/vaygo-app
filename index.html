@@ -463,21 +463,21 @@ function initMapLibreTest(){
    errorBox.textContent="MAPA CARGADO";
   });
 
-  mapLibreTest.on("idle",function(){
-   const features=mapLibreTest.queryRenderedFeatures();
-   errorBox.textContent=
-    "ELEMENTOS DIBUJADOS: "+features.length;
-  });
-
   mapLibreTest.on("sourcedata",function(e){
-   if(e.sourceId==="openmaptiles"){
-    console.log("DATOS DEL MAPA:",{
-     tipo:e.sourceDataType,
-     tile:e.coord,
-     cargado:e.isSourceLoaded
-    });
-   }
-  });
+ console.log("DATOS DEL MAPA:",{
+  fuente:e.sourceId,
+  tipo:e.sourceDataType,
+  mosaico:e.coord,
+  cargado:e.isSourceLoaded
+ });
+
+ if(e.sourceId){
+  errorBox.textContent=
+   "FUENTE: "+e.sourceId+
+   " | TIPO: "+e.sourceDataType+
+   " | CARGADO: "+e.isSourceLoaded;
+ }
+});
 
   mapLibreTest.on("error",function(e){
  const error=e.error?.message || "Error desconocido";
