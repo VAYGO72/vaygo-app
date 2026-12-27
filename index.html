@@ -500,20 +500,7 @@ function initMapLibreTest(){
     console.log("ESTADO MAPA:",mapLibreTest.isStyleLoaded());
    }
   },1000);
- Promise.race([
- fetch("https://tiles.openfreemap.org/styles/positron"),
- new Promise((_,reject)=>
-  setTimeout(()=>reject(new Error("Tiempo de espera agotado")),8000)
- )
-])
-.then(response=>{
- errorBox.textContent=
-  "CONEXIÓN CORRECTA | HTTP: "+response.status;
-})
-.catch(error=>{
- errorBox.textContent=
-  "PROBLEMA DE CONEXIÓN: "+error.message;
-});
+  
  }catch(error){
   errorBox.textContent="ERROR: "+error.message;
   console.log("ERROR AL CREAR MAPA:",error);
