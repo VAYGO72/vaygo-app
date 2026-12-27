@@ -575,7 +575,7 @@ document.getElementById("editPickupButton").onclick=function(){
   document.getElementById("tripMessage").textContent=
  "PRUEBA DE RUTA CORRECTA\n"+
  "Distancia: "+(data.features[0].properties.distance/1000).toFixed(2)+" km\n"+
- "Tiempo: "+Math.round(data.features[0].properties.time/60)+" minutos";
+ "Tiempo: "+Math.round(data.features[0].properties.time/60)+" minutos");
 
   }catch(error){
   document.getElementById("tripMessage").textContent=
