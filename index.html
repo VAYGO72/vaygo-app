@@ -1218,7 +1218,10 @@ document.getElementById("startTripButton").addEventListener("click", async funct
   );
 
   activeDriverTrip=data.trip;
-
+if(window.passengerLeavingCheckTimer){
+ clearInterval(window.passengerLeavingCheckTimer);
+ window.passengerLeavingCheckTimer=null;
+}
   document.getElementById("driverNavigationStatus").textContent=
    "Viaje en curso. Navegando hacia el destino.";
 
