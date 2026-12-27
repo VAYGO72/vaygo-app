@@ -483,7 +483,15 @@ function initMapLibreTest(){
     cargado:e.isSourceLoaded
    });
   });
-
+fetch("https://demotiles.maplibre.org/tiles/2/1/1.pbf")
+ .then(response=>{
+  errorBox.textContent=
+   "PRUEBA MOSAICO | HTTP: "+response.status;
+ })
+ .catch(error=>{
+  errorBox.textContent=
+   "ERROR MOSAICO: "+error.message;
+ });
   mapLibreTest.on("error",function(e){
  const error=e.error?.message || "Error desconocido";
 
