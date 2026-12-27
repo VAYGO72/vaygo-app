@@ -586,7 +586,15 @@ async function updatePassengerRoute(){
     opacity:0.9
    }
   }).addTo(map);
+const bounds=routeLine.getBounds();
 
+if(bounds.isValid()){
+ map.fitBounds(bounds,{
+  padding:[45,45],
+  maxZoom:16,
+  animate:true
+ });
+}
  }catch(error){
   console.log("Error al dibujar la ruta:",error.message);
  }
