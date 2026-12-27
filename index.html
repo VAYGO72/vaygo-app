@@ -1062,6 +1062,9 @@ async function acceptTrip(id,button){
 
   currentTripId=id;
   const acceptedTrip=data.trip;
+  document.getElementById("tripActionButtons").classList.remove("hidden");
+document.getElementById("arrivedTripButton").classList.remove("hidden");
+document.getElementById("startTripButton").classList.add("hidden");
 activeDriverTrip=acceptedTrip;
 if(acceptedTrip){
  document.getElementById("driverNavigationStatus").textContent=
