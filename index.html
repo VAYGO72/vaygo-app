@@ -444,7 +444,7 @@ function updatePassengerFare(){
 
  const total=baseFare+Math.max(0,distance-3)*extraRate;
 
- fare.textContent="$"+total.toFixed(2)+" MXN";
+fare.textContent=distance.toFixed(2)+" km (línea recta) | $"+total.toFixed(2)+" MXN";
 }
  async function setPickup(point,label){
  pickup=point;
