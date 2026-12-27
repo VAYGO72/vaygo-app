@@ -457,7 +457,12 @@ async function updateDriverRoute(){
 
  if(!driverMap || !activeDriverTrip ||
     driverLat===null || driverLng===null) return;
+const now=Date.now();
 
+if(updateDriverRoute.lastUpdate &&
+   now-updateDriverRoute.lastUpdate<15000) return;
+
+updateDriverRoute.lastUpdate=now;
  const pickupLat=Number(activeDriverTrip.pickup_lat);
  const pickupLng=Number(activeDriverTrip.pickup_lng);
 
