@@ -507,8 +507,9 @@ updatePassengerRoute();
 }
 
 async function setDestination(point,label){
- destination=point;
- updatePassengerFare();
+destination=point;
+updatePassengerFare();
+updatePassengerRoute();
 
  if(destinationMarker) destinationMarker.setLatLng([point.lat,point.lng]);
  else destinationMarker=L.marker([point.lat,point.lng]).addTo(map).bindPopup("Destino");
