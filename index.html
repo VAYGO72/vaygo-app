@@ -575,8 +575,9 @@ document.getElementById("editPickupButton").onclick=function(){
  "Distancia: "+(data.features[0].properties.distance/1000).toFixed(2)+" km\n"+
  "Tiempo: "+Math.round(data.features[0].properties.time/60)+" minutos";
 
- }catch(error){
-  console.log("Error:",error.message);
+  }catch(error){
+  document.getElementById("tripMessage").textContent=
+   "ERROR: "+error.message;
  }
 }
 async function searchKnownPlaces(query){
