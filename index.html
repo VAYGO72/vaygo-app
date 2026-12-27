@@ -563,6 +563,7 @@ document.getElementById("editPickupButton").onclick=function(){
 
  try{
   const response=await fetch(url);
+  alert("RESPUESTA ROUTING: "+response.status);
   const data=await response.json();
 
   if(!response.ok){
