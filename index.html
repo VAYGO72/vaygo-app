@@ -462,7 +462,15 @@ function initMapLibreTest(){
    mapLibreTest.resize();
    errorBox.textContent="MAPA CARGADO";
   });
+  mapLibreTest.on("idle",function(){
+   const features=mapLibreTest.queryRenderedFeatures();
 
+   errorBox.textContent=
+    "MAPA EN REPOSO"+
+    " | ELEMENTOS: "+features.length+
+    " | ZOOM: "+mapLibreTest.getZoom()+
+    " | ESTILO: "+mapLibreTest.isStyleLoaded();
+  });
   mapLibreTest.on("sourcedata",function(e){
  console.log("DATOS DEL MAPA:",{
   fuente:e.sourceId,
