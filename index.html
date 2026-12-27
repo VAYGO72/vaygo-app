@@ -333,6 +333,11 @@ function showRole(role){
 },300);
  }else if(role==="driver"){
   driver.classList.remove("hidden");
+
+  setTimeout(()=>{
+   initDriverMap();
+  },300);
+
   document.getElementById("driverGpsButton").click();
  }else{
   otherRole.classList.remove("hidden");
