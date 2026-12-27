@@ -1398,231 +1398,77 @@ if(token){
    }
 
 
+
 function playArrivalAlarm(){
-    if(passengerConfirmedLeaving || arrivalAlarmTimer || arrivalToneTimer || arrivalOscillator){
-     return;
-    }
+ if(passengerConfirmedLeaving || arrivalAlarmTimer || arrivalToneTimer || arrivalOscillator){
+  return;
+ }
 
-    try{
-     const AudioContextClass=
-      window.AudioContext || window.webkitAudioContext;
+ try{
+  const audioContext=window.vaygoAudioContext;
 
-     if(!AudioContextClass) return;
-
-     if(!arrivalAudioContext){
-      arrivalAudioContext=new AudioContextClass();
-     }
-
-     arrivalAudioContext.resume().then(()=>{
-      if(passengerConfirmedLeaving) return;
-
-      const oscillator=arrivalAudioContext.createOscillator();
-      const gain=arrivalAudioContext.createGain();
-
-      arrivalOscillator=oscillator;
-      oscillator.type="sine";
-      oscillator.frequency.value=880;
-      gain.gain.value=0.12;
-
-      oscillator.connect(gain);
-      gain.connect(arrivalAudioContext.destination);
-      oscillator.start();
-
-      arrivalToneTimer=setTimeout(()=>{
-       if(arrivalOscillator===oscillator){
-        try{oscillator.stop();}catch(error){}
-        arrivalOscillator=null;
-       }
-       arrivalToneTimer=null;
-      },10000);
-
-      arrivalAlarmTimer=setTimeout(()=>{
-       arrivalAlarmTimer=null;
-       if(!passengerConfirmedLeaving){
-        playArrivalAlarm();
-       }
-      },15000);
-
-     }).catch(error=>{
-      console.log("Audio no disponible:",error.message);
-     });
-
-    }catch(error){
-     console.log("No se pudo reproducir el aviso:",error.message);
-    }
-   }
-
-
-   function updateBoardingCountdown(deadline){
-    const countdown=document.getElementById("boardingCountdown");
-    if(!countdown || !deadline) return;
-
-    const remaining=Math.max(
-     0,
-     Math.ceil((Date.parse(deadline)-Date.now())/1000)
-    );
-
-    const minutes=String(Math.floor(remaining/60)).padStart(2,"0");
-    const seconds=String(remaining%60).padStart(2,"0");
-
-    countdown.textContent=minutes+":"+seconds;
-   }
-
-   async function checkTripStatus(){
-    try{
-     const result=await apiRequest(
-      "/api/trips/"+encodeURIComponent(trip.id),
-      "GET",
-      null,
-      true
-     );
-
-     const current=result.trip || result;
-
-     localStorage.setItem(
-      "vaygo_active_trip",
-      JSON.stringify(current)
-     );
-
-     if(current.status==="accepted"){
-      stopArrivalAlarm();
-
-      const notice=document.getElementById("driverArrivedNotice");
-      if(notice) notice.classList.add("hidden");
-
-      output.textContent="¡Tu viaje fue aceptado por el conductor!";
-
-      try{
-       const locationData=await apiRequest(
-        "/api/trips/"+encodeURIComponent(trip.id)+"/location",
-        "GET",
-        null,
-        true
-       );
-
-       const loc=locationData.location;
-
-       if(loc && loc.driver_lat!==null && loc.driver_lng!==null){
-        const point=[
-         Number(loc.driver_lat),
-         Number(loc.driver_lng)
-        ];
-
-        if(driverMarker){
-         driverMarker.setLatLng(point);
-        }else{
-         driverMarker=L.marker(point)
-          .addTo(map)
-          .bindPopup("Ubicación del conductor");
-        }
-       }
-      }catch(error){
-       console.log("Ubicación del conductor aún no disponible.");
-      }
-
-     }else if(current.status==="arrived"){
-      const notice=document.getElementById("driverArrivedNotice");
-      const leavingButton=document.getElementById("passengerLeavingButton");
-
-      if(notice) notice.classList.remove("hidden");
-
-      output.textContent="Tu conductor ha llegado. ¡Ya te está esperando!";
-
-      if(current.boarding_deadline){
-       updateBoardingCountdown(current.boarding_deadline);
-      }
-
-      if(current.passenger_leaving){
-       passengerConfirmedLeaving=true;
-       stopArrivalAlarm();
-
-       if(leavingButton){
-        leavingButton.textContent="¡YA AVISASTE AL CONDUCTOR!";
-        leavingButton.disabled=true;
-       }
-      }else if(!passengerConfirmedLeaving){
-       playArrivalAlarm();
-      }
-
-     }else if(current.status==="in_progress"){
-      stopArrivalAlarm();
-
-      const notice=document.getElementById("driverArrivedNotice");
-      if(notice) notice.classList.add("hidden");
-
-      output.textContent="¡Tu viaje está en curso!";
-
-     }else if(current.status==="completed"){
-      stopArrivalAlarm();
-
-      const notice=document.getElementById("driverArrivedNotice");
-      if(notice) notice.classList.add("hidden");
-
-      output.textContent="Tu viaje ha finalizado.";
-
-     }else if(current.status==="cancelled"){
-      stopArrivalAlarm();
-
-      const notice=document.getElementById("driverArrivedNotice");
-      if(notice) notice.classList.add("hidden");
-
-      output.textContent="El viaje fue cancelado.";
-
-     }else{
-      output.textContent="Estado del viaje: "+current.status;
-     }
-
-    }catch(error){
-     output.textContent="Error al consultar el viaje: "+error.message;
-    }
-   }
-
-   const leavingButton=document.getElementById("passengerLeavingButton");
-
-   if(leavingButton){
-    leavingButton.onclick=async function(){
-     this.disabled=true;
-     this.textContent="AVISANDO AL CONDUCTOR...";
-
-     try{
-      await apiRequest(
-       "/api/trips/"+encodeURIComponent(trip.id)+"/leaving",
-       "POST",
-       {},
-       true
-      );
-
-      passengerConfirmedLeaving=true;
-      stopArrivalAlarm();
-
-      this.textContent="¡YA AVISASTE AL CONDUCTOR!";
-
-     }catch(error){
-      this.disabled=false;
-      this.textContent="¡YA SALGO!";
-      output.textContent=error.message;
-     }
-    };
-   }
-
-   if(countdownTimer) clearInterval(countdownTimer);
-
-   countdownTimer=setInterval(()=>{
-    const saved=localStorage.getItem("vaygo_active_trip");
-    if(!saved) return;
-
-    const current=JSON.parse(saved);
-
-    if(current.status==="arrived" && current.boarding_deadline){
-     updateBoardingCountdown(current.boarding_deadline);
-    }
-   },1000);
-
-   checkTripStatus();
-   setInterval(checkTripStatus,3000);
+  if(!audioContext || audioContext.state!=="running"){
+   console.log("El audio todavía no está habilitado.");
+   return;
   }
+
+  if(passengerConfirmedLeaving) return;
+
+  const gain=audioContext.createGain();
+  gain.gain.value=0.0001;
+  gain.connect(audioContext.destination);
+
+  const now=audioContext.currentTime;
+
+  // Sonido tipo radio: dos tonos cortos
+  const tones=[
+   {frequency:1200,start:0,duration:0.16},
+   {frequency:850,start:0.22,duration:0.22}
+  ];
+
+  tones.forEach(tone=>{
+   const oscillator=audioContext.createOscillator();
+   const volume=audioContext.createGain();
+
+   oscillator.type="square";
+   oscillator.frequency.value=tone.frequency;
+
+   volume.gain.setValueAtTime(0.0001,now+tone.start);
+   volume.gain.exponentialRampToValueAtTime(
+    0.16,now+tone.start+0.02
+   );
+   volume.gain.setValueAtTime(
+    0.16,now+tone.start+tone.duration-0.03
+   );
+   volume.gain.exponentialRampToValueAtTime(
+    0.0001,now+tone.start+tone.duration
+   );
+
+   oscillator.connect(volume);
+   volume.connect(gain);
+
+   oscillator.start(now+tone.start);
+   oscillator.stop(now+tone.start+tone.duration);
+  });
+
+  arrivalToneTimer=setTimeout(()=>{
+   arrivalToneTimer=null;
+   arrivalOscillator=null;
+   try{gain.disconnect();}catch(error){}
+  },600);
+
+  arrivalAlarmTimer=setTimeout(()=>{
+   arrivalAlarmTimer=null;
+   if(!passengerConfirmedLeaving){
+    playArrivalAlarm();
+   }
+  },15000);
+
+ }catch(error){
+  console.log("No se pudo reproducir el aviso:",error.message);
  }
 }
+
 
  // Restaurar sesión automáticamente al abrir VAYGO
 const savedToken=localStorage.getItem("vaygo_token");
