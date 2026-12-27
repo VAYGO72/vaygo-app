@@ -917,8 +917,10 @@ document.getElementById("driverGpsButton").onclick=function(){
  status.textContent="Obteniendo ubicación GPS...";
 
  navigator.geolocation.getCurrentPosition(async position=>{
-    driverLat=position.coords.latitude;
+  driverLat=position.coords.latitude;
   driverLng=position.coords.longitude;
+
+  updateDriverRoute();
 if(driverMap){
  const driverPosition=[driverLat,driverLng];
 
