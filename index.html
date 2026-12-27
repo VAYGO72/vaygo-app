@@ -586,7 +586,7 @@ async function searchPlace(query,resultsId,kind){
   return;
  }
 
- results.textContent="Buscando lugares en Mazatlán...";
+ results.textContent="Buscando direcciones y lugares en Mazatlán...";
 
  try{
   const url="https://api.geoapify.com/v1/geocode/search?text="
@@ -604,18 +604,49 @@ async function searchPlace(query,resultsId,kind){
   }
 
   const data=await response.json();
+
+  let knownPlaces=[];
+
+  try{
+   knownPlaces=await searchKnownPlaces(query);
+  }catch(error){
+   console.log("Búsqueda de lugares:",error.message);
+  }
+
+  const allFeatures=[
+   ...knownPlaces,
+   ...(data.features||[])
+  ];
+
+  const uniqueFeatures=[];
+  const seen=new Set();
+
+  allFeatures.forEach(feature=>{
+   const coordinates=feature.geometry.coordinates;
+   const p=feature.properties;
+
+   const key=p.place_id||
+    coordinates[0].toFixed(5)+","+coordinates[1].toFixed(5);
+
+   if(!seen.has(key)){
+    seen.add(key);
+    uniqueFeatures.push(feature);
+   }
+  });
+
   results.innerHTML="";
 
-  if(!data.features||!data.features.length){
-   results.textContent="No encontramos resultados. Prueba otra dirección.";
+  if(!uniqueFeatures.length){
+   results.textContent="No encontramos resultados. Prueba otra dirección o lugar.";
    return;
   }
 
-  data.features.forEach(feature=>{
+  uniqueFeatures.forEach(feature=>{
    const p=feature.properties;
 
    const name=p.formatted||
-    [p.name,p.street,p.housenumber,p.suburb,p.city,p.state]
+    [p.name,p.address_line1,p.address_line2,
+     p.street,p.housenumber,p.suburb,p.city]
     .filter(Boolean).join(", ");
 
    const item=document.createElement("div");
@@ -646,7 +677,6 @@ async function searchPlace(query,resultsId,kind){
    " Puedes seleccionar el punto directamente en el mapa.";
  }
 }
-
 
 document.getElementById("searchPickup").onclick=()=>searchPlace(
  document.getElementById("pickupSearch").value,"pickupResults","pickup"
