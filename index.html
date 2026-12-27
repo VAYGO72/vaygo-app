@@ -984,7 +984,7 @@ async function acceptTrip(id,button){
 
   currentTripId=id;
   const acceptedTrip=data.trip;
-
+activeDriverTrip=acceptedTrip;
 if(acceptedTrip){
  document.getElementById("driverNavigationStatus").textContent=
   "Viaje aceptado. Preparando ruta hacia el pasajero.";
