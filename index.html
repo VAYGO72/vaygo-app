@@ -557,7 +557,8 @@ document.getElementById("editPickupButton").onclick=function(){
   "Puedes editar tu dirección de recogida.";
 };
  const GEOAPIFY_KEY="9b7a273693854c6197c4c5cc6ecbb9d3";
- async function searchPlace(query,resultsId,kind){
+
+async function searchPlace(query,resultsId,kind){
  const results=document.getElementById(resultsId);
 
  if(!query.trim()){
@@ -565,26 +566,36 @@ document.getElementById("editPickupButton").onclick=function(){
   return;
  }
 
- results.textContent="Buscando lugares...";
+ results.textContent="Buscando lugares en Mazatlán...";
 
  try{
- const url="https://photon.komoot.io/api/?q="+encodeURIComponent(query)+"&lat=23.2494&lon=-106.4111&bbox=-106.55,23.15,-106.25,23.35&limit=10"; 
+  const url="https://api.geoapify.com/v1/geocode/search?text="
+   +encodeURIComponent(query)
+   +"&filter=rect:-106.55,23.15,-106.25,23.35"
+   +"&bias=proximity:-106.4111,23.2494"
+   +"&limit=10"
+   +"&format=geojson"
+   +"&apiKey="+GEOAPIFY_KEY;
 
   const response=await fetch(url);
-  if(!response.ok) throw new Error("Error de búsqueda: HTTP "+response.status);
+
+  if(!response.ok){
+   throw new Error("Error de búsqueda: HTTP "+response.status);
+  }
 
   const data=await response.json();
   results.innerHTML="";
 
   if(!data.features||!data.features.length){
-   results.textContent="No encontramos resultados. Prueba con otra dirección.";
+   results.textContent="No encontramos resultados. Prueba otra dirección.";
    return;
   }
 
   data.features.forEach(feature=>{
    const p=feature.properties;
 
-   const name=[p.name,p.street,p.housenumber,p.district,p.city,p.state]
+   const name=p.formatted||
+    [p.name,p.street,p.housenumber,p.suburb,p.city,p.state]
     .filter(Boolean).join(", ");
 
    const item=document.createElement("div");
@@ -611,9 +622,11 @@ document.getElementById("editPickupButton").onclick=function(){
   });
 
  }catch(error){
-  results.textContent=error.message+" Puedes seleccionar el punto directamente en el mapa.";
+  results.textContent=error.message+
+   " Puedes seleccionar el punto directamente en el mapa.";
  }
 }
+
 
 document.getElementById("searchPickup").onclick=()=>searchPlace(
  document.getElementById("pickupSearch").value,"pickupResults","pickup"
