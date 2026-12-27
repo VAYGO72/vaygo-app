@@ -557,7 +557,27 @@ document.getElementById("editPickupButton").onclick=function(){
   "Puedes editar tu dirección de recogida.";
 };
  const GEOAPIFY_KEY="9b7a273693854c6197c4c5cc6ecbb9d3";
+async function searchKnownPlaces(query){
 
+ const url="https://api.geoapify.com/v2/places?"
+  +"categories=commercial,catering,accommodation,healthcare,education,leisure"
+  +"&name="+encodeURIComponent(query)
+  +"&filter=rect:-106.55,23.15,-106.25,23.35"
+  +"&bias=proximity:-106.4111,23.2494"
+  +"&limit=10"
+  +"&lang=es"
+  +"&apiKey="+GEOAPIFY_KEY;
+
+ const response=await fetch(url);
+
+ if(!response.ok){
+  throw new Error("Error al buscar lugares conocidos.");
+ }
+
+ const data=await response.json();
+
+ return data.features||[];
+}
 async function searchPlace(query,resultsId,kind){
  const results=document.getElementById(resultsId);
 
