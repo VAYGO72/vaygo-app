@@ -545,7 +545,50 @@ async function setDestination(point,label){
   status.textContent=label+" ✓. No se pudo consultar la dirección.";
  }
 }
+// DIBUJAR RUTA DEL PASAJERO
+async function updatePassengerRoute(){
 
+ if(!pickup || !destination || !map) return;
+
+ const requestId=(updatePassengerRoute.requestId||0)+1;
+ updatePassengerRoute.requestId=requestId;
+
+ const waypoints=
+  pickup.lat+","+pickup.lng+"|"+
+  destination.lat+","+destination.lng;
+
+ const url="https://api.geoapify.com/v1/routing?waypoints="
+  +encodeURIComponent(waypoints)
+  +"&mode=drive&apiKey="+GEOAPIFY_KEY;
+
+ try{
+  const response=await fetch(url);
+  const data=await response.json();
+
+  if(!response.ok) throw new Error("No se pudo obtener la ruta.");
+
+  if(requestId!==updatePassengerRoute.requestId) return;
+
+  const feature=data.features[0];
+
+  if(!feature) throw new Error("No se encontró una ruta.");
+
+  if(routeLine){
+   map.removeLayer(routeLine);
+  }
+
+  routeLine=L.geoJSON(feature,{
+   style:{
+    color:"#087BFF",
+    weight:6,
+    opacity:0.9
+   }
+  }).addTo(map);
+
+ }catch(error){
+  console.log("Error al dibujar la ruta:",error.message);
+ }
+}
 document.getElementById("gpsButton").onclick=function(){
  const status=document.getElementById("pickupStatus");
  if(!navigator.geolocation){
