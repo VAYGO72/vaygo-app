@@ -452,23 +452,36 @@ function initDriverMap(){
   }
  ).addTo(driverMap);
 }
- // RUTA DEL CONDUCTOR HACIA EL PASAJERO
+ // RUTA DEL CONDUCTOR SEGÚN EL ESTADO DEL VIAJE
 async function updateDriverRoute(){
 
  if(!driverMap || !activeDriverTrip ||
     driverLat===null || driverLng===null) return;
-const now=Date.now();
 
-if(updateDriverRoute.lastUpdate &&
-   now-updateDriverRoute.lastUpdate<15000) return;
+ const now=Date.now();
 
-updateDriverRoute.lastUpdate=now;
- const pickupLat=Number(activeDriverTrip.pickup_lat);
- const pickupLng=Number(activeDriverTrip.pickup_lng);
+ if(updateDriverRoute.lastUpdate &&
+    now-updateDriverRoute.lastUpdate<15000) return;
+
+ updateDriverRoute.lastUpdate=now;
+
+ let targetLat;
+ let targetLng;
+
+ if(activeDriverTrip.status==="in_progress"){
+  targetLat=Number(activeDriverTrip.destination_lat);
+  targetLng=Number(activeDriverTrip.destination_lng);
+ }else{
+  targetLat=Number(activeDriverTrip.pickup_lat);
+  targetLng=Number(activeDriverTrip.pickup_lng);
+ }
+
+ if(!Number.isFinite(targetLat) ||
+    !Number.isFinite(targetLng)) return;
 
  const waypoints=
   driverLat+","+driverLng+"|"+
-  pickupLat+","+pickupLng;
+  targetLat+","+targetLng;
 
  const url="https://api.geoapify.com/v1/routing?waypoints="
   +encodeURIComponent(waypoints)
