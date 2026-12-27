@@ -445,12 +445,26 @@ function initMapLibreTest(){
  try{
   errorBox.textContent="Cargando mapa...";
 
-  mapLibreTest=new maplibregl.Map({
-   container:"mapLibreTest",
-   style:"https://demotiles.maplibre.org/style.json",
-   center:[-106.4111,23.2494],
-   zoom:5
-  });
+ const canvas=document.createElement("canvas");
+const gl=canvas.getContext("webgl2") || canvas.getContext("webgl");
+
+console.log("DIAGNÓSTICO WEBGL:",{
+ disponible:!!gl,
+ version:gl ? gl.getParameter(gl.VERSION) : "No disponible",
+ renderer:gl ? gl.getParameter(gl.RENDERER) : "No disponible"
+});
+
+if(!gl){
+ errorBox.textContent="ERROR: WEBGL NO DISPONIBLE";
+ return;
+}
+
+mapLibreTest=new maplibregl.Map({
+ container:"mapLibreTest",
+ style:"https://demotiles.maplibre.org/style.json",
+ center:[-106.4111,23.2494],
+ zoom:5
+});
 
   mapLibreTest.addControl(
    new maplibregl.NavigationControl(),
