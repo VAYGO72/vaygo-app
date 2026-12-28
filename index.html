@@ -358,72 +358,42 @@ function showRole(role){
  otherRole.classList.add("hidden");
 
  if(role==="passenger"){
-   passenger.classList.remove("hidden");
+  passenger.classList.remove("hidden");
+
   setTimeout(()=>{
    initMap();
-},300);
+   checkPassengerTrip();
+
+   if(passengerTripCheckTimer){
+    clearInterval(passengerTripCheckTimer);
+   }
+
+   passengerTripCheckTimer=setInterval(()=>{
+    checkPassengerTrip();
+   },2000);
+
+  },300);
+
  }else if(role==="driver"){
   driver.classList.remove("hidden");
+
+  if(passengerTripCheckTimer){
+   clearInterval(passengerTripCheckTimer);
+   passengerTripCheckTimer=null;
+  }
 
   setTimeout(()=>{
    initDriverMap();
   },300);
 
   document.getElementById("driverGpsButton").click();
+
  }else{
   otherRole.classList.remove("hidden");
   document.getElementById("roleMessage").textContent=
    "El panel administrativo se habilitará por separado.";
  }
 }
-
-async function apiRequest(path,method,body,auth=false){
- const headers={"Content-Type":"application/json"};
- if(auth) headers.Authorization="Bearer "+token;
- const response=await fetch(API+path,{
-  method,
-  headers,
-  body:body?JSON.stringify(body):undefined
- });
- const data=await response.json();
- if(!response.ok) throw new Error(data.error||data.message||"Ocurrió un error.");
- return data;
-}
-
-document.getElementById("loginForm").onsubmit=async function(e){
- e.preventDefault();
- message.textContent="Iniciando sesión...";
- try{
-  const data=await apiRequest("/api/auth/login","POST",{
-   email:document.getElementById("loginEmail").value,
-   password:document.getElementById("loginPassword").value
-  });
-  token=data.token;
-  localStorage.setItem("vaygo_token",token);
-  const role=data.user?.role;
-  if(!role) throw new Error("No se recibió el tipo de cuenta.");
-  localStorage.setItem("vaygo_role",role);
-  showRole(role);
- }catch(error){message.textContent=error.message;}
-};
-
-document.getElementById("registerForm").onsubmit=async function(e){
- e.preventDefault();
- message.textContent="Creando cuenta...";
- try{
-  await apiRequest("/api/auth/register","POST",{
-   name:document.getElementById("registerName").value,
-   email:document.getElementById("registerEmail").value,
-   password:document.getElementById("registerPassword").value,
-   role:document.getElementById("registerRole").value
-  });
-  showLogin();
-  message.textContent="Cuenta creada. Ahora inicia sesión.";
- }catch(error){
- alert("Error al iniciar sesión: "+error.message);
- message.textContent=error.message;
-}
-};
 
 /* MAPA DEL PASAJERO */
 function initMap(){
