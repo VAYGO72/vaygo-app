@@ -371,7 +371,35 @@ function showRegister(){
 }
 document.getElementById("showLogin").onclick=showLogin;
 document.getElementById("showRegister").onclick=showRegister;
+// INICIAR SESIÓN
+document.getElementById("loginForm").onsubmit=async function(e){
+ e.preventDefault();
 
+ message.textContent="Iniciando sesión...";
+
+ try{
+  const data=await apiRequest("/api/auth/login","POST",{
+   email:document.getElementById("loginEmail").value,
+   password:document.getElementById("loginPassword").value
+  });
+
+  token=data.token;
+  localStorage.setItem("vaygo_token",token);
+
+  const role=data.user?.role;
+
+  if(!role){
+   throw new Error("No se recibió el tipo de cuenta.");
+  }
+
+  localStorage.setItem("vaygo_role",role);
+
+  showRole(role);
+
+ }catch(error){
+  message.textContent=error.message;
+ }
+};
 function showRole(role){
  access.classList.add("hidden");
  passenger.classList.add("hidden");
