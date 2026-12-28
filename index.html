@@ -1549,7 +1549,94 @@ document.getElementById("driverArrivedNotice").classList.remove("hidden");
   console.log("Seguimiento del viaje:",error.message);
  }
 }
+// MOSTRAR SOLICITUDES DE PARADAS AL PASAJERO
+async function showPassengerStopRequests(tripId, stops){
 
+ const container=document.getElementById("passengerStopRequests");
+ const list=document.getElementById("passengerStopRequestsList");
+
+ if(!container || !list) return;
+
+ const pending=stops.filter(stop =>
+  stop.authorization_status==="pending"
+ );
+
+ if(!pending.length){
+  container.classList.add("hidden");
+  list.innerHTML="";
+  return;
+ }
+
+ container.classList.remove("hidden");
+ list.innerHTML="";
+
+ pending.forEach(stop=>{
+
+  const item=document.createElement("div");
+
+  item.className="card";
+  item.style.marginBottom="12px";
+
+  const title=document.createElement("h3");
+  title.textContent="El conductor solicita una parada";
+
+  const place=document.createElement("p");
+  place.textContent="Lugar: "+(stop.name || "Parada adicional");
+
+  const fee=document.createElement("p");
+  fee.textContent="Cargo adicional: $20 MXN";
+
+  const waiting=document.createElement("p");
+  waiting.textContent="Espera: primer minuto gratis y después $3 MXN por minuto.";
+
+  const accept=document.createElement("button");
+  accept.type="button";
+  accept.textContent="ACEPTAR";
+  accept.style.background="#16a34a";
+  accept.style.width="100%";
+
+  const reject=document.createElement("button");
+  reject.type="button";
+  reject.textContent="RECHAZAR";
+  reject.style.background="#dc2626";
+  reject.style.width="100%";
+
+  async function respond(decision){
+   accept.disabled=true;
+   reject.disabled=true;
+
+   try{
+    await apiRequest(
+     "/api/trips/"+encodeURIComponent(tripId)+
+     "/stops/"+encodeURIComponent(stop.id)+
+     "/authorization",
+     "POST",
+     {decision},
+     true
+    );
+
+    await checkPassengerTrip();
+
+   }catch(error){
+    accept.disabled=false;
+    reject.disabled=false;
+    alert(error.message);
+   }
+  }
+
+  accept.onclick=()=>respond("approved");
+  reject.onclick=()=>respond("rejected");
+
+  item.appendChild(title);
+  item.appendChild(place);
+  item.appendChild(fee);
+  item.appendChild(waiting);
+  item.appendChild(accept);
+  item.appendChild(reject);
+
+  list.appendChild(item);
+ });
+}
 document.getElementById("passengerLeavingButton").onclick=async function(){
 
  this.disabled=true;
