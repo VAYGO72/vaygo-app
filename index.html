@@ -1519,7 +1519,38 @@ showDriverStopResponses(data.stops || []);
 
 }
 document.getElementById("refreshTrips").onclick=loadAvailableTrips;
+// LIBERAR VIAJE DEL CONDUCTOR
+document.getElementById("releaseTripButton").onclick = async function(){
 
+  if(!currentTripId) return;
+
+  const confirmRelease = confirm(
+    "¿Seguro que deseas liberar este viaje para que otro conductor pueda aceptarlo?"
+  );
+
+  if(!confirmRelease) return;
+
+  try{
+    const result = await apiRequest(
+      "/api/trips/" + encodeURIComponent(currentTripId) + "/release",
+      "POST",
+      null,
+      true
+    );
+
+    alert(result.message || "Viaje liberado correctamente.");
+
+    currentTripId = null;
+    activeDriverTrip = null;
+
+    await recoverActiveDriverTrip();
+    loadAvailableTrips();
+
+  }catch(error){
+    alert(error.message || "No se pudo liberar el viaje.");
+  }
+
+};
 function logout(){
  if(window.driverStopRefreshTimer){
  clearInterval(window.driverStopRefreshTimer);
