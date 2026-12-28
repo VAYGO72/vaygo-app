@@ -1501,6 +1501,10 @@ showDriverStopResponses(data.stops || []);
 document.getElementById("refreshTrips").onclick=loadAvailableTrips;
 
 function logout(){
+ if(window.driverStopRefreshTimer){
+ clearInterval(window.driverStopRefreshTimer);
+ window.driverStopRefreshTimer=null;
+}
  if(refreshTimer) clearInterval(refreshTimer);
  if(window.availableLocationWatchId && navigator.geolocation){
  navigator.geolocation.clearWatch(window.availableLocationWatchId);
