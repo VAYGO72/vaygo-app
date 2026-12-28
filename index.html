@@ -1359,6 +1359,47 @@ function startDriverTracking(){
  });
 }
  // RECUPERAR VIAJE ACTIVO DEL CONDUCTOR
+ // MOSTRAR RESPUESTAS DE AUTORIZACIÓN DE PARADAS AL CONDUCTOR
+function showDriverStopResponses(stops){
+
+ const container=document.getElementById("driverStopResponses");
+
+ if(!container) return;
+
+ container.innerHTML="";
+
+ if(!stops || !stops.length){
+  container.textContent="Todavía no hay solicitudes de parada.";
+  return;
+ }
+
+ stops.forEach(stop=>{
+
+  const item=document.createElement("div");
+  item.className="card";
+  item.style.marginTop="10px";
+
+  const title=document.createElement("p");
+  title.textContent="Parada: "+(stop.name || "Parada adicional");
+
+  const status=document.createElement("p");
+
+  if(stop.authorization_status==="approved"){
+   status.textContent="El pasajero AUTORIZÓ la parada.";
+   status.style.color="#16a34a";
+  }else if(stop.authorization_status==="rejected"){
+   status.textContent="El pasajero RECHAZÓ la parada.";
+   status.style.color="#dc2626";
+  }else{
+   status.textContent="Esperando respuesta del pasajero.";
+   status.style.color="#d97706";
+  }
+
+  item.appendChild(title);
+  item.appendChild(status);
+  container.appendChild(item);
+ });
+}
 async function recoverActiveDriverTrip(){
 
  try{
