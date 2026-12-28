@@ -312,6 +312,27 @@ Esperando un viaje para iniciar la navegación.
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const API="https://vaygo-backend-production.up.railway.app";
+ async function apiRequest(path,method,body,auth=false){
+ const headers={"Content-Type":"application/json"};
+
+ if(auth){
+  headers.Authorization="Bearer "+token;
+ }
+
+ const response=await fetch(API+path,{
+  method,
+  headers,
+  body:body?JSON.stringify(body):undefined
+ });
+
+ const data=await response.json();
+
+ if(!response.ok){
+  throw new Error(data.error||data.message||"Ocurrió un error.");
+ }
+
+ return data;
+}
 document.title="VAYGO PRUEBA JAVASCRIPT";
 const access=document.getElementById("access");
 const passenger=document.getElementById("passenger");
