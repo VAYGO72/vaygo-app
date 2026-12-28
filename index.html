@@ -1322,6 +1322,98 @@ function startDriverTracking(){
   timeout:15000
  });
 }
+ // RECUPERAR VIAJE ACTIVO DEL CONDUCTOR
+async function recoverActiveDriverTrip(){
+
+ try{
+  const data=await apiRequest(
+   "/api/trips/active",
+   "GET",
+   null,
+   true
+  );
+
+  const trip=data.trip;
+
+  if(!trip){
+   currentTripId=null;
+   activeDriverTrip=null;
+   document.getElementById("tripActionButtons").classList.add("hidden");
+   document.getElementById("currentTrip").textContent=
+    "Todavía no tienes un viaje activo.";
+   return;
+  }
+
+  currentTripId=trip.id;
+  activeDriverTrip=trip;
+
+  document.getElementById("tripActionButtons").classList.remove("hidden");
+
+  if(trip.status==="accepted"){
+   document.getElementById("arrivedTripButton").classList.remove("hidden");
+   document.getElementById("startTripButton").classList.add("hidden");
+   document.getElementById("driverNavigationStatus").textContent=
+    "Viaje recuperado. Dirígete al punto de recogida.";
+  }
+
+  if(trip.status==="arrived"){
+   document.getElementById("arrivedTripButton").classList.add("hidden");
+   document.getElementById("startTripButton").classList.remove("hidden");
+   document.getElementById("driverNavigationStatus").textContent=
+    "Ya llegaste por el pasajero. Esperando para iniciar el viaje.";
+  }
+
+  if(trip.status==="in_progress"){
+   document.getElementById("tripActionButtons").classList.add("hidden");
+   document.getElementById("driverNavigationStatus").textContent=
+    "Viaje en curso. Recuperando navegación.";
+  }
+
+  document.getElementById("currentTrip").textContent=
+   "Viaje activo recuperado.\nEstado: "+trip.status;
+
+  if(driverMap){
+   const pickupPosition=[
+    Number(trip.pickup_lat),
+    Number(trip.pickup_lng)
+   ];
+
+   const destinationPosition=[
+    Number(trip.destination_lat),
+    Number(trip.destination_lng)
+   ];
+
+   if(driverPickupMarker){
+    driverPickupMarker.setLatLng(pickupPosition);
+   }else{
+    driverPickupMarker=L.marker(pickupPosition)
+     .addTo(driverMap)
+     .bindPopup("Recoger al pasajero");
+   }
+
+   if(driverDestinationMarker){
+    driverDestinationMarker.setLatLng(destinationPosition);
+   }else{
+    driverDestinationMarker=L.marker(destinationPosition)
+     .addTo(driverMap)
+     .bindPopup("Destino del pasajero");
+   }
+  }
+
+  startDriverTracking();
+
+  if(trip.status==="in_progress"){
+   updateDriverRoute();
+  }
+
+  document.getElementById("availableTrips").textContent=
+   "Ya tienes un viaje activo.";
+
+ }catch(error){
+  console.log("Error recuperando viaje activo:",error.message);
+ }
+
+}
 document.getElementById("refreshTrips").onclick=loadAvailableTrips;
 
 function logout(){
