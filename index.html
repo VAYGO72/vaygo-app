@@ -1360,7 +1360,106 @@ if(window.driverLocationWatchId && navigator.geolocation){
 document.getElementById("logoutButton").onclick=logout;
 document.getElementById("driverLogout").onclick=logout;
 document.getElementById("logoutOther").onclick=logout;
+// SEGUIMIENTO DEL VIAJE DEL PASAJERO
+let passengerTripCheckTimer=null;
+let passengerBoardingTimer=null;
+let passengerArrivalDeadline=null;
+let passengerArrivalNotified=false;
 
+async function checkPassengerTrip(){
+
+ const savedTrip=localStorage.getItem("vaygo_active_trip");
+ const output=document.getElementById("tripMessage");
+
+ if(!savedTrip || !output || !token) return;
+
+ try{
+  const tripData=JSON.parse(savedTrip);
+  const tripId=tripData.id;
+
+  if(!tripId) return;
+
+  const result=await apiRequest(
+   "/api/trips/"+encodeURIComponent(tripId),
+   "GET",
+   null,
+   true
+  );
+
+  const trip=result.trip || result;
+
+  localStorage.setItem("vaygo_active_trip",JSON.stringify(trip));
+
+  if(trip.status==="arrived"){
+
+   if(!passengerArrivalNotified){
+    passengerArrivalNotified=true;
+    output.textContent="¡Tu conductor llegó! Tienes 3 minutos para abordar.";
+   }
+
+   if(trip.boarding_deadline){
+    passengerArrivalDeadline=new Date(trip.boarding_deadline).getTime();
+   }
+
+   if(!passengerBoardingTimer){
+    passengerBoardingTimer=setInterval(()=>{
+     if(!passengerArrivalDeadline) return;
+
+     const remaining=Math.max(
+      0,
+      Math.ceil((passengerArrivalDeadline-Date.now())/1000)
+     );
+
+     const minutes=Math.floor(remaining/60);
+     const seconds=remaining%60;
+
+     output.textContent=
+      "¡Tu conductor llegó! Tiempo para abordar: "+
+      minutes+":"+String(seconds).padStart(2,"0");
+    },1000);
+   }
+
+  }else if(trip.status==="in_progress"){
+   if(passengerBoardingTimer){
+    clearInterval(passengerBoardingTimer);
+    passengerBoardingTimer=null;
+   }
+   output.textContent="Tu viaje está en curso.";
+  }
+
+ }catch(error){
+  console.log("Seguimiento del viaje:",error.message);
+ }
+}
+
+document.getElementById("passengerLeavingButton").onclick=async function(){
+
+ this.disabled=true;
+
+ try{
+  const savedTrip=JSON.parse(
+   localStorage.getItem("vaygo_active_trip")
+  );
+
+  await apiRequest(
+   "/api/trips/"+encodeURIComponent(savedTrip.id)+"/leaving",
+   "POST",
+   {},
+   true
+  );
+
+  this.textContent="¡AVISAMOS AL CONDUCTOR!";
+  const output=document.getElementById("tripMessage");
+
+  if(output){
+   output.textContent="¡Perfecto! Avisamos al conductor que ya vas saliendo.";
+  }
+
+ }catch(error){
+  this.disabled=false;
+  alert(error.message);
+ }
+};
 // Restaurar sesión automáticamente al abrir VAYGO
 const savedToken=localStorage.getItem("vaygo_token");
 const savedRole=localStorage.getItem("vaygo_role");
