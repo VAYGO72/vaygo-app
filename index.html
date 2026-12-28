@@ -1411,7 +1411,7 @@ async function recoverActiveDriverTrip(){
   );
 
   const trip=data.trip;
-
+showDriverStopResponses(data.stops || []);
   if(!trip){
    currentTripId=null;
    activeDriverTrip=null;
