@@ -435,11 +435,18 @@ function showRole(role){
    clearInterval(passengerTripCheckTimer);
    passengerTripCheckTimer=null;
   }
-
-  setTimeout(async ()=>{
+setTimeout(async ()=>{
  initDriverMap();
 
  await recoverActiveDriverTrip();
+
+ if(window.driverStopRefreshTimer){
+  clearInterval(window.driverStopRefreshTimer);
+ }
+
+ window.driverStopRefreshTimer=setInterval(()=>{
+  recoverActiveDriverTrip();
+ },3000);
 
 },300);
 
