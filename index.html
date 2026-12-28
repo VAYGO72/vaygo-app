@@ -403,9 +403,12 @@ function showRole(role){
    passengerTripCheckTimer=null;
   }
 
-  setTimeout(()=>{
-   initDriverMap();
-  },300);
+  setTimeout(async ()=>{
+ initDriverMap();
+
+ await recoverActiveDriverTrip();
+
+},300);
 
   document.getElementById("driverGpsButton").click();
 
