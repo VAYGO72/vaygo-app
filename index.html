@@ -1507,7 +1507,11 @@ async function checkPassengerTrip(){
   const trip=result.trip || result;
 
   localStorage.setItem("vaygo_active_trip",JSON.stringify(trip));
-
+if(trip.status==="in_progress"){
+  showPassengerStopRequests(tripId, result.stops || []);
+}else{
+  showPassengerStopRequests(tripId, []);
+}
   if(trip.status==="arrived"){
 document.getElementById("driverArrivedNotice").classList.remove("hidden");
    if(!passengerArrivalNotified){
