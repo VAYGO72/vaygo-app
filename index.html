@@ -1288,7 +1288,52 @@ document.getElementById("arrivedTripButton").addEventListener("click", async fun
  }
 
 });
+// CONDUCTOR TERMINA EL VIAJE
+document.getElementById("completeTripButton").addEventListener("click", async function(){
 
+  if(!currentTripId) {
+    alert("No se encontró el viaje activo.");
+    return;
+  }
+
+  if(!confirm("¿Confirmas que deseas terminar este viaje?")) {
+    return;
+  }
+
+  this.disabled=true;
+  this.textContent="FINALIZANDO...";
+
+  try {
+    const data=await apiRequest(
+      "/api/trips/"+encodeURIComponent(currentTripId)+"/complete",
+      "POST",
+      {},
+      true
+    );
+
+    currentTripId=null;
+    activeDriverTrip=null;
+
+    document.getElementById("tripActionButtons").classList.add("hidden");
+    document.getElementById("completeTripButton").classList.add("hidden");
+    document.getElementById("currentTrip").textContent=
+      "¡Viaje finalizado correctamente!";
+
+    document.getElementById("driverNavigationStatus").textContent=
+      "Viaje finalizado.";
+
+    this.disabled=false;
+    this.textContent="TERMINAR VIAJE";
+
+    loadDriverActiveTrip();
+
+  } catch(error) {
+    this.disabled=false;
+    this.textContent="TERMINAR VIAJE";
+    alert(error.message || "No se pudo finalizar el viaje.");
+  }
+
+});
  // Conductor inicia el viaje
 document.getElementById("startTripButton").addEventListener("click", async function(){
 
