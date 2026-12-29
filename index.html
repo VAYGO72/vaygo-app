@@ -1626,14 +1626,22 @@ if(trip.status==="in_progress"){
   showPassengerStopRequests(tripId, []);
 }
 if(trip.status==="requested"){
-  output.textContent=
-    "Tu solicitud está activa. Buscando conductor...\n"+
-    JSON.stringify(trip,null,2);
+  output.textContent="Buscando conductor… ¡Espera un poco!";
 }else if(trip.status==="accepted"){
-  output.textContent=
-    "¡Tu viaje fue aceptado! Tu conductor se dirige al punto de encuentro.\n"+
-    JSON.stringify(trip,null,2);
+  output.textContent="¡Tu viaje fue aceptado! Tu conductor se dirige al punto de encuentro.";
 }
+
+if(trip.status==="arrived"){
+  document.getElementById("driverArrivedNotice").classList.remove("hidden");
+
+  if(!passengerArrivalNotified){
+    passengerArrivalNotified=true;
+    output.textContent="¡Tu conductor llegó! Tienes 3 minutos para abordar.";
+  }
+
+  if(trip.boarding_deadline){
+    passengerArrivalDeadline=new Date(trip.boarding_deadline).getTime();
+  }
   if(trip.status==="arrived"){
 document.getElementById("driverArrivedNotice").classList.remove("hidden");
    if(!passengerArrivalNotified){
