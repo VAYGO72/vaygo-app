@@ -1660,6 +1660,38 @@ document.getElementById("driverArrivedNotice").classList.remove("hidden");
   console.log("Seguimiento del viaje:",error.message);
  }
 }
+ // LIMPIAR VIAJES DE PRUEBA
+document.getElementById("cleanupTestTripsButton").onclick = async function(){
+
+  const confirmCleanup = confirm(
+    "¿Confirmas cancelar TODOS los viajes de prueba aceptados de esta cuenta de conductor?"
+  );
+
+  if(!confirmCleanup) return;
+
+  try{
+    const result = await apiRequest(
+      "/api/trips/cleanup-test-trips",
+      "POST",
+      null,
+      true
+    );
+
+    alert(
+      result.message + "\nViajes cancelados: " + result.cancelled
+    );
+
+    currentTripId = null;
+    activeDriverTrip = null;
+
+    await recoverActiveDriverTrip();
+    loadAvailableTrips();
+
+  }catch(error){
+    alert(error.message || "No se pudieron limpiar los viajes.");
+  }
+
+};
 // MOSTRAR SOLICITUDES DE PARADAS AL PASAJERO
 async function showPassengerStopRequests(tripId, stops){
 
