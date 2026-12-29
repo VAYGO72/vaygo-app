@@ -1669,6 +1669,53 @@ document.getElementById("driverArrivedNotice").classList.remove("hidden");
   console.log("Seguimiento del viaje:",error.message);
  }
 }
+ // CANCELAR VIAJE DESDE EL PASAJERO
+document.getElementById("cancelPassengerTripButton").onclick = async function(){
+
+  const savedTrip = localStorage.getItem("vaygo_active_trip");
+
+  if(!savedTrip) return;
+
+  const trip = JSON.parse(savedTrip);
+
+  if(!trip.id) return;
+
+  const confirmCancel = confirm(
+    "¿Estás seguro de que deseas cancelar tu viaje?"
+  );
+
+  if(!confirmCancel) return;
+
+  try{
+    const result = await apiRequest(
+      "/api/trips/" + encodeURIComponent(trip.id) + "/cancel",
+      "POST",
+      null,
+      true
+    );
+
+    localStorage.removeItem("vaygo_active_trip");
+
+    this.classList.add("hidden");
+
+    document.getElementById("driverArrivedNotice").classList.add("hidden");
+
+    document.getElementById("tripMessage").textContent =
+      result.message || "Tu viaje ha sido cancelado.";
+
+    if(passengerBoardingTimer){
+      clearInterval(passengerBoardingTimer);
+      passengerBoardingTimer = null;
+    }
+
+    passengerArrivalDeadline = null;
+    passengerArrivalNotified = false;
+
+  }catch(error){
+    alert(error.message || "No se pudo cancelar el viaje.");
+  }
+
+};
 // MOSTRAR SOLICITUDES DE PARADAS AL PASAJERO
 async function showPassengerStopRequests(tripId, stops){
 
