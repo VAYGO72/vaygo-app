@@ -1634,7 +1634,6 @@ if(trip.status==="in_progress"){
 }else if(trip.status==="arrived"){
 
   document.getElementById("driverArrivedNotice").classList.remove("hidden");
-document.getElementById("boardingCountdown").textContent="03:00";
   if(!passengerArrivalNotified){
     passengerArrivalNotified=true;
     output.textContent="";
