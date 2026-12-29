@@ -349,6 +349,32 @@ const API="https://vaygo-backend-production.up.railway.app";
 
  return data;
 }
+ // LIMPIAR SOLICITUDES DE PRUEBA DEL PASAJERO
+document.getElementById("cleanupPassengerTestTripsButton").onclick = async function(){
+
+  const confirmCleanup = confirm(
+    "¿Confirmas cancelar todas las solicitudes pendientes de esta cuenta de pasajero?"
+  );
+
+  if(!confirmCleanup) return;
+
+  try{
+    const result = await apiRequest(
+      "/api/trips/cleanup-passenger-test-trips",
+      "POST",
+      null,
+      true
+    );
+
+    alert(
+      result.message + "\nViajes cancelados: " + result.cancelled
+    );
+
+  }catch(error){
+    alert(error.message || "No se pudieron limpiar las solicitudes.");
+  }
+
+};
 document.title="VAYGO PRUEBA JAVASCRIPT";
 const access=document.getElementById("access");
 const passenger=document.getElementById("passenger");
