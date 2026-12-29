@@ -1625,13 +1625,14 @@ if(trip.status==="in_progress"){
 }else{
   showPassengerStopRequests(tripId, []);
 }
-if(trip.status==="requested"){
+  if(trip.status==="requested"){
   output.textContent="Buscando conductor… ¡Espera un poco!";
+
 }else if(trip.status==="accepted"){
   output.textContent="¡Tu viaje fue aceptado! Tu conductor se dirige al punto de encuentro.";
-}
 
-if(trip.status==="arrived"){
+}else if(trip.status==="arrived"){
+
   document.getElementById("driverArrivedNotice").classList.remove("hidden");
 
   if(!passengerArrivalNotified){
@@ -1642,43 +1643,34 @@ if(trip.status==="arrived"){
   if(trip.boarding_deadline){
     passengerArrivalDeadline=new Date(trip.boarding_deadline).getTime();
   }
-  if(trip.status==="arrived"){
-document.getElementById("driverArrivedNotice").classList.remove("hidden");
-   if(!passengerArrivalNotified){
-    passengerArrivalNotified=true;
-    output.textContent="¡Tu conductor llegó! Tienes 3 minutos para abordar.";
-   }
 
-   if(trip.boarding_deadline){
-    passengerArrivalDeadline=new Date(trip.boarding_deadline).getTime();
-   }
-
-   if(!passengerBoardingTimer){
+  if(!passengerBoardingTimer){
     passengerBoardingTimer=setInterval(()=>{
-     if(!passengerArrivalDeadline) return;
+      if(!passengerArrivalDeadline) return;
 
-     const remaining=Math.max(
-      0,
-      Math.ceil((passengerArrivalDeadline-Date.now())/1000)
-     );
+      const remaining=Math.max(
+        0,
+        Math.ceil((passengerArrivalDeadline-Date.now())/1000)
+      );
 
-     const minutes=Math.floor(remaining/60);
-     const seconds=remaining%60;
+      const minutes=Math.floor(remaining/60);
+      const seconds=remaining%60;
 
-     output.textContent=
-      "¡Tu conductor llegó! Tiempo para abordar: "+
-      minutes+":"+String(seconds).padStart(2,"0");
+      output.textContent=
+        "¡Tu conductor llegó! Tiempo para abordar: "+
+        minutes+":"+String(seconds).padStart(2,"0");
     },1000);
-   }
-
-  }else if(trip.status==="in_progress"){
-   if(passengerBoardingTimer){
-    clearInterval(passengerBoardingTimer);
-    passengerBoardingTimer=null;
-   }
-   output.textContent="Tu viaje está en curso.";
   }
 
+}else if(trip.status==="in_progress"){
+
+  if(passengerBoardingTimer){
+    clearInterval(passengerBoardingTimer);
+    passengerBoardingTimer=null;
+  }
+
+  output.textContent="Tu viaje está en curso.";
+}
  }catch(error){
   console.log("Seguimiento del viaje:",error.message);
  }
