@@ -1470,13 +1470,16 @@ showDriverStopResponses(data.stops || []);
    document.getElementById("driverNavigationStatus").textContent=
     "Ya llegaste por el pasajero. Esperando para iniciar el viaje.";
   }
-
   if(trip.status==="in_progress"){
-   document.getElementById("tripActionButtons").classList.add("hidden");
-   document.getElementById("releaseTripButton").classList.add("hidden");
-   document.getElementById("driverNavigationStatus").textContent=
+  document.getElementById("tripActionButtons").classList.remove("hidden");
+  document.getElementById("arrivedTripButton").classList.add("hidden");
+  document.getElementById("startTripButton").classList.add("hidden");
+  document.getElementById("releaseTripButton").classList.add("hidden");
+  document.getElementById("completeTripButton").classList.remove("hidden");
+
+  document.getElementById("driverNavigationStatus").textContent=
     "Viaje en curso. Recuperando navegación.";
-  }
+}
 
   document.getElementById("currentTrip").textContent=
    "Viaje activo recuperado.\nEstado: "+trip.status;
