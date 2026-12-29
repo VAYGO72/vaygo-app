@@ -1656,9 +1656,8 @@ if(trip.status==="in_progress"){
       const minutes=Math.floor(remaining/60);
       const seconds=remaining%60;
 
-      output.textContent=
-        "¡Tu conductor llegó! Tiempo para abordar: "+
-        minutes+":"+String(seconds).padStart(2,"0");
+     document.getElementById("boardingCountdown").textContent=
+  minutes+":"+String(seconds).padStart(2,"0");
     },1000);
   }
 
