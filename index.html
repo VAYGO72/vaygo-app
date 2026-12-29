@@ -1615,7 +1615,13 @@ if(cancelButton){
   );
 
   const trip=result.trip || result;
-
+if(cancelButton){
+  if(["requested","accepted","arrived"].includes(trip.status)){
+    cancelButton.classList.remove("hidden");
+  }else{
+    cancelButton.classList.add("hidden");
+  }
+}
   localStorage.setItem("vaygo_active_trip",JSON.stringify(trip));
 if(trip.status==="in_progress"){
   showPassengerStopRequests(tripId, result.stops || []);
