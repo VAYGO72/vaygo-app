@@ -1504,6 +1504,7 @@ showDriverStopResponses(data.stops || []);
   document.getElementById("tripActionButtons").classList.remove("hidden");
 
   if(trip.status==="accepted"){
+   document.getElementById("completeTripButton").classList.add("hidden");
    document.getElementById("arrivedTripButton").classList.remove("hidden");
    document.getElementById("startTripButton").classList.add("hidden");
    document.getElementById("releaseTripButton").classList.remove("hidden");
