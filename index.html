@@ -1619,6 +1619,7 @@ if(cancelButton){
   }
 }
   localStorage.setItem("vaygo_active_trip",JSON.stringify(trip));
+  output.textContent="Tu viaje anterior:\n"+JSON.stringify(trip,null,2);
 if(trip.status==="in_progress"){
   showPassengerStopRequests(tripId, result.stops || []);
 }else{
