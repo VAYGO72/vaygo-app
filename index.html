@@ -1594,6 +1594,7 @@ async function checkPassengerTrip(){
 
  const savedTrip=localStorage.getItem("vaygo_active_trip");
  const output=document.getElementById("tripMessage");
+ const cancelButton=document.getElementById("cancelPassengerTripButton");
  if(!savedTrip || !output || !token) return;
 
  try{
