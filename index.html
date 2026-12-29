@@ -1624,6 +1624,11 @@ if(trip.status==="in_progress"){
 }else{
   showPassengerStopRequests(tripId, []);
 }
+  if(trip.status==="requested"){
+  output.textContent="Tu solicitud está activa. Buscando conductor...";
+}else if(trip.status==="accepted"){
+  output.textContent="¡Tu viaje fue aceptado! Tu conductor se dirige al punto de encuentro.";
+}
   if(trip.status==="arrived"){
 document.getElementById("driverArrivedNotice").classList.remove("hidden");
    if(!passengerArrivalNotified){
