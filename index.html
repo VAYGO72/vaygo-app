@@ -1491,6 +1491,7 @@ showDriverStopResponses(data.stops || []);
   if(!trip){
    currentTripId=null;
    activeDriverTrip=null;
+   document.getElementById("completeTripButton").classList.add("hidden");
    document.getElementById("tripActionButtons").classList.add("hidden");
    document.getElementById("currentTrip").textContent=
     "Todavía no tienes un viaje activo.";
