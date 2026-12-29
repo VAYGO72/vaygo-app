@@ -1625,10 +1625,14 @@ if(trip.status==="in_progress"){
 }else{
   showPassengerStopRequests(tripId, []);
 }
-  if(trip.status==="requested"){
-  output.textContent="Tu solicitud está activa. Buscando conductor...";
+if(trip.status==="requested"){
+  output.textContent=
+    "Tu solicitud está activa. Buscando conductor...\n"+
+    JSON.stringify(trip,null,2);
 }else if(trip.status==="accepted"){
-  output.textContent="¡Tu viaje fue aceptado! Tu conductor se dirige al punto de encuentro.";
+  output.textContent=
+    "¡Tu viaje fue aceptado! Tu conductor se dirige al punto de encuentro.\n"+
+    JSON.stringify(trip,null,2);
 }
   if(trip.status==="arrived"){
 document.getElementById("driverArrivedNotice").classList.remove("hidden");
