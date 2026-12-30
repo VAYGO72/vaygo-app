@@ -1367,6 +1367,15 @@ document.getElementById("completeTripButton").addEventListener("click", async fu
       {},
       true
     );
+// CONSERVAR ID DEL VIAJE TERMINADO
+completedDriverTripId=currentTripId;
+
+localStorage.setItem(
+  "vaygo_completed_driver_trip",
+  completedDriverTripId
+);
+
+// MOSTRAR TOTAL FINAL
 document.getElementById("driverCompletedTrip").classList.remove("hidden");
 
 const total=data.fare
@@ -1375,7 +1384,9 @@ const total=data.fare
 
 document.getElementById("driverFinalTotal").textContent=
   "$"+total.toFixed(2)+" MXN";
-   if(driverRatingCheckedTripId!==completedDriverTripId){
+
+// CONSULTAR SI EL CONDUCTOR YA CALIFICÓ
+if(driverRatingCheckedTripId!==completedDriverTripId){
 
   driverRatingCheckedTripId=completedDriverTripId;
 
@@ -1388,18 +1399,15 @@ document.getElementById("driverFinalTotal").textContent=
     );
 
     if(ratingData.my_rating){
-
       document.getElementById("driverRatingSection").innerHTML=
         "<h3>Ya calificaste al pasajero con "+
         ratingData.my_rating+" estrellas.</h3>";
-
     }
 
   }catch(error){
     console.log("Consulta de calificación:",error.message);
   }
 }
-completedDriverTripId=currentTripId;
 
 currentTripId=null;
 activeDriverTrip=null;
