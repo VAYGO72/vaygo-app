@@ -1748,6 +1748,8 @@ let passengerSelectedStars=0;
  let driverSelectedStars=0;
  let driverRatingCheckedTripId=null;
 let completedDriverTripId=null;
+ completedDriverTripId=
+  localStorage.getItem("vaygo_completed_driver_trip");
 async function checkPassengerTrip(){
 
  const savedTrip=localStorage.getItem("vaygo_active_trip");
