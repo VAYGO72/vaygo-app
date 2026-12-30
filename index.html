@@ -1495,8 +1495,9 @@ document.getElementById("requestButton").onclick=async function(){
   button.disabled=false;
  }
 };
-/* PANEL DEL CONDUCTOR */
+ /* PANEL DEL CONDUCTOR - GPS */
 document.getElementById("driverGpsButton").onclick=function(){
+
  const status=document.getElementById("driverGpsStatus");
 
  if(!navigator.geolocation){
@@ -1506,65 +1507,53 @@ document.getElementById("driverGpsButton").onclick=function(){
 
  status.textContent="Obteniendo ubicación GPS...";
 
- navigator.geolocation.getCurrentPosition(async position=>{
+ navigator.geolocation.getCurrentPosition(position=>{
+
   driverLat=position.coords.latitude;
   driverLng=position.coords.longitude;
 
   updateDriverRoute();
-if(driverMap){
- const driverPosition=[driverLat,driverLng];
 
- if(driverMapMarker){
-  driverMapMarker.setLatLng(driverPosition);
- }else{
-  driverMapMarker=L.marker(driverPosition)
-   .addTo(driverMap)
-   .bindPopup("Mi ubicación");
- }
+  if(driverMap){
+   const driverPosition=[driverLat,driverLng];
 
- driverMap.setView(driverPosition,15);
-}
-  
-// ACTUALIZAR UBICACIÓN EN EL MAPA PRINCIPAL
-if(driverHomeMap){
-  const homePosition=[driverLat,driverLng];
-
-  if(!driverHomeMarker){
-    driverHomeMarker=L.marker(homePosition)
-      .addTo(driverHomeMap)
-      .bindPopup("Mi ubicación");
-  }else{
-    driverHomeMarker.setLatLng(homePosition);
-  }
-
-  driverHomeMap.setView(homePosition,15);
-}
-
-  status.textContent="GPS activo. Ubicación obtenida correctamente.";
-startAvailableDriverTracking();
-  try{
-   await apiRequest("/api/trips/location/live","POST",{
-    lat:driverLat,
-    lng:driverLng
-   },true);
-  }catch(error){
-   console.log("Error enviando ubicación:",error.message);
-  }
-
-  status.textContent="GPS activo. Ubicación obtenida correctamente.";
-
-  await loadAvailableTrips();
-
-  if(refreshTimer) clearInterval(refreshTimer);
-  refreshTimer=setInterval(()=>{
-   if(driverLat!==null && currentTripId===null){
-    loadAvailableTrips();
+   if(driverMapMarker){
+    driverMapMarker.setLatLng(driverPosition);
+   }else{
+    driverMapMarker=L.marker(driverPosition)
+     .addTo(driverMap)
+     .bindPopup("Mi ubicación");
    }
-  },10000);
+
+   driverMap.setView(driverPosition,15);
+  }
+
+  if(driverHomeMap){
+   const homePosition=[driverLat,driverLng];
+
+   if(!driverHomeMarker){
+    driverHomeMarker=L.marker(homePosition)
+     .addTo(driverHomeMap)
+     .bindPopup("Mi ubicación");
+   }else{
+    driverHomeMarker.setLatLng(homePosition);
+   }
+
+   driverHomeMap.setView(homePosition,15);
+  }
+
+  status.textContent="GPS activo. Ubicación obtenida correctamente.";
 
  },error=>{
+
   status.textContent="No se pudo obtener GPS. Revisa los permisos de Safari.";
- },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+
+ },{
+  enableHighAccuracy:true,
+  timeout:15000,
+  maximumAge:0
+ });
+
 };
 
 async function loadAvailableTrips(){
