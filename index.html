@@ -1875,6 +1875,25 @@ document.getElementById("passengerSubmitRating").addEventListener("click",async 
     alert(error.message || "No se pudo guardar la calificación.");
   }
 });
+ // SELECCIONAR ESTRELLAS DEL CONDUCTOR
+document.querySelectorAll("#driverRatingStars button").forEach(button=>{
+  button.addEventListener("click",function(){
+
+    driverSelectedStars=Number(this.dataset.stars);
+
+    document.querySelectorAll("#driverRatingStars button").forEach(star=>{
+      star.style.color=
+        Number(star.dataset.stars)<=driverSelectedStars
+        ? "#f59e0b"
+        : "#9ca3af";
+
+      star.style.fontSize="32px";
+      star.style.background="transparent";
+      star.style.border="none";
+    });
+
+  });
+});
  // CANCELAR VIAJE DESDE EL PASAJERO
 document.getElementById("cancelPassengerTripButton").onclick = async function(){
 
