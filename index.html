@@ -2025,7 +2025,11 @@ document.getElementById("driverDisconnectButton").onclick = async function(){
 async function loadAvailableTrips(){
  const output=document.getElementById("availableTrips");
  const status=document.getElementById("driverMessage");
-
+if(!window.driverIsOnline){
+ output.textContent="Conéctate para comenzar.";
+ status.textContent="Estás desconectado.";
+ return;
+}
  if(driverLat===null || driverLng===null){
   output.textContent="Primero activa tu GPS.";
   return;
