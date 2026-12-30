@@ -2303,7 +2303,15 @@ if(driverRatingCheckedTripId!==completedDriverTripId){
 
 currentTripId=null;
 activeDriverTrip=null;
+if(window.driverLocationWatchId !== null &&
+   window.driverLocationWatchId !== undefined){
 
+  navigator.geolocation.clearWatch(
+    window.driverLocationWatchId
+  );
+
+  window.driverLocationWatchId=null;
+}
     document.getElementById("tripActionButtons").classList.add("hidden");
     document.getElementById("completeTripButton").classList.add("hidden");
    document.querySelector(".driverNavigation").classList.remove("hidden");
