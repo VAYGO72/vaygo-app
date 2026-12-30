@@ -1757,6 +1757,30 @@ if(trip.status==="in_progress"){
 
   output.textContent="¡Tu viaje está en curso!";
 }
+  else if(trip.status==="completed"){
+
+  if(passengerBoardingTimer){
+    clearInterval(passengerBoardingTimer);
+    passengerBoardingTimer=null;
+  }
+
+  passengerArrivalDeadline=null;
+  passengerArrivalNotified=false;
+
+  document.getElementById("driverArrivedNotice").classList.add("hidden");
+  cancelButton.classList.add("hidden");
+
+  document.getElementById("passengerCompletedTrip").classList.remove("hidden");
+
+  const total=result.fare
+    ? Number(result.fare.final_total)
+    : 0;
+
+  document.getElementById("passengerFinalTotal").textContent=
+    "$"+total.toFixed(2)+" MXN";
+
+  output.textContent="¡Tu viaje ha finalizado!";
+}
  }catch(error){
   console.log("Seguimiento del viaje:",error.message);
  }
