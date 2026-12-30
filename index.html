@@ -1375,8 +1375,10 @@ const total=data.fare
 
 document.getElementById("driverFinalTotal").textContent=
   "$"+total.toFixed(2)+" MXN";
-    currentTripId=null;
-    activeDriverTrip=null;
+    const completedDriverTripId=currentTripId;
+
+currentTripId=null;
+activeDriverTrip=null;
 
     document.getElementById("tripActionButtons").classList.add("hidden");
     document.getElementById("completeTripButton").classList.add("hidden");
