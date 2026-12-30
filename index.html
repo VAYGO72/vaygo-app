@@ -1991,6 +1991,8 @@ async function acceptTrip(id,button){
   const data=await apiRequest("/api/trips/"+encodeURIComponent(id)+"/accept","POST",{},true);
 
   currentTripId=id;
+  document.getElementById("driverWarehouseModal").classList.add("hidden");
+  
   const acceptedTrip=data.trip;
   document.getElementById("tripActionButtons").classList.remove("hidden");
 document.getElementById("arrivedTripButton").classList.remove("hidden");
