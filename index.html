@@ -1607,6 +1607,30 @@ document.getElementById("driverGpsButton").onclick=function(){
  });
 
 };
+ // ABRIR BODEGA DE VIAJES
+document.getElementById("driverWarehouseButton").onclick = async function(){
+
+  if(!window.driverIsOnline){
+    alert("Primero debes conectarte para consultar la Bodega de viajes.");
+    return;
+  }
+
+  const warehouse = document.getElementById("availableTrips");
+
+  warehouse.scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+
+  warehouse.innerHTML = "Buscando viajes disponibles...";
+
+  try{
+    await loadAvailableTrips();
+  }catch(error){
+    warehouse.textContent = error.message;
+  }
+
+};
 // CONECTAR CONDUCTOR
 document.getElementById("driverConnectButton").onclick = async function(){
 
