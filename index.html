@@ -1613,8 +1613,61 @@ document.getElementById("driverConnectButton").onclick = async function(){
  }finally{
   button.disabled = false;
  }
+};
+
+// DESCONECTAR CONDUCTOR
+document.getElementById("driverDisconnectButton").onclick = async function(){
+
+ const button = this;
+ const connectButton = document.getElementById("driverConnectButton");
+ const status = document.getElementById("driverConnectionText");
+ const dot = document.getElementById("driverConnectionDot");
+
+ button.disabled = true;
+ button.textContent = "Desconectando...";
+
+ try{
+
+  await apiRequest("/api/trips/offline","POST",{},true);
+
+  window.driverIsOnline = false;
+
+  if(refreshTimer){
+   clearInterval(refreshTimer);
+   refreshTimer = null;
+  }
+
+  if(window.availableLocationWatchId){
+   navigator.geolocation.clearWatch(window.availableLocationWatchId);
+   window.availableLocationWatchId = null;
+  }
+
+  status.textContent = "Estás desconectado";
+  dot.style.background = "#f59e0b";
+
+  connectButton.textContent = "CONECTARSE";
+  connectButton.style.background = "#087BFF";
+
+  document.getElementById("driverDisconnectButton")
+   .classList.add("hidden");
+
+  document.getElementById("availableTrips").textContent =
+   "Conéctate para comenzar.";
+
+  document.getElementById("driverMessage").textContent =
+   "Te has desconectado correctamente.";
+
+ }catch(error){
+
+  status.textContent = error.message;
+  button.textContent = "⏻ Desconectarse";
+
+ }finally{
+  button.disabled = false;
+ }
 
 };
+
 async function loadAvailableTrips(){
  const output=document.getElementById("availableTrips");
  const status=document.getElementById("driverMessage");
