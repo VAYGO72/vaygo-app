@@ -909,7 +909,26 @@ if(completedDriverTripId){
 
 },300);
 
-  document.getElementById("driverGpsButton").click();
+  window.driverIsOnline = false;
+
+document.getElementById("driverConnectionText").textContent =
+  "Estás desconectado";
+
+document.getElementById("driverConnectionDot").style.background =
+  "#f59e0b";
+
+document.getElementById("driverConnectButton").textContent =
+  "CONECTARSE";
+
+document.getElementById("driverConnectButton").style.background =
+  "#087BFF";
+
+document.getElementById("driverDisconnectButton").classList.add("hidden");
+
+document.getElementById("availableTrips").textContent =
+  "Conéctate para comenzar.";
+
+document.getElementById("driverGpsButton").click();
 
  }else{
   otherRole.classList.remove("hidden");
