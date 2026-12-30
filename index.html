@@ -1804,6 +1804,37 @@ document.querySelectorAll("#passengerRatingStars button").forEach(button=>{
 
   });
 });
+ // ENVIAR CALIFICACION DEL PASAJERO
+document.getElementById("passengerSubmitRating").addEventListener("click",async function(){
+
+  if(!passengerSelectedStars){
+    alert("Selecciona de 1 a 5 estrellas.");
+    return;
+  }
+
+  const savedTrip=localStorage.getItem("vaygo_active_trip");
+  if(!savedTrip) return;
+
+  const trip=JSON.parse(savedTrip);
+
+  try{
+    const result=await apiRequest(
+      "/api/trips/"+encodeURIComponent(trip.id)+"/rating",
+      "POST",
+      {stars:passengerSelectedStars},
+      true
+    );
+
+    document.getElementById("passengerRatingMessage").textContent=
+      "¡Gracias por calificar a tu conductor!";
+
+    document.getElementById("passengerRatingSection").innerHTML=
+      "<h3>¡Gracias por tu calificación!</h3>";
+
+  }catch(error){
+    alert(error.message || "No se pudo guardar la calificación.");
+  }
+});
  // CANCELAR VIAJE DESDE EL PASAJERO
 document.getElementById("cancelPassengerTripButton").onclick = async function(){
 
