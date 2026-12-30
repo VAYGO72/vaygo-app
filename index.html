@@ -2622,7 +2622,29 @@ document.getElementById("releaseTripButton").onclick = async function(){
   }
 
 };
-function logout(){
+async function logout(){
+
+ if(localStorage.getItem("vaygo_role")==="driver"){
+
+  try{
+
+   await apiRequest(
+    "/api/trips/offline",
+    "POST",
+    {},
+    true
+   );
+
+  }catch(error){
+
+   alert(
+    error.message ||
+    "No puedes cerrar sesión mientras tengas un viaje activo."
+   );
+
+   return;
+  }
+ }
  if(window.driverStopRefreshTimer){
  clearInterval(window.driverStopRefreshTimer);
  window.driverStopRefreshTimer=null;
