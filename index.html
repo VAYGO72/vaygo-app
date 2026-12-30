@@ -1138,32 +1138,48 @@ function initDriverHomeMap(){
   ).addTo(driverHomeMap);
 }
 
- // RUTA DEL CONDUCTOR SEGÚN EL ESTADO DEL VIAJE
+
+ // RUTA DEL CONDUCTOR EN AMBOS MAPAS
 async function updateDriverRoute(){
 
- if(!driverMap || !activeDriverTrip ||
+ if(!activeDriverTrip ||
     driverLat===null || driverLng===null) return;
 
- const now=Date.now();
+ const inProgress=activeDriverTrip.status==="in_progress";
 
- if(updateDriverRoute.lastUpdate &&
-    now-updateDriverRoute.lastUpdate<15000) return;
+ const targetLat=Number(
+  inProgress
+   ? activeDriverTrip.destination_lat
+   : activeDriverTrip.pickup_lat
+ );
 
- updateDriverRoute.lastUpdate=now;
+ const targetLng=Number(
+  inProgress
+   ? activeDriverTrip.destination_lng
+   : activeDriverTrip.pickup_lng
+ );
 
- let targetLat;
- let targetLng;
-
- if(activeDriverTrip.status==="in_progress"){
-  targetLat=Number(activeDriverTrip.destination_lat);
-  targetLng=Number(activeDriverTrip.destination_lng);
- }else{
-  targetLat=Number(activeDriverTrip.pickup_lat);
-  targetLng=Number(activeDriverTrip.pickup_lng);
- }
+ const pickupLat=Number(activeDriverTrip.pickup_lat);
+ const pickupLng=Number(activeDriverTrip.pickup_lng);
+ const destinationLat=Number(activeDriverTrip.destination_lat);
+ const destinationLng=Number(activeDriverTrip.destination_lng);
 
  if(!Number.isFinite(targetLat) ||
-    !Number.isFinite(targetLng)) return;
+    !Number.isFinite(targetLng) ||
+    !Number.isFinite(pickupLat) ||
+    !Number.isFinite(pickupLng) ||
+    !Number.isFinite(destinationLat) ||
+    !Number.isFinite(destinationLng)) return;
+
+ const now=Date.now();
+ const routeKey=inProgress?"destination":"pickup";
+
+ if(updateDriverRoute.lastUpdate &&
+    now-updateDriverRoute.lastUpdate<15000 &&
+    updateDriverRoute.lastKey===routeKey) return;
+
+ updateDriverRoute.lastUpdate=now;
+ updateDriverRoute.lastKey=routeKey;
 
  const waypoints=
   driverLat+","+driverLng+"|"+
@@ -1174,35 +1190,77 @@ async function updateDriverRoute(){
   +"&mode=drive&apiKey="+GEOAPIFY_KEY;
 
  try{
+
   const response=await fetch(url);
   const data=await response.json();
 
   if(!response.ok) throw new Error("No se pudo calcular la ruta.");
 
-  const feature=data.features[0];
-  if(!feature) return;
+  const feature=data.features && data.features[0];
+  if(!feature) throw new Error("No se encontró la ruta.");
 
-  if(driverRouteLine){
-   driverMap.removeLayer(driverRouteLine);
-  }
+  const maps=[
+   {map:driverMap,key:"driver"},
+   {map:driverHomeMap,key:"home"}
+  ];
 
-  driverRouteLine=L.geoJSON(feature,{
-   style:{
-    color:"#087BFF",
-    weight:6,
-    opacity:0.9
+  maps.forEach(item=>{
+
+   if(!item.map) return;
+
+   const routeName=item.key;
+
+   const routeProperty=routeName+"Route";
+   const pickupProperty=routeName+"Pickup";
+   const destinationProperty=routeName+"Destination";
+
+   if(updateDriverRoute[routeProperty]){
+    item.map.removeLayer(updateDriverRoute[routeProperty]);
    }
-  }).addTo(driverMap);
 
-  driverMap.fitBounds(driverRouteLine.getBounds(),{
-   padding:[40,40],
-   maxZoom:16
+   updateDriverRoute[routeProperty]=L.geoJSON(feature,{
+    style:{
+     color:"#087BFF",
+     weight:6,
+     opacity:0.9
+    }
+   }).addTo(item.map);
+
+   const pickupPosition=[pickupLat,pickupLng];
+   const destinationPosition=[destinationLat,destinationLng];
+
+   if(updateDriverRoute[pickupProperty]){
+    updateDriverRoute[pickupProperty].setLatLng(pickupPosition);
+   }else{
+    updateDriverRoute[pickupProperty]=L.marker(pickupPosition)
+     .addTo(item.map)
+     .bindPopup("Punto de encuentro");
+   }
+
+   if(updateDriverRoute[destinationProperty]){
+    updateDriverRoute[destinationProperty].setLatLng(destinationPosition);
+   }else{
+    updateDriverRoute[destinationProperty]=L.marker(destinationPosition)
+     .addTo(item.map)
+     .bindPopup("Destino del pasajero");
+   }
+
+   const bounds=updateDriverRoute[routeProperty].getBounds();
+
+   if(bounds.isValid()){
+    item.map.fitBounds(bounds,{
+     padding:[40,40],
+     maxZoom:16
+    });
+   }
+
   });
 
  }catch(error){
   console.log("Error en ruta del conductor:",error.message);
  }
 }
+
 // CALCULAR TARIFA DEL PASAJERO POR CALLES
 async function updatePassengerFare(){
  const fare=document.getElementById("passengerFare");
