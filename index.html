@@ -270,7 +270,35 @@ button.secondary{
 </button>
 </div>
 </div>
+<div id="passengerCompletedTrip" class="card hidden">
+  <h2>¡Viaje finalizado!</h2>
 
+  <p>Total del viaje:</p>
+  <h1 id="passengerFinalTotal"
+      style="color:#087BFF;font-size:32px;">
+    $0.00 MXN
+  </h1>
+
+  <div id="passengerRatingSection">
+    <h3>Califica a tu conductor</h3>
+    <p>¿Cómo fue tu experiencia?</p>
+
+    <div id="passengerRatingStars">
+      <button type="button" data-stars="1">★</button>
+      <button type="button" data-stars="2">★</button>
+      <button type="button" data-stars="3">★</button>
+      <button type="button" data-stars="4">★</button>
+      <button type="button" data-stars="5">★</button>
+    </div>
+
+    <button id="passengerSubmitRating" type="button"
+      style="background:#087BFF;width:100%;">
+      ENVIAR CALIFICACIÓN
+    </button>
+
+    <p id="passengerRatingMessage"></p>
+  </div>
+</div>
 <button id="logoutButton" class="secondary">Cerrar sesión</button>
 
 </section>
