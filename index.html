@@ -899,16 +899,6 @@ if(completedDriverTripId){
     console.log("Recuperando viaje terminado:",error.message);
   }
 }
- if(window.driverStopRefreshTimer){
-  clearInterval(window.driverStopRefreshTimer);
- }
-
- window.driverStopRefreshTimer=setInterval(()=>{
-  recoverActiveDriverTrip();
- },3000);
-
-},300);
-
 // RECUPERAR ESTADO REAL DE CONEXIÓN
 try {
 
@@ -952,6 +942,16 @@ try {
 
 // ACTIVAR GPS
 document.getElementById("driverGpsButton").click();
+
+if(window.driverStopRefreshTimer){
+  clearInterval(window.driverStopRefreshTimer);
+}
+
+window.driverStopRefreshTimer=setInterval(()=>{
+  recoverActiveDriverTrip();
+},3000);
+
+},300);
 
  }else{
   otherRole.classList.remove("hidden");
