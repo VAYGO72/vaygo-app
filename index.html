@@ -1634,7 +1634,8 @@ document.getElementById("requestButton").onclick=async function(){
   button.disabled=false;
  }
 };
- /* PANEL DEL CONDUCTOR - GPS */
+
+/* PANEL DEL CONDUCTOR - GPS */
 document.getElementById("driverGpsButton").onclick=function(){
 
  const status=document.getElementById("driverGpsStatus");
@@ -1644,56 +1645,71 @@ document.getElementById("driverGpsButton").onclick=function(){
   return;
  }
 
- status.textContent="Obteniendo ubicación GPS...";
+ // Evitar crear varios seguimientos GPS
+ if(window.driverGpsWatchId !== undefined &&
+    window.driverGpsWatchId !== null){
+  navigator.geolocation.clearWatch(window.driverGpsWatchId);
+ }
 
- navigator.geolocation.getCurrentPosition(position=>{
+ status.textContent="Activando seguimiento GPS...";
+
+ // Marcador con forma de automóvil
+ const carIcon=L.divIcon({
+  className:"",
+  html:'<div style="width:42px;height:42px;border-radius:50%;background:#087BFF;border:3px solid white;box-shadow:0 2px 8px #0006;display:flex;align-items:center;justify-content:center;font-size:25px;">🚗</div>',
+  iconSize:[42,42],
+  iconAnchor:[21,21]
+ });
+
+ window.driverGpsWatchId=navigator.geolocation.watchPosition(position=>{
 
   driverLat=position.coords.latitude;
   driverLng=position.coords.longitude;
 
   updateDriverRoute();
 
-  if(driverMap){
-   const driverPosition=[driverLat,driverLng];
+  const driverPosition=[driverLat,driverLng];
 
-   if(driverMapMarker){
-    driverMapMarker.setLatLng(driverPosition);
-   }else{
-    driverMapMarker=L.marker(driverPosition)
+  if(driverMap){
+   if(!driverMapMarker){
+    driverMapMarker=L.marker(driverPosition,{icon:carIcon})
      .addTo(driverMap)
-     .bindPopup("Mi ubicación");
+     .bindPopup("Mi vehículo");
+   }else{
+    driverMapMarker.setIcon(carIcon);
+    driverMapMarker.setLatLng(driverPosition);
    }
 
    driverMap.setView(driverPosition,15);
   }
 
   if(driverHomeMap){
-   const homePosition=[driverLat,driverLng];
-
    if(!driverHomeMarker){
-    driverHomeMarker=L.marker(homePosition)
+    driverHomeMarker=L.marker(driverPosition,{icon:carIcon})
      .addTo(driverHomeMap)
-     .bindPopup("Mi ubicación");
+     .bindPopup("Mi vehículo");
    }else{
-    driverHomeMarker.setLatLng(homePosition);
+    driverHomeMarker.setIcon(carIcon);
+    driverHomeMarker.setLatLng(driverPosition);
    }
 
-   driverHomeMap.setView(homePosition,15);
+   driverHomeMap.setView(driverPosition,15);
   }
 
-  status.textContent="GPS activo. Ubicación obtenida correctamente.";
+  status.textContent="GPS activo. Actualizando ubicación automáticamente.";
 
  },error=>{
 
-  status.textContent="No se pudo obtener GPS. Revisa los permisos de Safari.";
+  status.textContent="No se pudo actualizar el GPS. Revisa los permisos de Safari.";
 
  },{
   enableHighAccuracy:true,
   timeout:15000,
-  maximumAge:0
+  maximumAge:1000
  });
 
 };
+
 
 
 // ABRIR Y CERRAR BODEGA DE VIAJES
