@@ -1879,6 +1879,7 @@ document.getElementById("closeWarehouseButton").onclick = function(){
 };
 
 
+
 // CONECTAR CONDUCTOR
 document.getElementById("driverConnectButton").onclick = async function(){
 
@@ -1911,8 +1912,7 @@ document.getElementById("driverConnectButton").onclick = async function(){
   status.textContent = "Estás conectado y buscando viajes";
   dot.style.background = "#22c55e";
 
-  button.textContent = "CONECTADO";
-  button.style.background = "#16a34a";
+  button.classList.add("hidden");
 
   document.getElementById("driverDisconnectButton")
    .classList.remove("hidden");
@@ -1921,16 +1921,17 @@ document.getElementById("driverConnectButton").onclick = async function(){
 
   if(refreshTimer) clearInterval(refreshTimer);
 
-
  }catch(error){
 
   status.textContent = error.message;
   button.textContent = "CONECTARSE";
+  button.classList.remove("hidden");
 
  }finally{
   button.disabled = false;
  }
 };
+
 
 // DESCONECTAR CONDUCTOR
 document.getElementById("driverDisconnectButton").onclick = async function(){
