@@ -909,25 +909,48 @@ if(completedDriverTripId){
 
 },300);
 
-  window.driverIsOnline = false;
+// RECUPERAR ESTADO REAL DE CONEXIÓN
+try {
 
-document.getElementById("driverConnectionText").textContent =
-  "Estás desconectado";
+  const onlineData = await apiRequest(
+    "/api/trips/online-status",
+    "GET",
+    null,
+    true
+  );
 
-document.getElementById("driverConnectionDot").style.background =
-  "#f59e0b";
+  window.driverIsOnline = onlineData.is_online === true;
 
-document.getElementById("driverConnectButton").textContent =
-  "CONECTARSE";
+  const status = document.getElementById("driverConnectionText");
+  const dot = document.getElementById("driverConnectionDot");
+  const connectButton = document.getElementById("driverConnectButton");
+  const disconnectButton = document.getElementById("driverDisconnectButton");
 
-document.getElementById("driverConnectButton").style.background =
-  "#087BFF";
+  if(window.driverIsOnline){
 
-document.getElementById("driverDisconnectButton").classList.add("hidden");
+    status.textContent = "Estás conectado";
+    dot.style.background = "#22c55e";
+    connectButton.textContent = "CONECTADO";
+    connectButton.style.background = "#16a34a";
+    disconnectButton.classList.remove("hidden");
 
-document.getElementById("availableTrips").textContent =
-  "Conéctate para comenzar.";
+  }else{
 
+    status.textContent = "Estás desconectado";
+    dot.style.background = "#f59e0b";
+    connectButton.textContent = "CONECTARSE";
+    connectButton.style.background = "#087BFF";
+    disconnectButton.classList.add("hidden");
+
+    document.getElementById("availableTrips").textContent =
+      "Conéctate para comenzar.";
+  }
+
+}catch(error){
+  console.log("No se pudo recuperar el estado:", error.message);
+}
+
+// ACTIVAR GPS
 document.getElementById("driverGpsButton").click();
 
  }else{
