@@ -2628,6 +2628,12 @@ function logout(){
  window.driverStopRefreshTimer=null;
 }
  if(refreshTimer) clearInterval(refreshTimer);
+ refreshTimer=null;
+
+window.driverIsOnline=false;
+
+document.getElementById("driverWarehouseModal")
+ .classList.add("hidden");
  if(window.availableLocationWatchId && navigator.geolocation){
  navigator.geolocation.clearWatch(window.availableLocationWatchId);
  window.availableLocationWatchId=null;
