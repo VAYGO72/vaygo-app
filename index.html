@@ -1691,30 +1691,30 @@ document.getElementById("driverGpsButton").onclick=function(){
  });
 
 };
- // ABRIR BODEGA DE VIAJES
+
+// ABRIR Y CERRAR BODEGA DE VIAJES
+
 document.getElementById("driverWarehouseButton").onclick = async function(){
 
   if(!window.driverIsOnline){
-    alert("Primero debes conectarte para consultar la Bodega de viajes.");
+    alert("Primero debes conectarte para consultar la Bodega.");
     return;
   }
 
-  const warehouse = document.getElementById("availableTrips");
+  const modal = document.getElementById("driverWarehouseModal");
 
-  warehouse.scrollIntoView({
-    behavior:"smooth",
-    block:"start"
-  });
+  modal.classList.remove("hidden");
 
-  warehouse.innerHTML = "Buscando viajes disponibles...";
+  await loadAvailableTrips();
+};
 
-  try{
-    await loadAvailableTrips();
-  }catch(error){
-    warehouse.textContent = error.message;
-  }
+document.getElementById("closeWarehouseButton").onclick = function(){
+
+  document.getElementById("driverWarehouseModal")
+    .classList.add("hidden");
 
 };
+
 // CONECTAR CONDUCTOR
 document.getElementById("driverConnectButton").onclick = async function(){
 
