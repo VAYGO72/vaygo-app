@@ -1555,7 +1555,64 @@ document.getElementById("driverGpsButton").onclick=function(){
  });
 
 };
+// CONECTAR CONDUCTOR
+document.getElementById("driverConnectButton").onclick = async function(){
 
+ const button = this;
+ const status = document.getElementById("driverConnectionText");
+ const dot = document.getElementById("driverConnectionDot");
+
+ if(driverLat === null || driverLng === null){
+  document.getElementById("driverGpsStatus").textContent =
+   "Primero activa tu GPS para conectarte.";
+  return;
+ }
+
+ button.disabled = true;
+ button.textContent = "CONECTANDO...";
+
+ try{
+
+  await apiRequest("/api/trips/online","POST",{},true);
+
+  await apiRequest("/api/trips/location/live","POST",{
+   lat:driverLat,
+   lng:driverLng
+  },true);
+
+  startAvailableDriverTracking();
+
+  window.driverIsOnline = true;
+
+  status.textContent = "Estás conectado y buscando viajes";
+  dot.style.background = "#22c55e";
+
+  button.textContent = "CONECTADO";
+  button.style.background = "#16a34a";
+
+  document.getElementById("driverDisconnectButton")
+   .classList.remove("hidden");
+
+  await loadAvailableTrips();
+
+  if(refreshTimer) clearInterval(refreshTimer);
+
+  refreshTimer = setInterval(()=>{
+   if(window.driverIsOnline && currentTripId === null){
+    loadAvailableTrips();
+   }
+  },10000);
+
+ }catch(error){
+
+  status.textContent = error.message;
+  button.textContent = "CONECTARSE";
+
+ }finally{
+  button.disabled = false;
+ }
+
+};
 async function loadAvailableTrips(){
  const output=document.getElementById("availableTrips");
  const status=document.getElementById("driverMessage");
