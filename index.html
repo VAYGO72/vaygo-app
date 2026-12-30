@@ -3001,6 +3001,11 @@ document.getElementById("driverSubmitRating").addEventListener("click",async fun
 
         completedWindow.classList.add("hidden");
         completedWindow.classList.remove("fade-out");
+       document.getElementById("driverFinalTotal").textContent="";
+document.getElementById("currentTrip").textContent=
+  "Esperando nuevos viajes...";
+document.getElementById("driverNavigationStatus").textContent=
+  "Buscando viajes disponibles...";
 if(window.driverIsOnline){
 
   startAvailableDriverTracking();
