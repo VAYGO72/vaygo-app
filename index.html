@@ -518,7 +518,48 @@ setTimeout(async ()=>{
  initDriverMap();
 
  await recoverActiveDriverTrip();
+// RECUPERAR VIAJE TERMINADO DEL CONDUCTOR
+if(completedDriverTripId){
 
+  try{
+    const result=await apiRequest(
+      "/api/trips/"+encodeURIComponent(completedDriverTripId),
+      "GET",
+      null,
+      true
+    );
+
+    const trip=result.trip || result;
+
+    if(trip.status==="completed"){
+
+      document.getElementById("driverCompletedTrip").classList.remove("hidden");
+
+      const total=result.fare
+        ? Number(result.fare.final_total)
+        : 0;
+
+      document.getElementById("driverFinalTotal").textContent=
+        "$"+total.toFixed(2)+" MXN";
+
+      const ratingData=await apiRequest(
+        "/api/trips/"+encodeURIComponent(completedDriverTripId)+"/rating",
+        "GET",
+        null,
+        true
+      );
+
+      if(ratingData.my_rating){
+        document.getElementById("driverRatingSection").innerHTML=
+          "<h3>Ya calificaste al pasajero con "+
+          ratingData.my_rating+" estrellas.</h3>";
+      }
+    }
+
+  }catch(error){
+    console.log("Recuperando viaje terminado:",error.message);
+  }
+}
  if(window.driverStopRefreshTimer){
   clearInterval(window.driverStopRefreshTimer);
  }
