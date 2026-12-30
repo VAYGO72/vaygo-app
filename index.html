@@ -2290,11 +2290,16 @@ if(driverRatingCheckedTripId!==completedDriverTripId){
       true
     );
 
-    if(ratingData.my_rating){
-      document.getElementById("driverRatingSection").innerHTML=
-        "<h3>Ya calificaste al pasajero con "+
-        ratingData.my_rating+" estrellas.</h3>";
-    }
+if(ratingData.my_rating){
+
+  document.getElementById("driverRatingSection").innerHTML=
+    "<h3>Ya calificaste al pasajero con "+
+    ratingData.my_rating+" estrellas.</h3>";
+
+  document.getElementById("driverCompletedTrip")
+    .classList.add("hidden");
+
+}
 
   }catch(error){
     console.log("Consulta de calificación:",error.message);
