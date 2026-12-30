@@ -2810,7 +2810,17 @@ document.getElementById("passengerSubmitRating").addEventListener("click",async 
 
     document.getElementById("passengerRatingSection").innerHTML=
       "<h3>¡Gracias por tu calificación!</h3>";
+const completedWindow=document.getElementById("driverCompletedTrip");
 
+setTimeout(()=>{
+  completedWindow.classList.add("fade-out");
+
+  setTimeout(()=>{
+    completedWindow.classList.add("hidden");
+    completedWindow.classList.remove("fade-out");
+  },500);
+
+},1500);
   }catch(error){
     alert(error.message || "No se pudo guardar la calificación.");
   }
