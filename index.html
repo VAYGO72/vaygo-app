@@ -2348,36 +2348,56 @@ updateDriverRoute();
 
 });
 
-//// Seguimiento GPS continuo del conductor disponible
+// Seguimiento GPS continuo del conductor disponible
 function startAvailableDriverTracking(){
+
+ if(!window.driverIsOnline) return;
+
  if(!navigator.geolocation) return;
 
- if(window.availableLocationWatchId){
-  navigator.geolocation.clearWatch(window.availableLocationWatchId);
+ if(window.availableLocationWatchId !== null &&
+    window.availableLocationWatchId !== undefined){
+
+  navigator.geolocation.clearWatch(
+   window.availableLocationWatchId
+  );
  }
 
  window.availableLocationWatchId=navigator.geolocation.watchPosition(async position=>{
+
+  if(!window.driverIsOnline) return;
+
   driverLat=position.coords.latitude;
   driverLng=position.coords.longitude;
 
   try{
+
    await apiRequest(
     "/api/trips/location/live",
     "POST",
     {lat:driverLat,lng:driverLng},
     true
    );
+
   }catch(error){
-   console.log("Error actualizando GPS disponible:",error.message);
+
+   console.log(
+    "Error actualizando GPS disponible:",
+    error.message
+   );
+
   }
 
  },error=>{
+
   console.log("Error GPS disponible:",error.message);
+
  },{
   enableHighAccuracy:true,
   maximumAge:3000,
   timeout:15000
  });
+
 }
 
 // Seguimiento GPS del conductor
