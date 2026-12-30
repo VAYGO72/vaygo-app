@@ -1933,6 +1933,7 @@ document.getElementById("driverConnectButton").onclick = async function(){
 };
 
 
+
 // DESCONECTAR CONDUCTOR
 document.getElementById("driverDisconnectButton").onclick = async function(){
 
@@ -1961,13 +1962,13 @@ document.getElementById("driverDisconnectButton").onclick = async function(){
   }
 
   status.textContent = "Estás desconectado";
-  dot.style.background = "#f59e0b";
+  dot.style.background = "#ef4444";
 
   connectButton.textContent = "CONECTARSE";
   connectButton.style.background = "#087BFF";
+  connectButton.classList.remove("hidden");
 
-  document.getElementById("driverDisconnectButton")
-   .classList.add("hidden");
+  button.classList.add("hidden");
 
   document.getElementById("availableTrips").textContent =
    "Conéctate para comenzar.";
@@ -1985,6 +1986,7 @@ document.getElementById("driverDisconnectButton").onclick = async function(){
  }
 
 };
+
 
 async function loadAvailableTrips(){
  const output=document.getElementById("availableTrips");
