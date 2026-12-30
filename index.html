@@ -2890,7 +2890,10 @@ document.getElementById("driverSubmitRating").addEventListener("click",async fun
           document.querySelector(".driverNavigation")
             .classList.remove("hidden");
         }
-
+document.getElementById("driverConnectionText").textContent =
+  window.driverIsOnline
+    ? "Estás conectado y buscando viajes"
+    : "Estás desconectado";
       },500);
 
     },1500);
