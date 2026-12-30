@@ -2418,7 +2418,15 @@ function startAvailableDriverTracking(){
 // Seguimiento GPS del conductor
 function startDriverTracking(){
  if(!navigator.geolocation || !currentTripId) return;
+ if(window.availableLocationWatchId !== null &&
+    window.availableLocationWatchId !== undefined){
 
+  navigator.geolocation.clearWatch(
+   window.availableLocationWatchId
+  );
+
+  window.availableLocationWatchId=null;
+ }
  if(window.driverLocationWatchId){
   navigator.geolocation.clearWatch(window.driverLocationWatchId);
  }
