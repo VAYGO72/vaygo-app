@@ -627,20 +627,37 @@ button.secondary{
 
   </div>
 
-  <!-- SOLICITUDES -->
-  <div class="card">
-    <h2>Bodega de viajes</h2>
+<!-- VENTANA BODEGA DE VIAJES -->
+<div id="driverWarehouseModal" class="warehouse-overlay hidden">
+
+  <div class="warehouse-window">
+
+    <div class="warehouse-header">
+      <h2>BODEGA DE VIAJES</h2>
+
+      <button id="closeWarehouseButton" type="button">
+        ✕
+      </button>
+    </div>
+
     <p class="note">
-      Aquí aparecerán las solicitudes disponibles cuando estés conectado.
+      Solicitudes disponibles cerca de ti.
     </p>
+
     <button id="refreshTrips" class="secondary" type="button">
-      Actualizar solicitudes
+      ACTUALIZAR SOLICITUDES
     </button>
+
     <div id="driverMessage"></div>
+
     <div id="availableTrips">
       Conéctate para comenzar.
     </div>
+
   </div>
+
+</div>
+
 
   <!-- VIAJE ACTUAL -->
   <div class="card">
