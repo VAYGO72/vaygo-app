@@ -1820,6 +1820,9 @@ if(cancelButton){
   }
 }
   localStorage.setItem("vaygo_active_trip",JSON.stringify(trip));
+  if(trip.status!=="completed"){
+  document.getElementById("passengerCompletedTrip").classList.add("hidden");
+}
   output.textContent="";
 if(trip.status==="in_progress"){
   showPassengerStopRequests(tripId, result.stops || []);
