@@ -1952,7 +1952,11 @@ startAvailableDriverTracking();
    .classList.remove("hidden");
 
   await loadAvailableTrips();
-
+refreshTimer = setInterval(()=>{
+ if(window.driverIsOnline && currentTripId === null){
+  loadAvailableTrips();
+ }
+},2000);
   if(refreshTimer) clearInterval(refreshTimer);
 
  }catch(error){
