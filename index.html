@@ -306,87 +306,189 @@ button.secondary{
 
 <!-- CONDUCTOR -->
 <section id="driver" class="hidden">
-<div class="card">
-<h2>Panel del conductor</h2>
-<p class="note">Activa tu ubicación GPS para buscar solicitudes cercanas a un máximo de 3 km.</p>
-<button id="driverGpsButton">📍 Activar mi ubicación GPS</button>
-<p id="driverGpsStatus" class="note">Ubicación pendiente.</p>
-<button id="refreshTrips" class="secondary">Actualizar solicitudes</button>
-<div id="driverMessage"></div>
-</div>
 
-<div class="card">
-<h2>Solicitudes disponibles</h2>
-<p class="note">Los viajes disponibles aparecerán aquí cuando estés conectado y tengas ubicación GPS.</p>
-<div id="availableTrips">Activa tu GPS para comenzar.</div>
-</div>
+  <!-- MAPA PRINCIPAL -->
+  <div id="driverHome">
 
-<div class="card">
-<h2>Mi viaje actual</h2>
-<div id="currentTrip">Todavía no has aceptado un viaje.</div>
- <div id="driverStopResponses"></div>
- 
-<div id="tripActionButtons" class="hidden">
+    <div id="driverHomeMap"></div>
 
-  <button id="arrivedTripButton" type="button">
-    LLEGUÉ POR EL PASAJERO
-  </button>
+    <!-- ENCABEZADO FLOTANTE -->
+    <div class="driverTopBar">
 
-  <button id="startTripButton" type="button" class="hidden">
-    INICIAR VIAJE
-  </button>
-<button id="completeTripButton" type="button" class="hidden"
-  style="background:#16a34a;color:white;">
-  TERMINAR VIAJE
-</button>
-  <button id="releaseTripButton" type="button" class="hidden"
-    style="background:#dc2626;color:white;">
-    LIBERAR VIAJE
-  </button>
-</div>
+      <button id="driverMenuButton" type="button"
+        class="driverMenuButton">☰</button>
 
-</div>
-</div>
- <div id="driverCompletedTrip" class="card hidden">
-  <h2>¡Viaje finalizado!</h2>
+      <div class="driverEarnings">
+        <span>GANANCIAS DE HOY</span>
+        <strong id="driverTodayEarnings">$0.00</strong>
+      </div>
 
-  <p>Total cobrado:</p>
-  <h1 id="driverFinalTotal"
-      style="color:#087BFF;font-size:32px;">
-    $0.00 MXN
-  </h1>
+      <button id="driverNotifications" type="button"
+        class="driverIconButton">♧</button>
 
-  <div id="driverRatingSection">
-    <h3>Califica al pasajero</h3>
-    <p>¿Cómo fue tu experiencia?</p>
-
-    <div id="driverRatingStars">
-      <button type="button" data-stars="1">★</button>
-      <button type="button" data-stars="2">★</button>
-      <button type="button" data-stars="3">★</button>
-      <button type="button" data-stars="4">★</button>
-      <button type="button" data-stars="5">★</button>
     </div>
 
-    <button id="driverSubmitRating" type="button"
-      style="background:#087BFF;width:100%;">
-      ENVIAR CALIFICACIÓN
-    </button>
+    <!-- INDICADOR DE DEMANDA -->
+    <div class="driverDemand">
+      <span class="demandDot"></span>
+      Zona de alta demanda
+    </div>
 
-    <p id="driverRatingMessage"></p>
+    <!-- MENÚ -->
+    <div id="driverMenu" class="driverMenu hidden">
+
+      <button id="driverProfileButton" type="button">
+        👤 Perfil
+      </button>
+
+      <button id="driverDisconnectButton" type="button"
+        class="driverDisconnect">
+        ⏻ Desconectarse
+      </button>
+
+    </div>
+
+    <!-- BOTÓN DE GPS -->
+    <button id="driverGpsButton" type="button"
+      class="driverGpsFloating">📍</button>
+
+    <p id="driverGpsStatus" class="driverGpsStatus">
+      Ubicación pendiente.
+    </p>
+
+    <!-- PANEL INFERIOR -->
+    <div class="driverBottomPanel">
+
+      <div class="driverConnectionStatus">
+        <span id="driverConnectionDot"></span>
+        <span id="driverConnectionText">Estás desconectado</span>
+      </div>
+
+      <button id="driverConnectButton" type="button">
+        CONECTARSE
+      </button>
+
+      <div class="driverNavigation">
+
+        <button id="driverFiltersButton" type="button">
+          <span>⚙</span>
+          Filtros
+        </button>
+
+        <button id="driverWarehouseButton" type="button">
+          <span>▤</span>
+          Bodega
+        </button>
+
+        <button id="driverWalletButton" type="button">
+          <span>▣</span>
+          Billetera
+        </button>
+
+      </div>
+
+    </div>
+
   </div>
-</div>
- <div class="card">
-<h2>Mi navegación</h2>
-<div id="driverMap" style="height:350px;width:100%;border-radius:12px;"></div>
-<p id="driverNavigationStatus" class="note">
-Esperando un viaje para iniciar la navegación.
-</p>
-</div>
-<button id="driverLogout" class="secondary">Cerrar sesión</button>
+
+  <!-- SOLICITUDES -->
+  <div class="card">
+    <h2>Bodega de viajes</h2>
+    <p class="note">
+      Aquí aparecerán las solicitudes disponibles cuando estés conectado.
+    </p>
+    <button id="refreshTrips" class="secondary" type="button">
+      Actualizar solicitudes
+    </button>
+    <div id="driverMessage"></div>
+    <div id="availableTrips">
+      Conéctate para comenzar.
+    </div>
+  </div>
+
+  <!-- VIAJE ACTUAL -->
+  <div class="card">
+    <h2>Mi viaje actual</h2>
+
+    <div id="currentTrip">
+      Todavía no has aceptado un viaje.
+    </div>
+
+    <div id="driverStopResponses"></div>
+
+    <div id="tripActionButtons" class="hidden">
+
+      <button id="arrivedTripButton" type="button">
+        LLEGUÉ POR EL PASAJERO
+      </button>
+
+      <button id="startTripButton" type="button" class="hidden">
+        INICIAR VIAJE
+      </button>
+
+      <button id="completeTripButton" type="button"
+        class="hidden" style="background:#16a34a;color:white;">
+        TERMINAR VIAJE
+      </button>
+
+      <button id="releaseTripButton" type="button"
+        class="hidden" style="background:#dc2626;color:white;">
+        LIBERAR VIAJE
+      </button>
+
+    </div>
+  </div>
+
+  <!-- CALIFICACIÓN -->
+  <div id="driverCompletedTrip" class="card hidden">
+
+    <h2>¡Viaje finalizado!</h2>
+    <p>Total cobrado:</p>
+
+    <h1 id="driverFinalTotal"
+      style="color:#087BFF;font-size:32px;">
+      $0.00 MXN
+    </h1>
+
+    <div id="driverRatingSection">
+      <h3>Califica al pasajero</h3>
+      <p>¿Cómo fue tu experiencia?</p>
+
+      <div id="driverRatingStars">
+        <button type="button" data-stars="1">★</button>
+        <button type="button" data-stars="2">★</button>
+        <button type="button" data-stars="3">★</button>
+        <button type="button" data-stars="4">★</button>
+        <button type="button" data-stars="5">★</button>
+      </div>
+
+      <button id="driverSubmitRating" type="button">
+        ENVIAR CALIFICACIÓN
+      </button>
+
+      <p id="driverRatingMessage"></p>
+    </div>
+  </div>
+
+  <!-- MAPA DE NAVEGACIÓN -->
+  <div class="card">
+    <h2>Mi navegación</h2>
+
+    <div id="driverMap"
+      style="height:350px;width:100%;border-radius:12px;">
+    </div>
+
+    <p id="driverNavigationStatus" class="note">
+      Esperando un viaje para iniciar la navegación.
+    </p>
+  </div>
+
+  <button id="driverLogout" class="secondary">
+    Cerrar sesión
+  </button>
+
 </section>
 
-<section id="otherRole" class="card hidden">
 <h2>Bienvenido a VAYGO</h2>
 <p id="roleMessage"></p>
 <button id="logoutOther" class="secondary">Cerrar sesión</button>
