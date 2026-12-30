@@ -2518,10 +2518,19 @@ showDriverStopResponses(data.stops || []);
    currentTripId=null;
    activeDriverTrip=null;
 
-if(window.driverIsOnline){
-  document.querySelector(".driverNavigation").classList.remove("hidden");
-}else{
-  document.querySelector(".driverNavigation").classList.add("hidden");
+const completedWindow =
+ document.getElementById("driverCompletedTrip");
+
+if(completedWindow.classList.contains("hidden")){
+
+  if(window.driverIsOnline){
+    document.querySelector(".driverNavigation")
+      .classList.remove("hidden");
+  }else{
+    document.querySelector(".driverNavigation")
+      .classList.add("hidden");
+  }
+
 }
    document.getElementById("completeTripButton").classList.add("hidden");
    document.getElementById("tripActionButtons").classList.add("hidden");
