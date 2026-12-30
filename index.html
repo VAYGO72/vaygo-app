@@ -1812,7 +1812,30 @@ if(trip.status==="in_progress"){
   cancelButton.classList.add("hidden");
 
   document.getElementById("passengerCompletedTrip").classList.remove("hidden");
+if(passengerRatingCheckedTripId!==tripId){
 
+  passengerRatingCheckedTripId=tripId;
+
+  try{
+    const ratingData=await apiRequest(
+      "/api/trips/"+encodeURIComponent(tripId)+"/rating",
+      "GET",
+      null,
+      true
+    );
+
+    if(ratingData.my_rating){
+
+      document.getElementById("passengerRatingSection").innerHTML=
+        "<h3>Ya calificaste a tu conductor con "+
+        ratingData.my_rating+" estrellas.</h3>";
+
+    }
+
+  }catch(error){
+    console.log("Consulta de calificación:",error.message);
+  }
+}
   const total=result.fare
     ? Number(result.fare.final_total)
     : 0;
