@@ -2242,7 +2242,7 @@ localStorage.setItem(
 
 // MOSTRAR TOTAL FINAL
 document.getElementById("driverCompletedTrip").classList.remove("hidden");
-
+document.getElementById("driverConnectButton").classList.add("hidden");
 const total=data.fare
   ? Number(data.fare.final_total)
   : 0;
