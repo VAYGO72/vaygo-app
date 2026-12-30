@@ -1939,9 +1939,9 @@ document.getElementById("driverConnectButton").onclick = async function(){
    lng:driverLng
   },true);
 
-  startAvailableDriverTracking();
-
   window.driverIsOnline = true;
+
+startAvailableDriverTracking();
 
   status.textContent = "Estás conectado y buscando viajes";
   dot.style.background = "#22c55e";
