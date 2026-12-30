@@ -1764,11 +1764,6 @@ document.getElementById("driverConnectButton").onclick = async function(){
 
   if(refreshTimer) clearInterval(refreshTimer);
 
-  refreshTimer = setInterval(()=>{
-   if(window.driverIsOnline && currentTripId === null){
-    loadAvailableTrips();
-   }
-  },10000);
 
  }catch(error){
 
