@@ -1699,6 +1699,7 @@ document.getElementById("driverGpsButton").onclick=function(){
 
 };
 
+
 // ABRIR Y CERRAR BODEGA DE VIAJES
 
 document.getElementById("driverWarehouseButton").onclick = async function(){
@@ -1712,7 +1713,19 @@ document.getElementById("driverWarehouseButton").onclick = async function(){
 
   modal.classList.remove("hidden");
 
+  if(refreshTimer){
+    clearInterval(refreshTimer);
+    refreshTimer = null;
+  }
+
   await loadAvailableTrips();
+
+  refreshTimer = setInterval(()=>{
+    if(window.driverIsOnline && currentTripId === null){
+      loadAvailableTrips();
+    }
+  },2000);
+
 };
 
 document.getElementById("closeWarehouseButton").onclick = function(){
@@ -1720,7 +1733,13 @@ document.getElementById("closeWarehouseButton").onclick = function(){
   document.getElementById("driverWarehouseModal")
     .classList.add("hidden");
 
+  if(refreshTimer){
+    clearInterval(refreshTimer);
+    refreshTimer = null;
+  }
+
 };
+
 
 // CONECTAR CONDUCTOR
 document.getElementById("driverConnectButton").onclick = async function(){
