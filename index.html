@@ -1951,13 +1951,18 @@ startAvailableDriverTracking();
   document.getElementById("driverDisconnectButton")
    .classList.remove("hidden");
 
-  await loadAvailableTrips();
+if(refreshTimer){
+ clearInterval(refreshTimer);
+ refreshTimer=null;
+}
+
+await loadAvailableTrips();
+
 refreshTimer = setInterval(()=>{
  if(window.driverIsOnline && currentTripId === null){
   loadAvailableTrips();
  }
 },2000);
-  if(refreshTimer) clearInterval(refreshTimer);
 
  }catch(error){
 
