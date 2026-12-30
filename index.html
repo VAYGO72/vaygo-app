@@ -1655,7 +1655,25 @@ document.getElementById("driverGpsButton").onclick=function(){
 
  let lastHeading=0;
 
- function createVaygoCarIcon(heading){
+ // PUNTO CIRCULAR PARA CUANDO NO HAY VIAJE
+ const locationIcon=L.divIcon({
+  className:"",
+  html:`
+   <div style="
+    width:22px;
+    height:22px;
+    background:#087BFF;
+    border:3px solid white;
+    border-radius:50%;
+    box-shadow:0 2px 7px #0008;
+   "></div>
+  `,
+  iconSize:[22,22],
+  iconAnchor:[11,11]
+ });
+
+ // FLECHA PARA NAVEGACIÓN DURANTE UN VIAJE
+ function createVaygoArrow(heading){
   return L.divIcon({
    className:"",
    html:`
@@ -1666,24 +1684,15 @@ document.getElementById("driverGpsButton").onclick=function(){
      align-items:center;
      justify-content:center;
      transform:rotate(${heading}deg);
-     filter:drop-shadow(0 2px 2px #0008);
+     filter:drop-shadow(0 2px 3px #0008);
     ">
      <svg width="42" height="48" viewBox="0 0 42 48"
       xmlns="http://www.w3.org/2000/svg">
-      <path d="M13 8 Q13 4 17 3 L25 3 Q29 4 29 8
-       L34 17 L37 25 L37 39 Q37 43 33 43
-       L9 43 Q5 43 5 39 L5 25 L8 17 Z"
-       fill="#E53935" stroke="#FFFFFF" stroke-width="2"/>
-      <path d="M12 16 L16 8 L26 8 L30 16 Z"
-       fill="#FFD6D6" stroke="#FFFFFF" stroke-width="1.5"/>
-      <path d="M10 20 L32 20 L32 32 L10 32 Z"
-       fill="#B71C1C"/>
-      <path d="M10 34 L32 34 L29 40 L13 40 Z"
-       fill="#BFE7FF" stroke="#FFFFFF" stroke-width="1"/>
-      <path d="M5 18 L9 18 L9 25 L5 25 Z M33 18 L37 18 L37 25 L33 25 Z"
-       fill="#172B45"/>
-      <path d="M7 35 L11 35 L11 39 L7 39 Z M31 35 L35 35 L35 39 L31 39 Z"
-       fill="#172B45"/>
+      <path d="M21 2 L3 43 L21 34 L39 43 Z"
+       fill="#087BFF"
+       stroke="#FFFFFF"
+       stroke-width="2.5"
+       stroke-linejoin="round"/>
      </svg>
     </div>
    `,
@@ -1703,31 +1712,41 @@ document.getElementById("driverGpsButton").onclick=function(){
    lastHeading=position.coords.heading;
   }
 
-  const carIcon=createVaygoCarIcon(lastHeading);
+  // Cambiar marcador según exista un viaje activo
+  const hasActiveTrip =
+   currentTripId !== null &&
+   currentTripId !== undefined;
+
+  const markerIcon=hasActiveTrip
+   ? createVaygoArrow(lastHeading)
+   : locationIcon;
+
   const driverPosition=[driverLat,driverLng];
 
-  updateDriverRoute();
+  if(hasActiveTrip){
+   updateDriverRoute();
+  }
 
   if(driverMap){
    if(!driverMapMarker){
-    driverMapMarker=L.marker(driverPosition,{icon:carIcon})
+    driverMapMarker=L.marker(driverPosition,{icon:markerIcon})
      .addTo(driverMap)
-     .bindPopup("Mi vehículo");
+     .bindPopup("Mi ubicación");
    }else{
     driverMapMarker.setLatLng(driverPosition);
-    driverMapMarker.setIcon(carIcon);
+    driverMapMarker.setIcon(markerIcon);
    }
    driverMap.setView(driverPosition,15);
   }
 
   if(driverHomeMap){
    if(!driverHomeMarker){
-    driverHomeMarker=L.marker(driverPosition,{icon:carIcon})
+    driverHomeMarker=L.marker(driverPosition,{icon:markerIcon})
      .addTo(driverHomeMap)
-     .bindPopup("Mi vehículo");
+     .bindPopup("Mi ubicación");
    }else{
     driverHomeMarker.setLatLng(driverPosition);
-    driverHomeMarker.setIcon(carIcon);
+    driverHomeMarker.setIcon(markerIcon);
    }
    driverHomeMap.setView(driverPosition,15);
   }
