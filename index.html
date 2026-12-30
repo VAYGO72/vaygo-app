@@ -1524,6 +1524,22 @@ if(driverMap){
 
  driverMap.setView(driverPosition,15);
 }
+  
+// ACTUALIZAR UBICACIÓN EN EL MAPA PRINCIPAL
+if(driverHomeMap){
+  const homePosition=[driverLat,driverLng];
+
+  if(!driverHomeMarker){
+    driverHomeMarker=L.marker(homePosition)
+      .addTo(driverHomeMap)
+      .bindPopup("Mi ubicación");
+  }else{
+    driverHomeMarker.setLatLng(homePosition);
+  }
+
+  driverHomeMap.setView(homePosition,15);
+}
+
   status.textContent="GPS activo. Ubicación obtenida correctamente.";
 startAvailableDriverTracking();
   try{
