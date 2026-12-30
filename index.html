@@ -2298,7 +2298,25 @@ if(ratingData.my_rating){
 
   document.getElementById("driverCompletedTrip")
     .classList.add("hidden");
+  if(window.driverIsOnline){
 
+    document.querySelector(".driverNavigation")
+      .classList.remove("hidden");
+
+    startAvailableDriverTracking();
+
+    if(refreshTimer){
+      clearInterval(refreshTimer);
+      refreshTimer=null;
+    }
+
+    refreshTimer=setInterval(()=>{
+      if(window.driverIsOnline && currentTripId===null){
+        loadAvailableTrips();
+      }
+    },2000);
+
+  }
 }
 
   }catch(error){
