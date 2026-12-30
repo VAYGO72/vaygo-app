@@ -852,7 +852,8 @@ function showRole(role){
   }
 setTimeout(async ()=>{
  initDriverMap();
-
+ initDriverHomeMap();
+ 
  await recoverActiveDriverTrip();
 // RECUPERAR VIAJE TERMINADO DEL CONDUCTOR
 if(completedDriverTripId){
