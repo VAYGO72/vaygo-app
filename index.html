@@ -973,6 +973,31 @@ function initDriverMap(){
   }
  ).addTo(driverMap);
 }
+ 
+// MAPA PRINCIPAL DE LA PANTALLA DEL CONDUCTOR
+let driverHomeMap = null;
+
+function initDriverHomeMap(){
+
+  if(driverHomeMap){
+    driverHomeMap.invalidateSize();
+    return;
+  }
+
+  driverHomeMap = L.map("driverHomeMap", {
+    zoomControl:false
+  }).setView([23.2494,-106.4111],13);
+
+  L.tileLayer(
+    "https://maps.geoapify.com/v1/tile/osm-bright/{z}/{x}/{y}.png?apiKey="+GEOAPIFY_KEY,
+    {
+      maxZoom:20,
+      attribution:
+        'Powered by <a href="https://www.geoapify.com/">Geoapify</a> | © OpenMapTiles | © OpenStreetMap contributors'
+    }
+  ).addTo(driverHomeMap);
+}
+
  // RUTA DEL CONDUCTOR SEGÚN EL ESTADO DEL VIAJE
 async function updateDriverRoute(){
 
