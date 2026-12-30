@@ -1375,6 +1375,30 @@ const total=data.fare
 
 document.getElementById("driverFinalTotal").textContent=
   "$"+total.toFixed(2)+" MXN";
+   if(driverRatingCheckedTripId!==completedDriverTripId){
+
+  driverRatingCheckedTripId=completedDriverTripId;
+
+  try{
+    const ratingData=await apiRequest(
+      "/api/trips/"+encodeURIComponent(completedDriverTripId)+"/rating",
+      "GET",
+      null,
+      true
+    );
+
+    if(ratingData.my_rating){
+
+      document.getElementById("driverRatingSection").innerHTML=
+        "<h3>Ya calificaste al pasajero con "+
+        ratingData.my_rating+" estrellas.</h3>";
+
+    }
+
+  }catch(error){
+    console.log("Consulta de calificación:",error.message);
+  }
+}
 completedDriverTripId=currentTripId;
 
 currentTripId=null;
