@@ -2467,6 +2467,13 @@ showDriverStopResponses(data.stops || []);
   if(!trip){
    currentTripId=null;
    activeDriverTrip=null;
+   document.getElementById("driverCompletedTrip").classList.add("hidden");
+
+if(window.driverIsOnline){
+  document.querySelector(".driverNavigation").classList.remove("hidden");
+}else{
+  document.querySelector(".driverNavigation").classList.add("hidden");
+}
    document.getElementById("completeTripButton").classList.add("hidden");
    document.getElementById("tripActionButtons").classList.add("hidden");
    document.getElementById("currentTrip").textContent=
