@@ -117,6 +117,240 @@ button.secondary{
  border-radius:18px;
  padding:17px;
 }
+ 
+/* =================================
+   VAYGO - INICIO DEL CONDUCTOR
+================================= */
+
+#driver{
+  width:100%;
+  max-width:none;
+  margin:0;
+  padding:0;
+}
+
+#driverHome{
+  position:relative;
+  width:100vw;
+  height:100vh;
+  height:100dvh;
+  min-height:600px;
+  margin-left:calc(50% - 50vw);
+  overflow:hidden;
+  background:#e8edf3;
+}
+
+#driverHomeMap{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:1;
+  background:#e8edf3;
+}
+
+.driverTopBar{
+  position:absolute;
+  top:18px;
+  left:15px;
+  right:15px;
+  z-index:500;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.driverMenuButton,
+.driverIconButton{
+  width:48px;
+  height:48px;
+  min-width:48px;
+  padding:0;
+  margin:0;
+  border-radius:15px;
+  background:#102747;
+  color:white;
+  font-size:23px;
+  box-shadow:0 4px 15px #0003;
+}
+
+.driverEarnings{
+  flex:1;
+  max-width:230px;
+  padding:10px 15px;
+  border-radius:16px;
+  background:#087BFF;
+  color:white;
+  text-align:center;
+  box-shadow:0 4px 15px #0003;
+}
+
+.driverEarnings span{
+  display:block;
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+.driverEarnings strong{
+  display:block;
+  margin-top:3px;
+  font-size:21px;
+}
+
+.driverDemand{
+  position:absolute;
+  z-index:400;
+  top:82px;
+  left:15px;
+  padding:10px 14px;
+  background:white;
+  color:#102747;
+  border-radius:14px;
+  font-size:12px;
+  font-weight:bold;
+  box-shadow:0 3px 12px #0002;
+}
+
+.demandDot,
+#driverConnectionDot{
+  display:inline-block;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:#f59e0b;
+  margin-right:5px;
+}
+
+.driverGpsFloating{
+  position:absolute;
+  z-index:400;
+  right:16px;
+  bottom:230px;
+  width:48px;
+  height:48px;
+  padding:0;
+  margin:0;
+  border-radius:50%;
+  background:white;
+  color:#087BFF;
+  font-size:22px;
+  box-shadow:0 3px 15px #0003;
+}
+
+.driverGpsStatus{
+  position:absolute;
+  z-index:400;
+  left:12px;
+  bottom:220px;
+  max-width:65%;
+  padding:7px 10px;
+  border-radius:10px;
+  background:#ffffffed;
+  color:#102747;
+  font-size:11px;
+}
+
+.driverBottomPanel{
+  position:absolute;
+  z-index:450;
+  bottom:0;
+  left:0;
+  right:0;
+  padding:18px 17px calc(16px + env(safe-area-inset-bottom));
+  background:#102747;
+  border-radius:25px 25px 0 0;
+  box-shadow:0 -5px 25px #0002;
+  color:white;
+}
+
+.driverConnectionStatus{
+  text-align:center;
+  font-size:13px;
+  margin-bottom:10px;
+  color:#dce8fa;
+}
+
+#driverConnectButton{
+  width:100%;
+  margin:0 0 13px;
+  padding:17px;
+  border-radius:15px;
+  background:#087BFF;
+  color:white;
+  font-size:17px;
+  font-weight:bold;
+}
+
+.driverNavigation{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+}
+
+.driverNavigation button{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  margin:0;
+  padding:10px 3px;
+  background:transparent;
+  color:white;
+  font-size:12px;
+}
+
+.driverNavigation button span{
+  font-size:23px;
+}
+
+.driverMenu{
+  position:absolute;
+  z-index:600;
+  top:75px;
+  left:15px;
+  width:220px;
+  padding:10px;
+  border-radius:16px;
+  background:white;
+  box-shadow:0 5px 25px #0003;
+}
+
+.driverMenu button{
+  margin:0;
+  padding:14px;
+  text-align:left;
+  background:white;
+  color:#102747;
+  font-size:14px;
+}
+
+.driverMenu .driverDisconnect{
+  color:#dc2626;
+  border-top:1px solid #e5eaf1;
+  border-radius:0;
+}
+
+#driver > .card,
+#driver > #driverCompletedTrip,
+#driver > #driverLogout{
+  margin:15px 12px;
+  width:auto;
+}
+
+@media(max-width:380px){
+  .driverEarnings strong{
+    font-size:18px;
+  }
+
+  .driverBottomPanel{
+    padding-left:12px;
+    padding-right:12px;
+  }
+}
+
 </style>
 </head>
 <body>
