@@ -2152,6 +2152,8 @@ startDriverTracking();
    clearInterval(refreshTimer);
    refreshTimer=null;
   }
+  document.getElementById("driverWarehouseModal")
+ .classList.add("hidden");
  }catch(error){
   document.getElementById("driverMessage").textContent=error.message;
   button.disabled=false;
