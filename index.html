@@ -3702,6 +3702,26 @@ function closeDriverMenu(){
 
 }
 
+// MENÚ DE OPCIONES DEL VIAJE
+const activeTripMenuButton = document.getElementById("activeTripMenuButton");
+const activeTripMenu = document.getElementById("activeTripMenu");
+const activeTripMenuOverlay = document.getElementById("activeTripMenuOverlay");
+const activeTripMenuBack = document.getElementById("activeTripMenuBack");
+
+function openActiveTripMenu(){
+  activeTripMenu.classList.remove("hidden");
+  activeTripMenuOverlay.classList.remove("hidden");
+}
+
+function closeActiveTripMenu(){
+  activeTripMenu.classList.add("hidden");
+  activeTripMenuOverlay.classList.add("hidden");
+}
+
+activeTripMenuButton.addEventListener("click", openActiveTripMenu);
+activeTripMenuBack.addEventListener("click", closeActiveTripMenu);
+activeTripMenuOverlay.addEventListener("click", closeActiveTripMenu);
+
 driverMenuButton.addEventListener("click",openDriverMenu);
 
 driverMenuBack.addEventListener("click",closeDriverMenu);
