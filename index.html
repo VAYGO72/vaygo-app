@@ -1660,12 +1660,26 @@ async function updateDriverRoute(){
 
    const bounds=updateDriverRoute[routeProperty].getBounds();
 
-   if(bounds.isValid()){
+  
+if(bounds.isValid()){
+
+  if(item.key==="home" && !driverHomeFullRouteView){
+
+    // VISTA CERCANA DE NAVEGACIÓN
+    driverHomeMap.setView([driverLat,driverLng],17);
+
+  }else{
+
+    // VISTA DE RUTA COMPLETA
     item.map.fitBounds(bounds,{
-     padding:[40,40],
-     maxZoom:16
+      padding:[40,40],
+      maxZoom:16
     });
-   }
+
+  }
+
+}
+
 
   });
 
