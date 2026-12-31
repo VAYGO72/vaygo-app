@@ -2464,8 +2464,14 @@ async function acceptTrip(id,button){
  try{
   const data=await apiRequest("/api/trips/"+encodeURIComponent(id)+"/accept","POST",{},true);
 
-  currentTripId=id;
-  document.getElementById("driverWarehouseModal").classList.add("hidden");
+currentTripId=id;
+
+// ACTIVAR MODO DE VIAJE
+document.getElementById("activeTripMode").classList.remove("hidden");
+document.querySelector(".driverTopBar").classList.add("hidden");
+document.querySelector(".driverBottomPanel").classList.add("hidden");
+
+document.getElementById("driverWarehouseModal").classList.add("hidden");
   
   const acceptedTrip=data.trip;
   document.getElementById("tripActionButtons").classList.remove("hidden");
