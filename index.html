@@ -3446,7 +3446,23 @@ const driverMenu = document.getElementById("driverMenu");
 const driverMenuOverlay = document.getElementById("driverMenuOverlay");
 const driverMenuBack = document.getElementById("driverMenuBack");
 
+
 function openDriverMenu(){
+
+  // CARGAR DATOS DEL PERFIL
+  const savedUser=localStorage.getItem("vaygo_user");
+
+  if(savedUser){
+    try{
+      const user=JSON.parse(savedUser);
+
+      document.getElementById("driverMenuName").textContent=
+        user.name || "Conductor";
+
+    }catch(error){
+      console.log("Error cargando perfil:",error);
+    }
+  }
 
   driverMenu.classList.remove("hidden");
   driverMenuOverlay.classList.remove("hidden");
@@ -3456,6 +3472,7 @@ function openDriverMenu(){
   });
 
 }
+
 
 function closeDriverMenu(){
 
