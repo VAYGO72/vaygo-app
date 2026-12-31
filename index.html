@@ -3485,7 +3485,9 @@ function openDriverMenu(){
 
       document.getElementById("driverMenuName").textContent=
         user.name || "Conductor";
-
+// MOSTRAR FOTO DE PERFIL
+document.getElementById("driverMenuPhoto").src =
+  user.profile_photo || "";
     }catch(error){
       console.log("Error cargando perfil:",error);
     }
