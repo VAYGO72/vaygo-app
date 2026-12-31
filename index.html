@@ -2346,6 +2346,55 @@ if(ratingData.my_rating){
 
 currentTripId=null;
 activeDriverTrip=null;
+   // LIMPIAR MARCADORES Y RUTAS DEL VIAJE TERMINADO
+
+const mapsToClean = [driverMap, driverHomeMap];
+
+mapsToClean.forEach(mapItem => {
+
+  if(!mapItem) return;
+
+  const layers = [
+    updateDriverRoute.driverRoute,
+    updateDriverRoute.driverPickup,
+    updateDriverRoute.driverDestination,
+    updateDriverRoute.homeRoute,
+    updateDriverRoute.homePickup,
+    updateDriverRoute.homeDestination
+  ];
+
+  layers.forEach(layer => {
+    if(layer && mapItem.hasLayer(layer)){
+      mapItem.removeLayer(layer);
+    }
+  });
+
+});
+
+// Limpiar marcadores del mapa de navegación
+if(driverMap && driverPickupMarker &&
+   driverMap.hasLayer(driverPickupMarker)){
+  driverMap.removeLayer(driverPickupMarker);
+}
+
+if(driverMap && driverDestinationMarker &&
+   driverMap.hasLayer(driverDestinationMarker)){
+  driverMap.removeLayer(driverDestinationMarker);
+}
+
+driverPickupMarker=null;
+driverDestinationMarker=null;
+
+// Reiniciar referencias de las rutas
+updateDriverRoute.driverRoute=null;
+updateDriverRoute.driverPickup=null;
+updateDriverRoute.driverDestination=null;
+updateDriverRoute.homeRoute=null;
+updateDriverRoute.homePickup=null;
+updateDriverRoute.homeDestination=null;
+
+updateDriverRoute.lastUpdate=0;
+updateDriverRoute.lastKey=null;
 if(window.driverLocationWatchId !== null &&
    window.driverLocationWatchId !== undefined){
 
