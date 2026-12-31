@@ -3432,6 +3432,42 @@ if(savedToken && savedRole){
  token=savedToken;
  showRole(savedRole);
 }
+ 
+// MENU LATERAL DEL CONDUCTOR VAYGO
+const driverMenuButton = document.getElementById("driverMenuButton");
+const driverMenu = document.getElementById("driverMenu");
+const driverMenuOverlay = document.getElementById("driverMenuOverlay");
+const driverMenuBack = document.getElementById("driverMenuBack");
+
+function openDriverMenu(){
+
+  driverMenu.classList.remove("hidden");
+  driverMenuOverlay.classList.remove("hidden");
+
+  requestAnimationFrame(()=>{
+    driverMenu.classList.add("is-open");
+  });
+
+}
+
+function closeDriverMenu(){
+
+  driverMenu.classList.remove("is-open");
+
+  driverMenuOverlay.classList.add("hidden");
+
+  setTimeout(()=>{
+    driverMenu.classList.add("hidden");
+  },300);
+
+}
+
+driverMenuButton.addEventListener("click",openDriverMenu);
+
+driverMenuBack.addEventListener("click",closeDriverMenu);
+
+driverMenuOverlay.addEventListener("click",closeDriverMenu);
+
 </script>
 </body>
 </html>
