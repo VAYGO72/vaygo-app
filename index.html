@@ -157,7 +157,7 @@ button.secondary{
   z-index:500;
   display:flex;
   align-items:center;
-  justify-content:space-between;
+  justify-content:center;
   gap:10px;
 }
 
@@ -176,8 +176,11 @@ button.secondary{
 }
 
 .driverEarnings{
-  flex:1;
-  max-width:230px;
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  width:190px;
+  max-width:calc(100% - 120px);
   padding:10px 15px;
   border-radius:16px;
   background:#087BFF;
