@@ -679,24 +679,65 @@ button.secondary{
       Zona de alta demanda
     </div>
 
-    <!-- MENÚ -->
-    <div id="driverMenu" class="driverMenu hidden">
+ 
+<!-- FONDO OSCURO DEL MENÚ -->
+<div id="driverMenuOverlay" class="hidden"></div>
 
-      <button id="driverProfileButton" type="button">
-        👤 Mi perfil
-      </button>
+<!-- MENÚ LATERAL VAYGO -->
+<div id="driverMenu" class="driverMenu hidden">
 
-      <button id="driverDisconnectButton" type="button"
-        class="driverDisconnect">
-        ⏻ Desconectarse
-      </button>
+  <button id="driverMenuBack" type="button"
+    aria-label="Cerrar menú">←</button>
 
-      <button id="driverLogout" type="button"
-        class="secondary">
-        Cerrar sesión
-      </button>
+  <!-- PERFIL DEL CONDUCTOR -->
+  <button id="driverProfileButton" type="button"
+    class="driverMenuProfile">
 
-    </div>
+    <img id="driverMenuPhoto"
+      src=""
+      alt="Foto de perfil">
+
+    <span class="driverMenuProfileInfo">
+      <strong id="driverMenuName">Mi perfil</strong>
+      <span id="driverMenuStars">★★★★★</span>
+    </span>
+
+  </button>
+
+  <!-- OPCIONES -->
+  <div class="driverMenuOptions">
+
+    <button type="button" class="driverMenuItem">
+      Retos
+    </button>
+
+    <button type="button" class="driverMenuItem">
+      Cuenta
+    </button>
+
+    <button type="button" class="driverMenuItem">
+      Configuración
+    </button>
+
+  </div>
+
+  <!-- ACCIONES INFERIORES -->
+  <div class="driverMenuBottom">
+
+    <button id="driverDisconnectButton" type="button"
+      class="driverMenuItem driverDisconnect">
+      ⏻ Desconectarse
+    </button>
+
+    <button id="driverLogout" type="button"
+      class="driverMenuItem">
+      Cerrar sesión
+    </button>
+
+  </div>
+
+</div>
+
 
     <!-- GPS -->
     <button id="driverGpsButton" type="button"
