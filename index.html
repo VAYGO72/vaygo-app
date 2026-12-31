@@ -306,34 +306,132 @@ button.secondary{
   font-size:23px;
 }
 
-.driverMenu{
-  position:absolute;
-  z-index:600;
-  top:75px;
-  left:15px;
-  width:220px;
-  padding:10px;
-  border-radius:16px;
-  background:white;
-  box-shadow:0 5px 25px #0003;
+
+/* FONDO OSCURO DEL MENU */
+#driverMenuOverlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.48);
+  z-index:599;
 }
 
-.driverMenu button{
-  margin:0;
-  padding:14px;
+/* MENU LATERAL VAYGO */
+.driverMenu{
+  position:fixed;
+  z-index:600;
+  top:0;
+  left:0;
+  width:50%;
+  max-width:320px;
+  min-width:250px;
+  height:100vh;
+  height:100dvh;
+  box-sizing:border-box;
+  padding:20px 18px;
+  border-radius:0 22px 22px 0;
+  background:#102747;
+  box-shadow:8px 0 30px #0005;
+  display:flex;
+  flex-direction:column;
+  overflow-y:auto;
+  transform:translateX(-105%);
+  transition:transform .3s ease;
+}
+
+.driverMenu.is-open{
+  transform:translateX(0);
+}
+
+/* FLECHA SUPERIOR DERECHA */
+#driverMenuBack{
+  align-self:flex-end;
+  width:auto;
+  padding:5px 10px;
+  color:white;
+  background:transparent;
+  border:0;
+  font-size:32px;
+  cursor:pointer;
+}
+
+/* PERFIL */
+.driverMenu .driverMenuProfile{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  padding:20px 5px;
+  background:transparent;
+  color:white;
+  border:0;
+  border-bottom:1px solid #52647c;
   text-align:left;
-  background:white;
-  color:#102747;
-  font-size:14px;
+}
+
+#driverMenuPhoto{
+  width:62px;
+  height:62px;
+  border-radius:50%;
+  object-fit:cover;
+  background:#dce7f5;
+}
+
+.driverMenuProfileInfo{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  min-width:0;
+}
+
+#driverMenuName{
+  color:white;
+  font-size:16px;
+  font-weight:800;
+}
+
+#driverMenuStars{
+  color:#ffc247;
+  font-size:18px;
+  letter-spacing:1px;
+}
+
+/* OPCIONES */
+.driverMenuOptions{
+  display:flex;
+  flex-direction:column;
+  margin-top:10px;
+}
+
+.driverMenu .driverMenuItem{
+  width:100%;
+  margin:0;
+  padding:16px 10px;
+  background:transparent;
+  color:white;
+  border:0;
+  border-radius:10px;
+  text-align:left;
+  font-size:16px;
+  font-weight:500;
+  cursor:pointer;
+}
+
+/* ACCIONES ABAJO */
+.driverMenuBottom{
+  margin-top:auto;
+  padding-top:20px;
+  border-top:1px solid #52647c;
 }
 
 .driverMenu .driverDisconnect{
-  background:transparent;
-  color:#ef4444;
+  color:#ff7777;
   font-weight:800;
-  border-top:1px solid #e5eaf1;
-  border-radius:0;
 }
+
+.driverMenu .driverMenuItem:active{
+  background:rgba(255,255,255,.12);
+}
+
 
 #driver > .card,
 #driver > #driverCompletedTrip,
