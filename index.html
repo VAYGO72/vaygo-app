@@ -1085,10 +1085,17 @@ document.getElementById("loginForm").onsubmit=async function(e){
    password:document.getElementById("loginPassword").value
   });
 
-  token=data.token;
-  localStorage.setItem("vaygo_token",token);
+ 
+token=data.token;
+localStorage.setItem("vaygo_token",token);
 
-  const role=data.user?.role;
+// GUARDAR PERFIL DEL USUARIO
+if(data.user){
+  localStorage.setItem("vaygo_user",JSON.stringify(data.user));
+}
+
+const role=data.user?.role;
+
 
   if(!role){
    throw new Error("No se recibió el tipo de cuenta.");
