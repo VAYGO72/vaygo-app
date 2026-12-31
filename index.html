@@ -3757,6 +3757,36 @@ activeTripMenuButton.addEventListener("click", openActiveTripMenu);
 activeTripMenuBack.addEventListener("click", closeActiveTripMenu);
 activeTripMenuOverlay.addEventListener("click", closeActiveTripMenu);
 
+// ALTERNAR VISTA DE RUTA
+fitFullRouteButton.addEventListener("click",()=>{
+
+  driverHomeFullRouteView = !driverHomeFullRouteView;
+
+  if(driverHomeFullRouteView){
+
+    const route = updateDriverRoute.homeRoute;
+
+    if(route){
+      const bounds = route.getBounds();
+
+      if(bounds.isValid()){
+        driverHomeMap.fitBounds(bounds,{
+          padding:[40,40],
+          maxZoom:16
+        });
+      }
+    }
+
+  }else{
+
+    if(driverLat !== null && driverLng !== null){
+      driverHomeMap.setView([driverLat,driverLng],17);
+    }
+
+  }
+
+});
+
 driverMenuButton.addEventListener("click",openDriverMenu);
 
 driverMenuBack.addEventListener("click",closeDriverMenu);
