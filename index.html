@@ -2269,6 +2269,26 @@ localStorage.setItem(
 
 // MOSTRAR TOTAL FINAL
 document.getElementById("driverCompletedTrip").classList.remove("hidden");
+   driverSelectedStars=0;
+
+document.getElementById("driverRatingSection").innerHTML=`
+  <h3>Califica al pasajero</h3>
+  <p>¿Cómo fue tu experiencia?</p>
+
+  <div id="driverRatingStars">
+    <button type="button" data-stars="1">★</button>
+    <button type="button" data-stars="2">★</button>
+    <button type="button" data-stars="3">★</button>
+    <button type="button" data-stars="4">★</button>
+    <button type="button" data-stars="5">★</button>
+  </div>
+
+  <button id="driverSubmitRating" type="button">
+    ENVIAR CALIFICACIÓN
+  </button>
+
+  <p id="driverRatingMessage"></p>
+`;
 document.getElementById("driverConnectButton").classList.add("hidden");
 const total=data.fare
   ? Number(data.fare.final_total)
