@@ -1141,7 +1141,7 @@ function showRole(role){
 
  if(role==="passenger"){
   passenger.classList.remove("hidden");
-
+document.querySelector("body > header").classList.remove("hidden");
   setTimeout(()=>{
    initMap();
    checkPassengerTrip();
@@ -1158,7 +1158,7 @@ function showRole(role){
 
  }else if(role==="driver"){
   driver.classList.remove("hidden");
-
+document.querySelector("body > header").classList.add("hidden");
   if(passengerTripCheckTimer){
    clearInterval(passengerTripCheckTimer);
    passengerTripCheckTimer=null;
