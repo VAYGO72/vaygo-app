@@ -3113,6 +3113,13 @@ document.getElementById("releaseTripButton").onclick = async function(){
   }
 
 };
+ 
+// CONECTAR LIBERAR VIAJE DEL MENÚ NUEVO
+document.getElementById("activeTripReleaseButton").addEventListener("click",()=>{
+  closeActiveTripMenu();
+  document.getElementById("releaseTripButton").click();
+});
+
 async function logout(){
 
  if(localStorage.getItem("vaygo_role")==="driver"){
