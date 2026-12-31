@@ -3013,7 +3013,9 @@ document.getElementById("driverRatingSection").addEventListener("click",async fu
       {stars:driverSelectedStars},
       true
     );
-
+localStorage.removeItem("vaygo_completed_driver_trip");
+completedDriverTripId=null;
+driverRatingCheckedTripId=null;
     document.getElementById("driverRatingSection").innerHTML=
       "<h3>¡Gracias por tu calificación!</h3>";
 
