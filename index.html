@@ -2987,9 +2987,11 @@ document.getElementById("driverRatingSection")
 });
  
 // ENVIAR CALIFICACION DEL CONDUCTOR
-document.getElementById("driverSubmitRating").addEventListener("click",async function(){
+document.getElementById("driverRatingSection").addEventListener("click",async function(event){
 
-  const button=this;
+  if(!event.target.closest("#driverSubmitRating")) return;
+
+  const button=document.getElementById("driverSubmitRating");
 
   if(!driverSelectedStars){
     alert("Selecciona de 1 a 5 estrellas.");
