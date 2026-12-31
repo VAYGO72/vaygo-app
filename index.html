@@ -666,6 +666,41 @@ button.secondary{
   text-align:left;
 }
 
+/* BARRA INDEPENDIENTE DEL VIAJE */
+#activeTripBottomBar{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:750;
+  padding:14px 16px calc(14px + env(safe-area-inset-bottom));
+  background:#102747;
+  border-radius:24px 24px 0 0;
+  box-shadow:0 -5px 24px #0003;
+  pointer-events:auto;
+}
+
+/* BOTONES DE ACCIÓN */
+#tripActionButtons button{
+  width:100%;
+  min-height:54px;
+  margin:0;
+  border:0;
+  border-radius:14px;
+  background:#087BFF;
+  color:white;
+  font-size:16px;
+  font-weight:800;
+}
+
+/* VENTANA DE CALIFICACIÓN */
+#activeTripBottomBar #driverCompletedTrip{
+  max-height:45vh;
+  overflow-y:auto;
+  margin:0;
+  border-radius:16px;
+}
+
 </style>
 </head>
 <body>
