@@ -264,7 +264,7 @@ button.secondary{
 .driverBottomPanel{
   position:absolute;
   z-index:450;
-  bottom:0;
+  bottom:calc(-1 * env(safe-area-inset-bottom));
   left:0;
   right:0;
   padding:18px 17px calc(16px + env(safe-area-inset-bottom));
