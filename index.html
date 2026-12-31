@@ -3032,6 +3032,11 @@ if(completedWindow.classList.contains("hidden")){
   currentTripId=trip.id;
   activeDriverTrip=trip;
 
+// RESTAURAR MODO DE VIAJE ACTIVO
+document.getElementById("activeTripMode").classList.remove("hidden");
+document.querySelector(".driverTopBar").classList.add("hidden");
+document.querySelector(".driverBottomPanel").classList.add("hidden");
+
   document.getElementById("tripActionButtons").classList.remove("hidden");
 document.querySelector(".driverNavigation").classList.add("hidden");
   if(trip.status==="accepted"){
