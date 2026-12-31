@@ -3518,7 +3518,51 @@ driverMenuButton.addEventListener("click",openDriverMenu);
 driverMenuBack.addEventListener("click",closeDriverMenu);
 
 driverMenuOverlay.addEventListener("click",closeDriverMenu);
+// SELECCIONAR FOTO DE PERFIL
+const driverProfileButton = document.getElementById("driverProfileButton");
+const driverProfilePhotoInput = document.getElementById("driverProfilePhotoInput");
 
+driverProfileButton.addEventListener("click",()=>{
+  driverProfilePhotoInput.click();
+});
+
+// SUBIR FOTO SELECCIONADA
+driverProfilePhotoInput.addEventListener("change",async function(){
+
+  const file = this.files[0];
+
+  if(!file) return;
+
+  if(file.size > 5 * 1024 * 1024){
+    alert("La fotografía no puede superar los 5 MB.");
+    this.value="";
+    return;
+  }
+
+  try{
+
+    const result = await uploadProfilePhoto(file);
+
+    const user = JSON.parse(localStorage.getItem("vaygo_user") || "{}");
+
+    user.profile_photo = result.user.profile_photo;
+
+    localStorage.setItem("vaygo_user",JSON.stringify(user));
+
+    document.getElementById("driverMenuPhoto").src =
+      result.user.profile_photo;
+
+    alert("¡Fotografía actualizada correctamente!");
+
+  }catch(error){
+
+    alert(error.message);
+
+  }
+
+  this.value="";
+
+});
 </script>
 </body>
 </html>
