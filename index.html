@@ -570,6 +570,102 @@ button.secondary{
   transform:translateY(15px);
   pointer-events:none;
 }
+ 
+/* MODO DE VIAJE ACTIVO */
+#activeTripMode{
+  position:absolute;
+  inset:0;
+  z-index:700;
+  pointer-events:none;
+}
+
+/* BOTONES FLOTANTES DERECHOS */
+#fitFullRouteButton,
+#activeTripMenuButton{
+  position:absolute;
+  right:16px;
+  width:44px;
+  height:44px;
+  border-radius:13px;
+  background:#102747;
+  color:white;
+  border:1px solid #ffffff35;
+  box-shadow:0 3px 12px #0004;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  pointer-events:auto;
+}
+
+#fitFullRouteButton{
+  bottom:calc(116px + env(safe-area-inset-bottom));
+}
+
+#fitFullRouteButton svg{
+  width:27px;
+  height:27px;
+  color:#1685ff;
+}
+
+#activeTripMenuButton{
+  bottom:calc(62px + env(safe-area-inset-bottom));
+  font-size:23px;
+}
+
+/* FONDO DEL MENÚ */
+#activeTripMenuOverlay{
+  position:fixed;
+  inset:0;
+  z-index:800;
+  background:#0008;
+  pointer-events:auto;
+}
+
+/* MENÚ LATERAL DERECHO */
+#activeTripMenu{
+  position:fixed;
+  z-index:810;
+  top:0;
+  right:0;
+  width:min(82vw,330px);
+  height:100%;
+  padding:30px 20px;
+  padding-top:calc(30px + env(safe-area-inset-top));
+  background:#102747;
+  color:white;
+  box-shadow:-5px 0 25px #0004;
+  transform:translateX(0);
+  pointer-events:auto;
+}
+
+#activeTripMenu.hidden{
+  display:none;
+}
+
+#activeTripMenuBack{
+  display:block;
+  margin-bottom:30px;
+  background:transparent;
+  color:white;
+  font-size:28px;
+}
+
+#activeTripMenu h3{
+  margin-bottom:25px;
+  color:white;
+}
+
+#activeTripMenu > button:not(#activeTripMenuBack){
+  display:block;
+  width:100%;
+  margin:12px 0;
+  padding:16px;
+  border-radius:12px;
+  background:#193b63;
+  color:white;
+  text-align:left;
+}
+
 </style>
 </head>
 <body>
