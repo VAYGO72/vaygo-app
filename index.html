@@ -2920,7 +2920,9 @@ function startDriverTracking(){
  window.driverLocationWatchId=navigator.geolocation.watchPosition(async position=>{
   driverLat=position.coords.latitude;
   driverLng=position.coords.longitude;
-
+if(activeDriverTrip){
+  updateDriverRoute();
+}
   try{
    await apiRequest(
     "/api/trips/"+encodeURIComponent(currentTripId)+"/location",
