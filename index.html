@@ -2999,7 +2999,18 @@ showDriverStopResponses(data.stops || []);
 
 const completedWindow =
  document.getElementById("driverCompletedTrip");
+if(completedWindow.classList.contains("hidden")){
 
+  document.getElementById("activeTripMode")
+    .classList.add("hidden");
+
+  document.querySelector(".driverTopBar")
+    .classList.remove("hidden");
+
+  document.querySelector(".driverBottomPanel")
+    .classList.remove("hidden");
+
+}
 if(completedWindow.classList.contains("hidden")){
 
   if(window.driverIsOnline){
