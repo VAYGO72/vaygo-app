@@ -1654,7 +1654,12 @@ updateDriverRoute.lastKey=routeKey;
 
   const feature=data.features && data.features[0];
   if(!feature) throw new Error("No se encontró la ruta.");
+// GUARDAR COORDENADAS PARA ANTICIPAR CURVAS
+const routeCoordinates =
+  feature.geometry.coordinates;
 
+updateDriverRoute.routeCoordinates =
+  routeCoordinates;
   const maps=[
    {map:driverMap,key:"driver"},
    {map:driverHomeMap,key:"home"}
