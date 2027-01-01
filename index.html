@@ -2232,7 +2232,34 @@ document.getElementById("driverGpsButton").onclick=function(){
    iconAnchor:[24,24]
   });
  }
+// MOVIMIENTO SUAVE DEL MARCADOR GPS
+function animateDriverMarker(marker,target,duration=700){
 
+  if(marker._animationFrame){
+    cancelAnimationFrame(marker._animationFrame);
+  }
+
+  const start=marker.getLatLng();
+  const startTime=performance.now();
+
+  function animate(now){
+
+    const progress=Math.min((now-startTime)/duration,1);
+
+    const lat=start.lat+(target[0]-start.lat)*progress;
+    const lng=start.lng+(target[1]-start.lng)*progress;
+
+    marker.setLatLng([lat,lng]);
+
+    if(progress<1){
+      marker._animationFrame=requestAnimationFrame(animate);
+    }else{
+      marker._animationFrame=null;
+    }
+  }
+
+  marker._animationFrame=requestAnimationFrame(animate);
+}
  window.driverGpsWatchId=navigator.geolocation.watchPosition(position=>{
 
   driverLat=position.coords.latitude;
