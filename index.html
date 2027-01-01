@@ -1692,7 +1692,9 @@ if(bounds.isValid()){
     if(!driverHomeFullRouteView){
 
       // MANTENER NAVEGACIÓN CERCANA
-      driverHomeMap.setView([driverLat,driverLng],17);
+      driverHomeMap.panTo([driverLat,driverLng],{
+  animate:false
+});
 
     }
     // Si está en ruta completa, no modificar el zoom.
