@@ -2318,10 +2318,10 @@ if(
     driverHomeMarker=L.marker(driverPosition,{icon:markerIcon})
      .addTo(driverHomeMap)
      .bindPopup("Mi ubicación");
-   }else{
-    driverHomeMarker.setLatLng(driverPosition);
-    driverHomeMarker.setIcon(markerIcon);
-   }
+ }else{
+  animateDriverMarker(driverHomeMarker,driverPosition,700);
+  driverHomeMarker.setIcon(markerIcon);
+}
   if(!document.getElementById("activeTripMode").classList.contains("hidden")
    && !driverHomeFullRouteView){
   driverHomeMap.setView(driverPosition,17,{
