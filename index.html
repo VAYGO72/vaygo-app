@@ -2276,7 +2276,12 @@ document.getElementById("driverGpsButton").onclick=function(){
     driverHomeMarker.setLatLng(driverPosition);
     driverHomeMarker.setIcon(markerIcon);
    }
-   driverHomeMap.setView(driverPosition,15);
+  if(!document.getElementById("activeTripMode").classList.contains("hidden")
+   && !driverHomeFullRouteView){
+  driverHomeMap.setView(driverPosition,17,{
+    animate:false
+  });
+} 
   }
 
   status.textContent="GPS activo. Ubicación actualizándose.";
