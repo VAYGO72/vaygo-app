@@ -2342,8 +2342,15 @@ if(
   position.coords.speed > 0.5 &&
   driverHomeMap
 ){
-  const mapBearing =
-    (360 - position.coords.heading + 360) % 360;
+const routeAheadBearing=getRouteAheadBearing();
+
+const navigationHeading=
+  routeAheadBearing!==null
+    ? routeAheadBearing
+    : position.coords.heading;
+
+const mapBearing=
+  (360-navigationHeading+360)%360;
 
 const currentBearing=driverHomeMap.getBearing();
 
