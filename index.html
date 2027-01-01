@@ -646,8 +646,15 @@ transition:transform 0.35s ease-in-out;
   pointer-events:auto;
 }
 
-#activeTripMenu.hidden{
-  display:none;
+#activeTripMenu{
+  transform:translateX(100%);
+  transition:transform 0.35s ease-in-out;
+  visibility:hidden;
+}
+
+#activeTripMenu:not(.hidden){
+  transform:translateX(0);
+  visibility:visible;
 }
 
 #activeTripMenuBack{
