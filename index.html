@@ -2270,6 +2270,54 @@ function animateDriverMarker(marker,target,duration=700){
 
   marker._animationFrame=requestAnimationFrame(animate);
 }
+ // CALCULAR RUMBO ANTICIPADO DE LA RUTA
+function getRouteAheadBearing(){
+
+  const coordinates=updateDriverRoute.routeCoordinates;
+
+  if(!coordinates || coordinates.length<2 ||
+     driverLat===null || driverLng===null){
+    return null;
+  }
+
+  let nearestIndex=0;
+  let nearestDistance=Infinity;
+
+  coordinates.forEach((point,index)=>{
+    const dx=(point[0]-driverLng)*Math.cos(driverLat*Math.PI/180);
+    const dy=point[1]-driverLat;
+    const distance=dx*dx+dy*dy;
+
+    if(distance<nearestDistance){
+      nearestDistance=distance;
+      nearestIndex=index;
+    }
+  });
+
+  const start=coordinates[nearestIndex];
+  let target=coordinates[coordinates.length-1];
+
+  for(let i=nearestIndex+1;i<coordinates.length;i++){
+    const point=coordinates[i];
+    const distance=L.latLng(start[1],start[0])
+      .distanceTo(L.latLng(point[1],point[0]));
+
+    if(distance>=35){
+      target=point;
+      break;
+    }
+  }
+
+  const lat1=start[1]*Math.PI/180;
+  const lat2=target[1]*Math.PI/180;
+  const deltaLng=(target[0]-start[0])*Math.PI/180;
+
+  const y=Math.sin(deltaLng)*Math.cos(lat2);
+  const x=Math.cos(lat1)*Math.sin(lat2)-
+    Math.sin(lat1)*Math.cos(lat2)*Math.cos(deltaLng);
+
+  return (Math.atan2(y,x)*180/Math.PI+360)%360;
+}
  window.driverGpsWatchId=navigator.geolocation.watchPosition(position=>{
 
   driverLat=position.coords.latitude;
