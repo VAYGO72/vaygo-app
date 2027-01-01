@@ -2248,7 +2248,22 @@ document.getElementById("driverGpsButton").onclick=function(){
   const hasActiveTrip =
    currentTripId !== null &&
    currentTripId !== undefined;
+// GIRAR EL MAPA SEGÚN EL RUMBO DEL CONDUCTOR
+if(
+  hasActiveTrip &&
+  !driverHomeFullRouteView &&
+  position.coords.heading !== null &&
+  position.coords.heading !== undefined &&
+  position.coords.speed > 0.5 &&
+  driverHomeMap
+){
+  const mapBearing =
+    (360 - position.coords.heading + 360) % 360;
 
+  driverHomeMap.setBearing(mapBearing,{
+    animate:false
+  });
+}
   const markerIcon=hasActiveTrip
    ? createVaygoArrow(lastHeading)
    : locationIcon;
