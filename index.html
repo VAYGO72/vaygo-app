@@ -656,7 +656,9 @@ transition:transform 0.35s ease-in-out;
   transform:translateX(0);
   visibility:visible;
 }
-
+#activeTripMenu.closing{
+  transform:translateX(100%);
+}
 #activeTripMenuBack{
   position:absolute;
   top:calc(15px + env(safe-area-inset-top));
