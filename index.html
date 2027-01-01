@@ -1625,6 +1625,9 @@ async function updateDriverRoute(){
     !Number.isFinite(destinationLng)) return;
 
  const now=Date.now();
+ if(updateDriverRoute.loading) return;
+
+updateDriverRoute.loading=true;
  const routeKey=inProgress?"destination":"pickup";
 
 if(updateDriverRoute.lastUpdate &&
