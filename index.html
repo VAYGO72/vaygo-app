@@ -1627,9 +1627,9 @@ async function updateDriverRoute(){
  const now=Date.now();
  const routeKey=inProgress?"destination":"pickup";
 
- if(updateDriverRoute.lastUpdate &&
-    now-updateDriverRoute.lastUpdate<15000 &&
-    updateDriverRoute.lastKey===routeKey) return;
+if(updateDriverRoute.lastUpdate &&
+   now-updateDriverRoute.lastUpdate<3000 &&
+   updateDriverRoute.lastKey===routeKey) return;
 
  updateDriverRoute.lastUpdate=now;
  updateDriverRoute.lastKey=routeKey;
