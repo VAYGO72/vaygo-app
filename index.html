@@ -1477,8 +1477,20 @@ if(window.driverStopRefreshTimer){
   clearInterval(window.driverStopRefreshTimer);
 }
 
-window.driverStopRefreshTimer=setInterval(()=>{
-  recoverActiveDriverTrip();
+window.driverStopRefreshTimer=setInterval(async ()=>{
+  try{
+    const data=await apiRequest(
+      "/api/trips/active",
+      "GET",
+      null,
+      true
+    );
+
+    showDriverStopResponses(data.stops || []);
+
+  }catch(error){
+    console.log("Error actualizando paradas:",error.message);
+  }
 },3000);
 
 },300);
