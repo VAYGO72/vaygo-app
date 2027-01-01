@@ -3668,6 +3668,18 @@ driverRatingCheckedTripId=null;
 
         completedWindow.classList.add("hidden");
         completedWindow.classList.remove("fade-out");
+       // REGRESAR A LA PANTALLA PRINCIPAL DEL CONDUCTOR
+document.getElementById("activeTripMode")
+  .classList.add("hidden");
+
+document.querySelector(".driverTopBar")
+  .classList.remove("hidden");
+
+document.querySelector(".driverBottomPanel")
+  .classList.remove("hidden");
+
+document.getElementById("driverGpsControls")
+  .classList.remove("hidden");
        document.getElementById("driverFinalTotal").textContent="";
 document.getElementById("currentTrip").textContent=
   "Esperando nuevos viajes...";
