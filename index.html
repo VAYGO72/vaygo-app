@@ -1573,8 +1573,11 @@ function initDriverHomeMap(){
   }
 
   driverHomeMap = L.map("driverHomeMap", {
-    zoomControl:false
-  }).setView([23.2494,-106.4111],13);
+  zoomControl:false,
+  rotate:true,
+  rotateControl:false,
+  bearing:0
+}).setView([23.2494,-106.4111],13);
 
   L.tileLayer(
     "https://maps.geoapify.com/v1/tile/osm-bright/{z}/{x}/{y}.png?apiKey="+GEOAPIFY_KEY,
