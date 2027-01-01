@@ -1735,6 +1735,8 @@ if(bounds.isValid()){
 
  }catch(error){
   console.log("Error en ruta del conductor:",error.message);
+ }finally{
+  updateDriverRoute.loading=false;
  }
 }
 
