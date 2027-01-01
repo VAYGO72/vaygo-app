@@ -2787,7 +2787,8 @@ document.getElementById("arrivedTripButton").addEventListener("click", async fun
 
   document.getElementById("arrivedTripButton").classList.add("hidden");
   document.getElementById("startTripButton").classList.remove("hidden");
-
+document.getElementById("activeTripAddStopButton")
+  .classList.add("hidden");
   if(window.passengerLeavingCheckTimer){
    clearInterval(window.passengerLeavingCheckTimer);
   }
