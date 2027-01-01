@@ -2292,9 +2292,18 @@ if(
   const mapBearing =
     (360 - position.coords.heading + 360) % 360;
 
-  driverHomeMap.setBearing(mapBearing,{
-    animate:false
-  });
+const currentBearing=driverHomeMap.getBearing();
+
+let difference=mapBearing-currentBearing;
+
+difference=((difference+540)%360)-180;
+
+const smoothBearing=
+  currentBearing+difference*0.18;
+
+driverHomeMap.setBearing(smoothBearing,{
+  animate:false
+});
 }
   const markerIcon=hasActiveTrip
    ? createVaygoArrow(lastHeading)
