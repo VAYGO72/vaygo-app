@@ -652,15 +652,21 @@ transition:transform 0.35s ease-in-out;
   visibility:hidden;
 }
 
+#activeTripMenu{
+  transform:translateX(100%);
+  transition:transform 0.35s ease-in-out;
+  visibility:hidden;
+}
+
+#activeTripMenu.hidden{
+  display:block;
+}
+
 #activeTripMenu:not(.hidden){
   transform:translateX(0);
   visibility:visible;
 }
- #activeTripMenu.hidden{
-  display:block;
-  visibility:hidden;
-  transform:translateX(100%);
-}
+
 #activeTripMenu.closing{
   transform:translateX(100%);
 }
