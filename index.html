@@ -3170,6 +3170,7 @@ async function recoverActiveDriverTrip(){
   );
 
   const trip=data.trip;
+  console.log("VAYGO ESTADO DEL VIAJE:",trip);
 showDriverStopResponses(data.stops || []);
   if(!trip){
    currentTripId=null;
