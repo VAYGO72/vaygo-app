@@ -642,6 +642,7 @@ button.secondary{
   color:white;
   box-shadow:-5px 0 25px #0004;
   transform:translateX(0);
+transition:transform 0.35s ease-in-out;
   pointer-events:auto;
 }
 
@@ -650,11 +651,15 @@ button.secondary{
 }
 
 #activeTripMenuBack{
+  position:absolute;
+  top:calc(15px + env(safe-area-inset-top));
+  left:15px;
   display:block;
-  margin-bottom:30px;
   background:transparent;
   color:white;
   font-size:28px;
+  padding:8px;
+  z-index:2;
 }
 
 #activeTripMenu h3{
