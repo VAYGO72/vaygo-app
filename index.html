@@ -2300,6 +2300,11 @@ if(
   driverHomeMap.setView(driverPosition,17,{
     animate:false
   });
+   // BAJAR VISUALMENTE LA FLECHA
+driverHomeMap.panBy(
+  [0,-driverHomeMap.getSize().y*0.20],
+  {animate:false}
+);
 } 
   }
 
