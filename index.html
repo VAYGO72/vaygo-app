@@ -3793,33 +3793,40 @@ activeTripMenuButton.addEventListener("click", openActiveTripMenu);
 activeTripMenuBack.addEventListener("click", closeActiveTripMenu);
 activeTripMenuOverlay.addEventListener("click", closeActiveTripMenu);
 
-// ALTERNAR VISTA DE RUTA
+// ALTERNAR VISTA DE RUTA COMPLETA
 fitFullRouteButton.addEventListener("click",()=>{
 
-  driverHomeFullRouteView = !driverHomeFullRouteView;
+  driverHomeFullRouteView = true;
 
-  if(driverHomeFullRouteView){
+  const route = updateDriverRoute.homeRoute;
 
-    const route = updateDriverRoute.homeRoute;
+  if(route){
+    const bounds = route.getBounds();
 
-    if(route){
-      const bounds = route.getBounds();
-
-      if(bounds.isValid()){
-        driverHomeMap.fitBounds(bounds,{
-          padding:[40,40],
-          maxZoom:16
-        });
-      }
+    if(bounds.isValid()){
+      driverHomeMap.fitBounds(bounds,{
+        padding:[40,40],
+        maxZoom:16
+      });
     }
-
-  }else{
-
-    if(driverLat !== null && driverLng !== null){
-      driverHomeMap.setView([driverLat,driverLng],17);
-    }
-
   }
+
+  fitFullRouteButton.classList.add("hidden");
+  returnNavigationButton.classList.remove("hidden");
+
+});
+
+// VOLVER A NAVEGACIÓN
+returnNavigationButton.addEventListener("click",()=>{
+
+  driverHomeFullRouteView = false;
+
+  if(driverLat !== null && driverLng !== null){
+    driverHomeMap.setView([driverLat,driverLng],17);
+  }
+
+  returnNavigationButton.classList.add("hidden");
+  fitFullRouteButton.classList.remove("hidden");
 
 });
 
