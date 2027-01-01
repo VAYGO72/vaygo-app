@@ -3596,7 +3596,6 @@ setTimeout(()=>{
 
   setTimeout(()=>{
     completedWindow.classList.add("hidden");
-   alert("VAYGO: EJECUTANDO REGRESO AL INICIO");
     completedWindow.classList.remove("fade-out");
   },500);
 
@@ -3634,7 +3633,6 @@ document.getElementById("driverRatingSection")
 document.addEventListener("click",async function(event){
 
   if(!event.target.closest("#driverSubmitRating")) return;
-alert("VAYGO: SE DETECTÓ EL BOTÓN DE CALIFICACIÓN");
   const button=document.getElementById("driverSubmitRating");
 
   if(!driverSelectedStars){
@@ -3669,7 +3667,6 @@ driverRatingCheckedTripId=null;
     setTimeout(()=>{
 
       completedWindow.classList.add("fade-out");
-alert("VAYGO: INICIÓ EL DESVANECIMIENTO");
       setTimeout(()=>{
 
         completedWindow.classList.add("hidden");
