@@ -3634,7 +3634,7 @@ document.getElementById("driverRatingSection")
 document.getElementById("driverRatingSection").addEventListener("click",async function(event){
 
   if(!event.target.closest("#driverSubmitRating")) return;
-
+alert("VAYGO: SE DETECTÓ EL BOTÓN DE CALIFICACIÓN");
   const button=document.getElementById("driverSubmitRating");
 
   if(!driverSelectedStars){
