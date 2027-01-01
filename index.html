@@ -3994,8 +3994,17 @@ function openActiveTripMenu(){
 }
 
 function closeActiveTripMenu(){
-  activeTripMenu.classList.add("hidden");
-  activeTripMenuOverlay.classList.add("hidden");
+
+  activeTripMenu.classList.add("closing");
+
+  setTimeout(()=>{
+
+    activeTripMenu.classList.add("hidden");
+    activeTripMenu.classList.remove("closing");
+
+    activeTripMenuOverlay.classList.add("hidden");
+
+  },350);
 }
 
 activeTripMenuButton.addEventListener("click", openActiveTripMenu);
