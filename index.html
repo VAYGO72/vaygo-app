@@ -3668,6 +3668,31 @@ driverRatingCheckedTripId=null;
 
         completedWindow.classList.add("hidden");
         completedWindow.classList.remove("fade-out");
+       // LIMPIAR RUTA Y PUNTOS DEL VIAJE TERMINADO
+[
+  {map:driverMap,key:"driver"},
+  {map:driverHomeMap,key:"home"}
+].forEach(item=>{
+
+  if(!item.map) return;
+
+  ["Route","Pickup","Destination"].forEach(type=>{
+
+    const property=item.key+type;
+    const layer=updateDriverRoute[property];
+
+    if(layer){
+      item.map.removeLayer(layer);
+      updateDriverRoute[property]=null;
+    }
+
+  });
+
+});
+
+updateDriverRoute.routeCoordinates=null;
+updateDriverRoute.lastUpdate=0;
+updateDriverRoute.lastKey=null;
        // REGRESAR A LA PANTALLA PRINCIPAL DEL CONDUCTOR
 document.getElementById("activeTripMode")
   .classList.add("hidden");
