@@ -3256,6 +3256,8 @@ document.querySelector(".driverBottomPanel").classList.add("hidden");
   document.getElementById("tripActionButtons").classList.remove("hidden");
 document.querySelector(".driverNavigation").classList.add("hidden");
   if(trip.status==="accepted"){
+   document.getElementById("activeTripAddStopButton")
+  .classList.add("hidden");
    document.getElementById("completeTripButton").classList.add("hidden");
    document.getElementById("arrivedTripButton").classList.remove("hidden");
    document.getElementById("startTripButton").classList.add("hidden");
