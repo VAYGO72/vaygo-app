@@ -28,7 +28,14 @@ body {
   background: #ffffff;
 }
 body{margin:0;background:#f2f5fa;font-family:Arial,sans-serif;color:#17243a}
-header{background:#102747;color:white;padding:22px;text-align:center}
+header{
+  background:
+    linear-gradient(rgba(16,39,71,.25),rgba(16,39,71,.55)),
+    url("portada-vaygo.PNG") center 35% / cover no-repeat;
+  color: white;
+  padding: calc(22px + env(safe-area-inset-top)) 22px 22px;
+  text-align: center;
+}
 header h1{margin:0;font-size:30px;letter-spacing:2px}
 header p{margin:6px 0 0;color:#cbd8ed}
 main{max-width:520px;margin:22px auto;padding:0 14px}
