@@ -1690,6 +1690,10 @@ updateDriverRoute.lastKey=routeKey;
 
   const feature=data.features && data.features[0];
   if(!feature) throw new Error("No se encontró la ruta.");
+  // NO DIBUJAR RUTAS DE UN VIAJE QUE YA FUE LIBERADO
+if(!currentTripId || !activeDriverTrip){
+  return;
+}
 // GUARDAR COORDENADAS PARA ANTICIPAR CURVAS
 const routeCoordinates =
   feature.geometry.coordinates;
