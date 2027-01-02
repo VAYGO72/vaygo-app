@@ -4235,6 +4235,38 @@ driverProfilePhotoInput.addEventListener("change",async function(){
   this.value="";
 
 });
+ // PORTADA INICIAL VAYGO
+(function(){
+
+  const splash = document.getElementById("vaygoSplash");
+  const progress = document.getElementById("vaygoSplashProgressBar");
+
+  if(!splash || !progress) return;
+
+  const duration = 5000;
+  const start = Date.now();
+
+  function updateSplash(){
+
+    const elapsed = Date.now() - start;
+    const percent = Math.min((elapsed / duration) * 100, 100);
+
+    progress.style.width = percent + "%";
+
+    if(elapsed < duration){
+      requestAnimationFrame(updateSplash);
+    }else{
+      splash.style.opacity = "0";
+
+      setTimeout(function(){
+        splash.remove();
+      },700);
+    }
+  }
+
+  requestAnimationFrame(updateSplash);
+
+})();
 </script>
 </body>
 </html>
