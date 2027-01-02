@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VAYGO - Inicio de sesión</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:Arial,sans-serif;
+  color:white;
+  background:#102747;
+}
+
+.fondo{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-2;
+}
+
+.capa{
+  position:fixed;
+  inset:0;
+  background:rgba(5,20,42,.55);
+  z-index:-1;
+}
+
+.contenido{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:30px 20px;
+}
+
+h1{
+  font-size:55px;
+  letter-spacing:7px;
+  margin:0;
+  text-shadow:0 2px 12px #000;
+}
+
+h1 span{color:#087BFF}
+
+.eslogan{
+  margin:8px 0 28px;
+  font-size:16px;
+}
+
+.panel{
+  width:100%;
+  max-width:390px;
+  padding:25px 22px;
+  border-radius:20px;
+  background:rgba(16,39,71,.88);
+  border:1px solid rgba(255,255,255,.3);
+}
+
+h2{text-align:center;margin-top:0}
+
+label{
+  display:block;
+  margin-bottom:7px;
+  font-size:14px;
+}
+
+input{
+  width:100%;
+  height:48px;
+  padding:12px;
+  margin-bottom:16px;
+  border:0;
+  border-radius:10px;
+  font-size:16px;
+}
+
+button{
+  width:100%;
+  height:48px;
+  border-radius:10px;
+  font-weight:bold;
+  font-size:15px;
+}
+
+.entrar{
+  background:#087BFF;
+  color:white;
+  border:0;
+}
+
+.registro{
+  margin-top:12px;
+  background:transparent;
+  color:white;
+  border:1px solid white;
+}
+
+.soporte{
+  text-align:center;
+  margin-top:20px;
+  font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<img class="fondo"
+src="./Mazatlan%20noche.JPEG"
+alt="Mazatlán de noche">
+
+<div class="capa"></div>
+
+<main class="contenido">
+
+<h1>VA<span>Y</span>GO</h1>
+<p class="eslogan">Muévete a tu manera</p>
+
+<section class="panel">
+<h2>Bienvenido</h2>
+
+<label>Correo electrónico o teléfono</label>
+<input type="text" placeholder="Ingresa tus datos">
+
+<label>Contraseña</label>
+<input type="password" placeholder="Ingresa tu contraseña">
+
+<button class="entrar">ENTRAR</button>
+<button class="registro">REGISTRARSE</button>
+
+<p class="soporte">¿Necesitas ayuda? · SOPORTE</p>
+</section>
+
+</main>
+</body>
+</html>
