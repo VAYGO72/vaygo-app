@@ -3212,7 +3212,45 @@ showDriverStopResponses(data.stops || []);
   if(!trip){
    currentTripId=null;
    activeDriverTrip=null;
+// LIMPIAR MARCADORES DEL VIAJE LIBERADO
+if(driverMap){
 
+  if(driverPickupMarker){
+    driverMap.removeLayer(driverPickupMarker);
+    driverPickupMarker=null;
+  }
+
+  if(driverDestinationMarker){
+    driverMap.removeLayer(driverDestinationMarker);
+    driverDestinationMarker=null;
+  }
+}
+
+// LIMPIAR RUTA Y PUNTOS DEL MAPA PRINCIPAL
+[
+  {map:driverMap,key:"driver"},
+  {map:driverHomeMap,key:"home"}
+].forEach(item=>{
+
+  if(!item.map) return;
+
+  ["Route","Pickup","Destination"].forEach(type=>{
+
+    const property=item.key+type;
+    const layer=updateDriverRoute[property];
+
+    if(layer){
+      item.map.removeLayer(layer);
+      updateDriverRoute[property]=null;
+    }
+
+  });
+
+});
+
+updateDriverRoute.routeCoordinates=null;
+updateDriverRoute.lastUpdate=0;
+updateDriverRoute.lastKey=null;
 const completedWindow =
  document.getElementById("driverCompletedTrip");
 if(completedWindow.classList.contains("hidden")){
