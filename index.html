@@ -2451,7 +2451,7 @@ driverHomeMap.setBearing(smoothBearing,{
     .classList.contains("hidden");
 
 if(!driverHomeFullRouteView &&
-   (activeTripVisible || !activeTripVisible)){
+   Date.now()-driverHomeUserMovedAt>=10000){
 
   driverHomeMap.setView(driverPosition,17,{
     animate:false
