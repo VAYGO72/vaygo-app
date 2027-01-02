@@ -2440,17 +2440,25 @@ driverHomeMap.setBearing(smoothBearing,{
   animateDriverMarker(driverHomeMarker,driverPosition,700);
   driverHomeMarker.setIcon(markerIcon);
 }
-  if(!document.getElementById("activeTripMode").classList.contains("hidden")
-   && !driverHomeFullRouteView){
+   const activeTripVisible =
+  !document.getElementById("activeTripMode")
+    .classList.contains("hidden");
+
+if(!driverHomeFullRouteView &&
+   (activeTripVisible || !activeTripVisible)){
+
   driverHomeMap.setView(driverPosition,17,{
     animate:false
   });
-   // BAJAR VISUALMENTE LA FLECHA
-driverHomeMap.panBy(
-  [0,-driverHomeMap.getSize().y*0.20],
-  {animate:false}
-);
-} 
+
+  // BAJAR LA FLECHA SOLO DURANTE EL VIAJE
+  if(activeTripVisible){
+    driverHomeMap.panBy(
+      [0,-driverHomeMap.getSize().y*0.20],
+      {animate:false}
+    );
+  }
+}
   }
 
   status.textContent="GPS activo. Ubicación actualizándose.";
