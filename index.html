@@ -2230,7 +2230,8 @@ document.getElementById("requestButton").onclick=async function(){
 
 /* PANEL DEL CONDUCTOR - GPS */
 document.getElementById("driverGpsButton").onclick=function(){
-
+// AL PRESIONAR GPS, PERMITIR CENTRADO INMEDIATO
+driverHomeUserMovedAt = 0;
  const status=document.getElementById("driverGpsStatus");
 
  if(!navigator.geolocation){
