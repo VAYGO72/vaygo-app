@@ -1759,7 +1759,11 @@ if(bounds.isValid()){
   driverHomeMap.setView([driverLat,driverLng],17,{
   animate:false
 });
-
+// MANTENER LA FLECHA EN LA PARTE INFERIOR
+driverHomeMap.panBy(
+  [0,-driverHomeMap.getSize().y*0.20],
+  {animate:false}
+);
     }
     // Si está en ruta completa, no modificar el zoom.
 
