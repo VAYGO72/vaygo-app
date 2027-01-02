@@ -1615,7 +1615,10 @@ function initDriverHomeMap(){
   rotateControl:false,
   bearing:0
 }).setView([23.2494,-106.4111],13);
-
+// RESPETAR 10 SEGUNDOS CUANDO EL CONDUCTOR MUEVA EL MAPA
+driverHomeMap.on("dragstart zoomstart", function(){
+  driverHomeUserMovedAt = Date.now();
+});
   L.tileLayer(
     "https://maps.geoapify.com/v1/tile/osm-bright/{z}/{x}/{y}.png?apiKey="+GEOAPIFY_KEY,
     {
